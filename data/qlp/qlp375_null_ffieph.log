@@ -1,0 +1,7 @@
+QLP sectors: [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 27, 29, 30, 31, 32, 33, 34, 35, 36, 37, 39, 62, 63, 64, 65, 66, 67, 68, 69, 87, 89, 90, 93, 95, 96, 97, 98] (39); ephemeris P=3.962035 T0=2160.77567
+all: depth 1154 +- 114 ppm (white 10.1σ); re-detrended null n=266 mean -67 std 147 max 313 ppm -> 7.8σ_emp (no mean subtraction), 8.3σ_emp (mean-subtracted), p=(k+1)/(n+1)=0.0037; depth +- emp err: 1154 +- 147
+S1-39: depth 1091 +- 160 ppm (white 6.8σ); re-detrended null n=266 mean -72 std 197 max 420 ppm -> 5.5σ_emp (no mean subtraction), 5.9σ_emp (mean-subtracted), p=(k+1)/(n+1)=0.0037; depth +- emp err: 1091 +- 197
+S56-69: depth 1228 +- 265 ppm (white 4.6σ); re-detrended null n=266 mean -31 std 422 max 905 ppm -> 2.9σ_emp (no mean subtraction), 3.0σ_emp (mean-subtracted), p=(k+1)/(n+1)=0.0037; depth +- emp err: 1228 +- 422
+S87-98: depth 1212 +- 204 ppm (white 5.9σ); re-detrended null n=266 mean -84 std 318 max 606 ppm -> 3.8σ_emp (no mean subtraction), 4.1σ_emp (mean-subtracted), p=(k+1)/(n+1)=0.0037; depth +- emp err: 1212 +- 318
+odd 919 +- 157 (white)
+even 1413 +- 165 (white)

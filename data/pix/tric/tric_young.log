@@ -1,0 +1,20 @@
+Getting TessCut for sector 13
+Getting TessCut for sector 39
+Getting TessCut for sector 69
+Getting TessCut for sector 96
+Estimated missing stellar parameters for 54 of 121 stars from photometry. See the 'params_estimated' column of the .stars dataframe. 1 appear evolved and were assigned a nominal 1 M_Sun.
+[young_young34_s1] 38s err=455ppm FPP=0.0769 NFPP=0.0756 condFPP=0.0014 STP=0.0004 star={'mass': 0.275, 'rad': 0.49, 'Teff': 3220.0, 'logg': 4.497117512501146}
+[young_young34_s2] 32s err=455ppm FPP=0.0720 NFPP=0.0707 condFPP=0.0014 STP=0.0004 star={'mass': 0.275, 'rad': 0.49, 'Teff': 3220.0, 'logg': 4.497117512501146}
+[young_young34_s3] 32s err=455ppm FPP=0.0753 NFPP=0.0738 condFPP=0.0016 STP=0.0006 star={'mass': 0.275, 'rad': 0.49, 'Teff': 3220.0, 'logg': 4.497117512501146}
+[young_young34_s4] 31s err=455ppm FPP=0.0747 NFPP=0.0734 condFPP=0.0015 STP=0.0005 star={'mass': 0.275, 'rad': 0.49, 'Teff': 3220.0, 'logg': 4.497117512501146}
+[young_young34_s5] 32s err=455ppm FPP=0.0741 NFPP=0.0727 condFPP=0.0016 STP=0.0006 star={'mass': 0.275, 'rad': 0.49, 'Teff': 3220.0, 'logg': 4.497117512501146}
+[young_young_free_s1] 33s err=455ppm FPP=0.0629 NFPP=0.0619 condFPP=0.0011 STP=0.0002 star={'mass': 0.18, 'rad': 0.49, 'Teff': 3220.0, 'logg': 4.3130573237741885}
+[young_young_free_s2] 33s err=455ppm FPP=0.0608 NFPP=0.0599 condFPP=0.0009 STP=0.0001 star={'mass': 0.18, 'rad': 0.49, 'Teff': 3220.0, 'logg': 4.3130573237741885}
+[young_young_free_s3] 32s err=455ppm FPP=0.0621 NFPP=0.0612 condFPP=0.0010 STP=0.0001 star={'mass': 0.18, 'rad': 0.49, 'Teff': 3220.0, 'logg': 4.3130573237741885}
+[young_young_free_s4] 32s err=455ppm FPP=0.0615 NFPP=0.0605 condFPP=0.0010 STP=0.0002 star={'mass': 0.18, 'rad': 0.49, 'Teff': 3220.0, 'logg': 4.3130573237741885}
+[young_young_free_s5] 32s err=455ppm FPP=0.0619 NFPP=0.0611 condFPP=0.0009 STP=0.0000 star={'mass': 0.18, 'rad': 0.49, 'Teff': 3220.0, 'logg': 4.3130573237741885}
+[young_tic_s1] 31s err=455ppm FPP=0.4668 NFPP=0.4443 condFPP=0.0406 STP=0.0176 star={'mass': 0.425738, 'rad': 0.430774, 'Teff': 3226.0, 'logg': 4.79871}
+[young_tic_s2] 31s err=455ppm FPP=0.4868 NFPP=0.4601 condFPP=0.0495 STP=0.0217 star={'mass': 0.425738, 'rad': 0.430774, 'Teff': 3226.0, 'logg': 4.79871}
+[young_tic_s3] 31s err=455ppm FPP=0.4843 NFPP=0.4623 condFPP=0.0410 STP=0.0170 star={'mass': 0.425738, 'rad': 0.430774, 'Teff': 3226.0, 'logg': 4.79871}
+[young_tic_s4] 30s err=455ppm FPP=0.4618 NFPP=0.4406 condFPP=0.0378 STP=0.0165 star={'mass': 0.425738, 'rad': 0.430774, 'Teff': 3226.0, 'logg': 4.79871}
+[young_tic_s5] 31s err=455ppm FPP=0.4847 NFPP=0.4580 condFPP=0.0494 STP=0.0218 star={'mass': 0.425738, 'rad': 0.430774, 'Teff': 3226.0, 'logg': 4.79871}
