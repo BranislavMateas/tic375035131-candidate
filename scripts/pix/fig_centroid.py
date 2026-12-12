@@ -3,7 +3,7 @@
 import numpy as np,pandas as pd,matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse
-W='/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437'; OUT=W+'/analysis/out/pix/'
+from pix_paths import FIGURES, OUT
 R=np.load(OUT+'centroid_results.npz'); H=pd.read_csv(OUT+'centroid_hypotheses.csv')
 obs=R['obs']; cov=R['cov_f']; mu=R['mu']; C=R['C']
 Ci=np.array([np.linalg.inv(c) for c in cov])
@@ -41,5 +41,5 @@ h+= [Line2D([],[],color='k',marker='+',ms=6,lw=0.8,ls='-')]; l+=['weighted mean;
 ax.legend(h,l,loc='lower left',fontsize=6,frameon=False,handletextpad=0.3,borderaxespad=0.3)
 if nout: ax.text(0.98,0.02,f'{nout} sector(s) outside axes',transform=ax.transAxes,ha='right',va='bottom',fontsize=5.5,color='#7a7a7a')
 fig.tight_layout(pad=0.3)
-fig.savefig(W+'/paper/figures/fig_centroid.pdf'); fig.savefig(OUT+'fig_centroid.png',dpi=300)
+fig.savefig(FIGURES / 'fig_centroid.pdf'); fig.savefig(OUT+'fig_centroid.png',dpi=300)
 print('mean',mu,'sig',np.sqrt(np.diag(C)),'n outside',nout,{k:wm(R[a]) for k,a,*_ in named})

@@ -11,7 +11,10 @@ from astropy.io import fits
 from astropy.timeseries import LombScargle
 from scipy.ndimage import median_filter
 OUT = sys.argv[1]
-files = sorted(glob.glob('/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/data/spoc2min/*375035131*_lc.fits'))
+import os
+from pathlib import Path
+raw = Path(os.environ.get('TIC_RAW', Path(__file__).resolve().parents[2] / 'local/discovery_2026-12-09/data'))
+files = sorted(glob.glob(str(raw / 'spoc2min/*375035131*_lc.fits')))
 rows, store, flares = [], {}, []
 fgrid = np.linspace(1/12., 1/0.05, 60000)
 for fn in files:

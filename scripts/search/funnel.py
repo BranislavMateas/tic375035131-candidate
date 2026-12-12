@@ -2,9 +2,9 @@
 Re-implements the pre-selection of candidates.py (without re-running vet) and checks it reproduces cands.csv.
 """
 import json, sys, os, numpy as np, pandas as pd
-A = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis'
-OUT = f'{A}/out/search'
-r = [json.loads(l) for l in open(f'{A}/data/aux/res_mk.jsonl')]
+from survey_paths import RAW, SEARCH
+OUT = f'{SEARCH}'
+r = [json.loads(l) for l in open(f'{RAW}/aux/res_mk.jsonl')]
 print('stars in res_mk.jsonl', len(r), 'with peaks', sum('peaks' in x for x in r), 'errors', sum('err' in x for x in r))
 L = []
 def p(*a):
@@ -43,7 +43,7 @@ for lab, cut in [('BLS SNR>=9', c.snr >= 9), ('>=3 transits', c.ntr >= 3), ('not
                  ('not in crowded period bin', ~c.crowdP), ('not near 0.5/1 d or 13.7/27.4 d', ~c.alias), ('Rp<30 Re', c.rp < 30)]:
     before = int(m.sum()); m = m & cut; p(f'    after {lab}: {int(m.sum())} (removed {before-int(m.sum())})')
 cand = c[m].copy()
-v = pd.read_csv(f'{A}/data/cands.csv')
+v = pd.read_csv(f'{RAW}/cands.csv')
 key = lambda d: set(zip(d.tic, np.round(d.P, 6)))
 p('pre-selection reproduces cands.csv:', key(cand) == key(v), len(cand), len(v))
 # vetting tests (values from cands.csv, computed by vet.py in the earlier run)

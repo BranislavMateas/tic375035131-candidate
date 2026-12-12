@@ -124,11 +124,11 @@ integrated over the 30-min (S1–13) / 10-min (S27–69) exposures; errors infla
 
 **Test in SPOC 2-min S87–98** (never used in the search; detrended with the retrospective FFI mask):
 the transit shape was fixed from the batman fit to the 2-min **S1–69** data (`fit_2min_pw_bw03_S1-69_null.json`).
-That posterior is bimodal (see §4 caveat), so two templates were used: (a) its maximum-posterior sample (a grazing,
+That posterior is bimodal (see §4 caveat), so two templates were used: (a) its highest-scoring stored grazing sample (a
 V-shaped solution: k = 0.162, b = 1.11, T14 = 3.33 h, depth 1446 ppm) and (b) its best non-grazing sample (k = 0.0326,
-b = 0.63, T14 = 2.32 h, depth 1135 ppm); both fit S1–69 equally well (Δln p = 0.27).
+b = 0.63, T14 = 2.32 h, depth 1135 ppm); the two stored samples differ by 0.27 in log posterior. The separately optimized non-grazing mode leads by 0.59. The historical filename suffix `_map` identifies the highest-scoring stored draw, which happens to be grazing in this chain. Figure 4b selects each geometry explicitly.
 
-| test (S87–98) | template (a) MAP | template (b) non-grazing |
+| test (S87–98) | template (a) grazing | template (b) non-grazing |
 |---|---|---|
 | amplitude A at predicted times (A = 1 means S1–69 depth) | 0.83 ± 0.12 (white), ± 0.18 (×β = 1.54) | 0.86 ± 0.13, ± 0.20 |
 | empirical null of A (600 masked windows): mean / std / max | −0.04 / 0.19 / 0.72 | −0.04 / 0.21 / 0.80 |

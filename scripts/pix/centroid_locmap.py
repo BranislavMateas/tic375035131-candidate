@@ -5,14 +5,14 @@ import glob,numpy as np,pandas as pd
 from astropy.io import fits
 from astropy.wcs import WCS
 from PRF import TESS_PRF
-W='/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437'; OUT=W+'/analysis/out/pix/'
+from pix_paths import RAW, OUT
 TID=5477414712199334016
 G=pd.read_csv(OUT+'gaia_dr3_180as.csv'); G.loc[G.source_id==TID,'tmag']=13.4581
 G=G[np.isfinite(G.tmag)].reset_index(drop=True); it=int(np.where(G.source_id==TID)[0][0]); tg=G.iloc[it]
 flux=10**(-0.4*(G.tmag.values-13.4581)); cosd=np.cos(np.radians(tg.dec))
 R=np.load(OUT+'centroid_results.npz'); obs=R['obs']; cov_f=R['cov_f']; Dwin=float(R['Dwin'])
 S=pd.read_csv(OUT+'centroid_sectors.csv')
-fns={fits.getheader(f)['SECTOR']:f for f in glob.glob(f'{W}/analysis/data/spoc2min/*0000000375035131*lc.fits')}
+fns={fits.getheader(f)['SECTOR']:f for f in glob.glob(f'{RAW}/spoc2min/*0000000375035131*lc.fits')}
 scn=[]
 for _,r in S.iterrows():
     h=fits.open(fns[r.sector]); ha=h[2].header; apm=h[2].data; w=WCS(ha); ny,nx=apm.shape; dt=r.year-2016.0

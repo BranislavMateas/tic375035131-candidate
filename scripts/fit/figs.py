@@ -139,7 +139,7 @@ if __name__ == '__main__':
     ax.text(0.03, 0.93, '(a)', transform=ax.transAxes, fontsize=8.5, fontweight='bold')
     # (b) S87-98 folded at the fitted FFI ephemeris, predicted model (shape from 2-min S1-69, no free parameters)
     eph = json.load(open(f'{OUT}/eph_ffionly.json'))
-    tg, m0, info = make_template(method, 'map')
+    tg, m0, info = make_template(method, 'grazing')
     tg2, m02, info2 = make_template(method, 'nongrazing')
     ax = fig.add_subplot(gs[1])
     m = s >= 87
@@ -148,7 +148,7 @@ if __name__ == '__main__':
     edges20 = np.arange(-6.5, 6.5001, 1 / 3)
     c, mm, eb, n = binned(xo, yo, wo, edges20)
     ax.errorbar(c, mm, eb, fmt='D', ms=2.6, color=C_OOS, elinewidth=0.7, capsize=0, label='S87-98, 20-min bins')
-    ax.plot(tg * 24, m0 * 1e6, color=C_MOD, lw=1.1, label='prediction, S1-69 MAP (V-shaped)')
+    ax.plot(tg * 24, m0 * 1e6, color=C_MOD, lw=1.1, label='prediction, S1-69 grazing')
     ax.plot(tg2 * 24, m02 * 1e6, color=C_MOD, lw=0.9, ls='--', label='prediction, S1-69 non-grazing')
     sp = oos['pred_sigma_min']
     ax.axvspan(-sp[1] / 60, sp[1] / 60, color=C_MOD, alpha=0.12, lw=0)

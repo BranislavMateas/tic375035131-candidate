@@ -1,4 +1,4 @@
-"""Shared helpers for the TIC 375035131 transit analysis (agent `fit`)."""
+"""Shared helpers for the TIC 375035131 transit analysis."""
 import warnings; warnings.filterwarnings("ignore")
 import os, glob, json
 from pathlib import Path

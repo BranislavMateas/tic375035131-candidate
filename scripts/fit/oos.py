@@ -12,14 +12,26 @@ DTS = np.arange(-90, 90.01, 0.5) / 1440.     # common time-offset grid [d]
 TPL = {}
 
 
+def template_index(z, which):
+    """Select the highest-scoring stored draw within the requested geometry."""
+    if which == 'map':  # Historical name for the unrestricted sample maximum.
+        valid = np.isfinite(z['lnp'])
+    elif which in ('grazing', 'nongrazing'):
+        edge = 1 - z['k']
+        valid = (z['b'] >= edge if which == 'grazing' else z['b'] < edge)
+        valid &= np.isfinite(z['lnp'])
+    else:
+        raise ValueError(f'Unknown template {which!r}')
+    if not valid.any():
+        raise ValueError(f'No finite {which} draw in S1-69 chain')
+    return int(np.argmax(np.where(valid, z['lnp'], -np.inf)))
+
+
 def make_template(method, which='map'):
-    """Transit shape from the posterior of the 2-min S1-69 fit: 'map' = highest-posterior sample (a grazing,
-    V-shaped solution), 'nongrazing' = highest-posterior sample with b < 1 - k. Both fit S1-69 equally well."""
+    """Build the two-minute S1-69 template from an archived posterior draw."""
     z = np.load(f'{OUT}/post_2min_{method}_S1-69_null.npz')
     eph = json.load(open(f'{OUT}/eph_ffionly.json'))
-    lnp = z['lnp'].copy()
-    if which == 'nongrazing': lnp[~(z['b'] < 1 - z['k'])] = -np.inf
-    i = int(np.argmax(lnp))
+    i = template_index(z, which)
     k, b, lr, q1, q2 = (float(z[x][i]) for x in ('k', 'b', 'log10rho', 'q1', 'q2'))
     P = eph['P']; aR = aR_from_rho(10 ** lr, P); inc = np.degrees(np.arccos(b / aR)); u1, u2 = q_to_u(q1, q2)
     lc = GridLC(); cv = lc.curves(P, k, aR, inc, u1, u2)

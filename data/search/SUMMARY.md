@@ -1,9 +1,8 @@
-# Agent D (`search`) — search description, funnel, TOI-700 validation, weaker signals, prior-knowledge check
+# TESS search, vetting and TOI-700 recovery
 
-All paths below are relative to `W/analysis/` (W = workspace). Scripts: `scripts/search/`, outputs: `out/search/`.
-Python = old venv (numpy 1.26, wotan, numba), run on CPU core 11 only. Date of all checks: **2026-12-10**.
+These notes record the discovery analysis on 10 December 2026 with NumPy 1.26, wotan and numba. The [search scripts](../../scripts/search/) produced the tables in this directory. Historical paths under `out/search/` include intermediate files outside the release. For the revised interpretation, see the [manuscript](../../paper/main.pdf).
 
-## 0. Things the paper team must know (corrections to earlier statements)
+## 0. Sample and selection effects
 
 1. **"Sectors 1–69 only" is not true for the whole sample.** The search used every TESS-SPOC FFI sector available
    on MAST for each star, **S1–S86**. The southern-CVZ stars (TIC 375035131, 382098683, TOI-700) happen to have
@@ -12,16 +11,12 @@ Python = old venv (numpy 1.26, wotan, numba), run on CPU core 11 only. Date of a
    this session).
 2. **The sample is not purely M/late-K.** The cuts select on TIC R* < 0.7 R☉ only (no Teff cut). Of the 1,673 stars,
    1,500 (89.7%) have TIC Teff < 4500 K, 165 have 4500–6000 K, 4 have Teff = 31,000–33,000 K (TIC R* 0.13–0.18,
-   hot compact stars), 4 have no Teff. Suggested wording: "1,673 dwarfs with TIC R* < 0.7 R☉ (90% with
-   Teff < 4500 K, i.e. M and late-K dwarfs)".
-3. **QLP light curves from S56 on have no `KSPSAP_FLUX` column** (renamed `DET_FLUX`). Scripts that read only
-   `KSPSAP_FLUX` (the old `indep.py`, and `scripts/qlp/qlp375.py` of the QLP agent) **silently drop every QLP sector
-   ≥ 56** — for TIC 375035131 this drops S62–69 and the out-of-sample S87–98 (their log lists only 23 sectors,
-   S1–39). My `weak.py` uses `KSPSAP_FLUX` if present, else `DET_FLUX`. The QLP-375 numbers should be re-run.
+   hot compact stars), 4 have no Teff.
+3. **QLP changed the flux column in Sector 56.** Restricting the analysis to `KSPSAP_FLUX` would leave only 23 sectors for TIC 375035131. The [QLP reduction](../../scripts/qlp/qlp375.py) and [weaker-signal checks](../../scripts/search/weak.py) also read `DET_FLUX`, retaining the later sectors.
 4. **The automated vetting would have rejected TOI-700's planets.** b, c, d pass every per-signal test, but the
    star-level rule "≤ 2 BLS peaks with SDE ≥ 12 on the same star" fails for a 3-planet system
    (`toi700_vet.log`). In the real sample this rule never removed a signal on its own (the 3 signals it flags also
-   fail other tests), but it is a real bias against multi-planet systems and must be stated.
+   fail other tests), but it is a real bias against multi-planet systems in the sample.
 5. The **secondary-eclipse test is one-sided** (only a *dimming* at phase 0.5 > 3σ fails). Quasi-sinusoidal
    variability gives a *brightening* at phase 0.5 and passes; 7 such signals reached visual inspection.
 6. The old "known TCE" flag in `candidates.py` accepts *any* integer period ratio within 1% (e.g. ratio 174), which
@@ -116,11 +111,10 @@ Sequential counts for the automated tests (in the order odd/even → secondary �
 duration → strong peaks): 62 → 60 → 38 → 27 → 24 → 21 → 21 → 21.
 Among all 62 pre-selected signals, 29 match a SPOC 2-min TCE period (strict rule; 11 passed, 18 failed vetting);
 49 of the 60 stars have at least one 2-min TCE; 33 are in the TESS-SPOC FFI DV list; none is a TOI or CTOI on
-2026-12-10. The 7 visually rejected signals had been flagged by the earlier session; I re-inspected the diagnostic
-plots (copied to `catalogs/old_session/cand_full_png/`) and agree (phase curves are broad sinusoid-like dips spanning ≫ T14; TIC 349273278
-shows three humps per period and strongly varying per-year depth).
+2026-12-10. The seven visually rejected signals had broad, nearly sinusoidal dips spanning much more than T14. For example, TIC 349273278
+shows three humps per period and strongly varying per-year depth.
 
-**Short Methods paragraph (draft for the paper):**
+**Methods summary**
 > We selected from the TESS-SPOC FFI target lists of Sectors 1–86 all stars observed in at least 30 sectors that
 > were not known planet hosts (TOI, CTOI or NASA Exoplanet Archive host as of 2026 December 9) and had TIC v8
 > R* < 0.7 R☉, T < 13.5 mag and a contamination ratio < 0.15, giving 1,673 stars (90% with TIC Teff < 4500 K).
@@ -134,7 +128,7 @@ shows three humps per period and strongly varying per-year depth).
 > stars (62 signals) were vetted automatically (odd/even depths, secondary eclipse, centroid shift, single-event
 > dominance, duration vs. stellar density), cross-matched with SPOC TCEs, and inspected by eye. Three signals on three
 > stars survived. A separate single-transit search yielded no credible event.
-> On TOI-700 the same pipeline recovers planets c, b and d blindly in the first three iterations (Section X).
+> On TOI-700 the same pipeline recovers planets c, b and d blindly in the first three iterations.
 
 ## 2. Validation on TOI-700 (TIC 150428135) — `scripts/search/toi700.py`, `out/search/toi700.json/.log`
 
@@ -200,7 +194,7 @@ SNR 7.5); refined on the same data P = 2.643429 (SNR-1 range 2.643389–2.643490
 ephemeris the held-out S56–85: FFI 630 ± 126 ppm (5.0σ_emp, p = 0.004, 113 transits); QLP 824 ± 159 ppm (5.2σ_emp, p = 0.004, 119 transits);
 2-min S84–85 865 ± 291 ppm (3.0σ_emp, 15 transits). Caveat: the held-out data were part of the full search that selected this star, so this
 test is not free of selection bias; it shows that the signal is present in both halves at a common ephemeris.
-Pixels: stacked sky-frame difference image (earlier session, `$R/logs/sky199.txt`, `sky_199.png`, 36 sectors):
+Pixels: stacked sky-frame difference image (original analysis, `$R/logs/sky199.txt`, `sky_199.png`, 36 sectors):
 peak SNR 3.9 at 7″ from the target, SNR 3.2 in the target bin, 178 ppm in the target bin — consistent with the
 target but low S/N; cannot exclude the neighbours below.
 Neighbours (Gaia DR3 within 60″; all are bright enough to produce 650 ppm if eclipsed, ΔG ≤ 7.97):
@@ -256,7 +250,7 @@ Rp ≈ 1.27 ± 0.13 R⊕ for 350 ± 40 ppm (no LD correction).
 | 199547573 | 2.643437 ± 0.000054 | 2393.2467 | 700 ± 80 (2-min) | 1.4 ± 0.2 | 1.17 ± 0.08 | FFI 11.0, SPOC 2-min 9.0, QLP 7.4; split test (ephemeris from S14–55, tested on S56–85): FFI 5.0, QLP 5.2 | all data share the same photons; no out-of-sample data exist; difference image low S/N (3.2σ at target); 8 Gaia neighbours within 60″ able to mimic the depth |
 | 382098683 | 4.351693 ± 0.00009 | 2251.6987 | 350 ± 40 | 2.1 ± 0.3 | 1.27 ± 0.13 | FFI 10.6, QLP 7.7; **out-of-sample QLP S87–98: 3.8–4.0** (S1–39-only ephemeris: 1.8, timing-diluted) | out-of-sample < 5σ; RUWE 1.28; no 2-min data; unexplained SNR-7 difference-image feature 67″ N–NW; shallow (350 ppm) on a K5 star |
 
-(P uncertainties and T14 are from the earlier session (`VYSLEDKY.md`, `logs/ref382.txt`); not re-derived here.)
+(P uncertainties and T14 are from the original analysis (`VYSLEDKY.md`, `logs/ref382.txt`); not re-derived here.)
 
 - **TIC 199547573 — include in a clearly labelled lower-confidence table ("signals of interest, not vetted at the
   pixel level / no independent photons")**, not as a candidate on par with TIC 375035131. Reasons for: three
@@ -299,9 +293,9 @@ Rp ≈ 1.27 ± 0.13 R⊕ for 350 ± 40 ppm (no LD correction).
 `known62.py`; `toi700.py` → `toi700.json/.log`; `toi700_vet.py` → `toi700_vet.json/.log`; `stars_nb.py` →
 `stars_nb.json/.log`, `gaia_nb_<tic>.csv`, `tic_nb_<tic>.csv`; `tce_check.py` → `tce_check.txt`;
 `weak.py` + `run_weak.sh` → `weak/`; `split.py`, `subset.py` → `split/`, `split.log`, `split_*_heldout.log`;
-`fig_weak.py`; catalogs in `catalogs/` (old-session files that live in the volatile `$O` scratch area — selection scripts, single-event tables, FFI-DV TIC list, DV XML, the 39,507-star n ≥ 30 list with known-host flags, diagnostic PNGs — copied to `catalogs/old_session/`); `tic_params.csv` (TIC v8 for the 4 stars); `data_volume.txt`.
+`fig_weak.py`. The catalogues, full input light curves and survey diagnostic images are external inputs or intermediate products. Selected results include [the funnel](funnel_cands_with_flags.csv) and [TIC parameters](tic_params.csv).
 
-## 7. Literature (ids verified via ADS by the refs agent, `out/refs/ads_hits.json`)
+## 7. References
 
 - Ricker et al. 2015, JATIS 1, 014003 (2015JATIS...1a4003R) — TESS
 - Jenkins et al. 2016, SPIE 9913, 99133E (2016SPIE.9913E..3EJ) — SPOC
@@ -316,5 +310,4 @@ Rp ≈ 1.27 ± 0.13 R⊕ for 350 ± 40 ppm (no LD correction).
 - Hippke et al. 2019, AJ 158, 143 — wotan
 - Gaia Collaboration, Vallenari et al. 2023, A&A 674, A1 — Gaia DR3
 - Gilbert et al. 2020, AJ 160, 116; Rodriguez et al. 2020, AJ 160, 117; Gilbert et al. 2023, ApJL 944, L35 — TOI-700
-- Software: numpy (Harris et al. 2020, Nature 585, 357), astropy (2013, 2018, 2022), numba, lightkurve (no ADS hit
-  found by the refs agent).
+- Software: numpy (Harris et al. 2020, Nature 585, 357), astropy (2013, 2018, 2022), numba, lightkurve.

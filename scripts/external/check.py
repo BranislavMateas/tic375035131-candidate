@@ -162,26 +162,48 @@ def plato():
                 nearest=pic[np.argmin(distance)]["StarName"], sep_arcsec=round(float(min(distance)), 3))
 
 
-def windows(post):
-    # All January 2027 transits at Siding Spring. Invert the light-time correction.
-    epochs = np.arange(466, 474)
-    centers = Time(T0 + epochs * P, format="jd", scale="tdb", location=SSO)
+def sso_utc(bjd_tdb):
+    """Invert the barycentric correction at Siding Spring for each event."""
+    centers = Time(bjd_tdb, format="jd", scale="tdb", location=SSO)
     mid = centers
     for _ in range(2):
         mid = (centers - mid.light_travel_time(STAR)).utc
+    return mid
+
+
+def windows(post):
+    epochs = np.arange(466, 474)
+    centers = T0 + epochs * P
+    mid = sso_utc(centers)
+    # Nominal extrapolation only. The weaker peak has no fitted timing posterior.
+    weak = json.loads((DATA / "search/tic375035131_peaks.json").read_text())["peaks"][1]
+    weak_t0 = weak["t0"] + 2457000
+    cycles = np.rint((centers - weak_t0) / weak["P"])
+    weak_mid = sso_utc(weak_t0 + cycles * weak["P"])
+    separation = (weak_mid - mid).to_value(u.min)
     grid = mid[:, None] + np.arange(-150, 151) * u.min
     frame = AltAz(obstime=grid, location=SSO)
     alt = STAR.transform_to(frame).alt.deg.min(axis=1)
     sun = get_sun(grid).transform_to(frame).alt.deg.max(axis=1)
     moon = get_body("moon", mid, SSO)
     at_mid = AltAz(obstime=mid, location=SSO)
-    sep = moon.transform_to(at_mid).separation(STAR.transform_to(at_mid)).deg
+    local_moon = moon.transform_to(at_mid)
+    sep = local_moon.separation(STAR.transform_to(at_mid)).deg
+    solar = get_body("sun", mid, SSO)
+    elongation = solar.separation(moon)
+    phase_angle = np.arctan2(solar.distance * np.sin(elongation),
+                             moon.distance - solar.distance * np.cos(elongation))
+    illuminated = (1 + np.cos(phase_angle)) / 2
     result = []
     for i in np.flatnonzero((alt > 30) & (sun < -18)):
         n = epochs[i]
-        offset = (post["T0"] + n * post["P"] - (centers[i].jd - 2457000)) * 1440
+        offset = (post["T0"] + n * post["P"] - (centers[i] - 2457000)) * 1440
         result.append(dict(epoch=int(n), mid_utc=mid[i].iso, min_alt_deg=round(float(alt[i]), 1),
                            max_sun_deg=round(float(sun[i]), 1), moon_deg=round(float(sep[i]), 1),
+                           moon_alt_deg=round(float(local_moon.alt.deg[i]), 1),
+                           moon_illuminated_fraction=round(float(illuminated[i]), 4),
+                           weak_nominal_utc=weak_mid[i].iso,
+                           weak_minus_main_min=round(float(separation[i]), 1),
                            offset_min_p16_50_84=np.percentile(offset, [16, 50, 84]).round(1).tolist()))
     return result
 

@@ -4,7 +4,7 @@ import sys,numpy as np,pandas as pd,matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle,Ellipse
-W='/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437'; OUT=W+'/analysis/out/pix/'
+from pix_paths import FIGURES, OUT
 SUF=sys.argv[1] if len(sys.argv)>1 else '_clip6'
 d=np.load(OUT+f'diffimg_results{SUF}.npz'); Mn,Z,Rm=d['Mn'],d['Z'],float(d['Rm'])
 G=pd.read_csv(OUT+'gaia_dr3_180as.csv'); t=G.iloc[0]
@@ -50,5 +50,5 @@ for lev,ls in ((2.30,'-'),(11.83,':')):
     axs[1].add_patch(Ellipse(best,2*np.sqrt(lev*vals[1]),2*np.sqrt(lev*vals[0]),angle=ang,fill=False,ec='#1f1f1f',lw=0.6,ls=ls,zorder=4))
 axs[0].set_ylabel(r'$\Delta\delta$ [arcsec]')
 fig.tight_layout(pad=0.3,w_pad=0.6)
-fig.savefig(W+'/paper/figures/fig_diffimg.pdf'); fig.savefig(OUT+f'fig_diffimg{SUF}.png',dpi=300)
+fig.savefig(FIGURES / 'fig_diffimg.pdf'); fig.savefig(OUT+f'fig_diffimg{SUF}.png',dpi=300)
 print('saved',SUF,'v1',v1,'v2',v2)

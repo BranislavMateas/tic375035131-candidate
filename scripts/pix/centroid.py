@@ -10,8 +10,7 @@ from wotan import flatten
 from scipy import stats
 from PRF import TESS_PRF
 
-W='/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437'
-OUT=W+'/analysis/out/pix/'
+from pix_paths import RAW, OUT
 PRFDIR=OUT+'prf/'
 tic=375035131; P=3.962060; t0=2291.52385; T14=2.27/24
 WIN_IN=0.4*T14; LOC=(T14,3*T14); MASK=0.75*T14
@@ -42,7 +41,7 @@ def gaia_xy(w,year):
     x,y=w.all_world2pix(ra,de,0); return np.array(x),np.array(y),ra,de
 
 rows=[]; scenes={}
-fns=sorted(glob.glob(f'{W}/analysis/data/spoc2min/*{tic:016d}*lc.fits'))
+fns=sorted(glob.glob(f'{RAW}/spoc2min/*{tic:016d}*lc.fits'))
 nullofs=np.linspace(0.08,0.92,169)   # phase offsets for empirical null (in units of P)
 NUL=[]
 for fn in fns:

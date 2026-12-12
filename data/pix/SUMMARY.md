@@ -1,10 +1,10 @@
-# Agent C (`pix`) — pixel-level vetting of TIC 375035131: centroids, difference image, TRICERATOPS
+# Pixel analysis of TIC 375035131
 
-All scripts: `analysis/scripts/pix/`. All outputs: `analysis/out/pix/`. Python env: `$O/venv` (py3.12, numpy 1.26),
-plus `tess-prf 0.1.3` (module `PRF`), installed into that venv. CPU: `taskset -c 8-10`.
+The [pixel analysis scripts](../../scripts/pix/) cover centroids, difference imaging and TRICERATOPS. These notes record the original runs with Python 3.12, NumPy 1.26 and tess-prf 0.1.3. See the [manuscript](../../paper/main.pdf) for the final interpretation and the young-star tests.
+
 Ephemeris used throughout (unless stated): P = 3.962060 d, T0 = 2291.52385 BTJD, T14 = 2.27 h.
 
-## 0. Headline numbers (for the paper)
+## 0. Main results
 
 | Quantity | Value |
 |---|---|
@@ -53,8 +53,7 @@ PRF scene prediction to 0.04 px rms). Full 2×2 covariance propagated. Inverse-c
 
 **Depth used for predictions.** In-window PDCSAP depth with the same estimator (all 41 sectors):
 **1145 ± 86 ppm** (white error). NB: the 41 per-sector in-window depths scatter with χ² = 138 for 40 dof about this mean,
-so a realistic error is ≈ ±160 ppm (×1.86) — consistent with the earlier empirical-null finding; not my scope (agent A),
-but it motivates the ±25 % depth sensitivity test below. The depth entering the centroid prediction is the dip in the
+so a realistic error is ≈ ±160 ppm (×1.86). This motivates the ±25 % depth sensitivity test below. The depth entering the centroid prediction is the dip in the
 *aperture* (SAP) flux, D_SAP = D_PDC × CROWDSAP (per sector, 0.69–0.90).
 
 **Predictions.** For each sector a background-free scene model of the 11×11 stamp: all Gaia DR3 sources (positions propagated
@@ -110,7 +109,7 @@ detrending, so an injected box shift is recovered exactly by construction.
 Script: `diffimg.py <tpf_dir> [clip]` (logs `diffimg_log_clip6.txt` = adopted, `diffimg_log_noclip.txt`;
 results `diffimg_results_clip6.npz`, `diffimg_summary_clip6.json`, per-sector `diffimg_sectors_clip6.csv`).
 Diagnostic: `diffimg_diag.py` (`diffimg_diag_log.txt`). Figure: `fig_diffimg.py _clip6`. TPFs (354 MB) downloaded from
-MAST S3 (`fetch_tpf.sh`) to the scratchpad (not kept).
+MAST S3 (`fetch_tpf.sh`) to temporary storage.
 
 **Method.** QUALITY = 0 cadences (30-min S1–13, 10-min S27–39, 200-s S62–69). Each pixel time series detrended with a
 0.5-d biweight fitted to out-of-transit cadences; per sector D_pix = mean(local baseline, T14 < |phase| < 3 T14) −
@@ -166,7 +165,7 @@ Scripts: `tric_oldlog.py` (earlier log), `tric_multi.py` (new runs; logs `tric/t
 Package: triceratops 1.1.0 (uses PyTransit). Setup as the earlier `tric.py`: folded 2-min PDCSAP light curve from all 41
 sectors (0.5-d biweight, transit masked), ±0.3 d, 10-min phase bins (86 points), single error = median bin error 273 ppm;
 apertures = SPOC 2-min optimal apertures of S13, 39, 69, 96; TessCut images for the scene; tdepth = 1084 ppm
-(agent A's fit summary did not exist when run); search radius 10 px; no contrast curve; `dilution_corrected=True`.
+with a search radius of 10 px; no contrast curve; `dilution_corrected=True`.
 
 ### (a) Earlier run (`$R/logs/tric.txt`; N unknown, only the 10 most probable scenarios printed)
 FPP = 1 − (TP + PTP + DTP) = 1 − (0.4315 + 0.4246 + 0.0105) = **0.1334** (reproduces the log). NFPP (log) = 0.117, of which
@@ -214,7 +213,7 @@ could not reproduce the earlier FPP = 0.13 / NFPP = 0.12 with its exact setup (0
 N is not recorded and the package version may differ. The conditional FPP is the more stable number (0.02–0.05 in all
 setups).
 
-### Caveats for the paper
+### Caveats
 - TRICERATOPS took the TIC v8 parameters (M = 0.43 M☉, R = 0.43 R☉, Teff = 3226 K), which come from main-sequence relations.
   The star is ~1.7 mag above the main sequence (young and/or multiple); its true radius is probably larger and the priors on
   bound companions (PTP, PEB, STP, SEB) and on the planet radius are field-star priors not appropriate for a young star.
@@ -225,7 +224,7 @@ setups).
 - MC scatter at N = 10⁶ is large (see table) because the marginal likelihoods are dominated by few high-likelihood draws;
   quote ranges, not single values. FPP < 0.015 / NFPP < 10⁻³ ("validated") is not reached in any run.
 
-## 5. Methods paragraph (draft for the paper)
+## 5. Methods summary
 
 *Centroid analysis.* For each of the 41 SPOC 2-min sectors we detrended the PDCSAP flux and the flux-weighted centroids
 (MOM_CENTR1/2) with a 0.5-d biweight filter fitted to out-of-transit data, and computed the difference between the mean
@@ -252,14 +251,12 @@ renormalised, obtaining FPP = 0.04 ± 0.01 (0.02–0.05 over all setups tried), 
 bound companion. This does not meet the usual FPP < 0.015 validation threshold, and the result depends on field-star priors
 that are not appropriate for this young, over-luminous star; we therefore do not claim statistical validation.
 
-## 6. Data/disk notes
-- PRF model files (150 FITS, 34 MB) kept in `analysis/out/pix/prf/`; Gaia DR3 query result `analysis/out/pix/gaia_dr3_180as.csv`
-  (95 sources within 180″, ADQL in `gaia_query.py`). FFI TPFs (354 MB) are in the session scratchpad only; re-download with `fetch_tpf.sh`.
-- Agent A's `analysis/out/fit/SUMMARY.md` did not exist during this work; TRICERATOPS used tdepth = 1084 ppm and the centroid
-  predictions used the in-window depth measured here (1145 ± 86 ppm). If A's depth differs materially, rerun
-  `centroid.py` → `centroid_sens.py` → `fig_centroid.py` (≈ 5 min) and `tric_multi.py`.
+## 6. Inputs and adopted depths
 
-## 7. Literature relied on (verify bibliographic details via ADS before citing)
+The [Gaia DR3 query](../../scripts/pix/gaia_query.py) returned [95 sources](gaia_dr3_180as.csv) within 180 arcsec. The PRF models and FFI target pixel files are external inputs. See [fetch_tpf.sh](../../scripts/pix/fetch_tpf.sh) for the latter. The original TRICERATOPS runs used 1084 ppm. The centroid predictions used the in-window depth measured here (1145 ± 86 ppm).
+
+## 7. References
+
 - Giacalone, S., Dressing, C. D., et al. 2021, AJ 161, 24 — TRICERATOPS.
 - Giacalone, S. & Dressing, C. D. 2020, arXiv:2002.00691 — TRICERATOPS method paper (pre-print).
 - Parviainen, H. 2015, MNRAS 450, 3233 — PyTransit (used inside TRICERATOPS 1.1.0).

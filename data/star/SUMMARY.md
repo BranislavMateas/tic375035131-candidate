@@ -1,10 +1,8 @@
-# Agent B (`star`): host star TIC 375035131 — summary
+# Host star TIC 375035131
 
-All scripts: `$W/analysis/scripts/star/` (run with the venv python `$V`, pinned to cores 6–7).
-All logs/tables: `$W/analysis/out/star/` (raw catalogue dumps in `raw/`).
-`$W` = `/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437`.
+These notes describe the stellar analysis. The [scripts](../../scripts/star/) and selected results accompany the [manuscript](../../paper/main.pdf). Historical paths beginning with `out/star/` refer to intermediate products, some of which require the original archive downloads.
 
-## 0. Headline findings (read this first)
+## 0. Main findings
 
 1. **The host is already a published member of a young association.** It is listed as an *adopted member of
    Carina-Extended (Car-Ext)* in Luhman (2024, AJ 168, 159; Table 3), as a *new highly likely member of Carina*
@@ -144,7 +142,7 @@ Method choices (stated explicitly):
   (The large asymmetric error in (b) is dominated by the ±150 K Teff uncertainty, which enters both M and R.)
 - **Insolation for P = 3.962060 d:** young single star: a = 0.0277 (+0.0042/−0.0039) au, S = 30 (+11/−8) S⊕,
   T_eq(A = 0, full redistribution) = 653 (+55/−46) K. With TIC MS values: a = 0.0369 au, S = 13.3 S⊕, T_eq = 532 K.
-  (The planet agent should use its own fitted a/R★; these are for orientation only.)
+  (The transit analysis fits a/R★ separately.)
 
 ## 4. Kinematics and youth (BANYAN Σ)
 
@@ -209,7 +207,7 @@ Other fractions (all 2000): P(field) < 10⁻³: 2.4 % (MOCAdb), 0.1 % (2018); P(
 Interpretation: with either model set the target's kinematics are in the young-looking tail of the local field
 population (top ~0.5 % with MOCAdb models, top ~5 % with 2018 models); the MOCAdb models assign low field
 probabilities much more readily (21 % of all stars get P(field) < 0.5), so their 99.98 % should not be read as a
-calibrated probability. Combined with the CMD position (top 0.5 % of the 100-pc sample at this colour), the published
+calibrated probability. Combined with the CMD position (top 1.0% at this colour, 133 of 13,463 other stars within 100 pc), the published
 memberships and the activity, youth is well supported; the specific association remains to be confirmed with an RV.
 
 ### 4.4 UVW for plausible RVs and RV test
@@ -316,9 +314,9 @@ ADS full-text queries (anonymous token, 2026-12-10) for "375035131", "06383532-6
 "UCAC4 138-008296", "J06383532": **0 hits each**. Sanity check: full:"TIC 150428135" returns 8 papers, so the search
 works, but ADS evidently does not index table contents (the star is in tables of Ramsay+2024, Lee+2022, Luhman 2024,
 Günther+2020, Kounkel & Covey 2019 — found via SIMBAD instead). No paper discussing a transit signal or planet
-candidate for this star was found (ADS, SIMBAD bibliography). ExoFOP/TOI/CTOI status is not in my scope (see brief).
+candidate for this star was found (ADS, SIMBAD bibliography). See the [catalogue checks](../external/README.md) for ExoFOP results.
 
-## 7. Methods paragraph (draft for the paper)
+## 7. Methods summary
 
 *Host star.* We took astrometry and photometry from Gaia DR3 (Gaia Collaboration et al. 2023), 2MASS and AllWISE
 photometry via the Gaia DR3 best-neighbour crossmatch, and catalogue parameters from TIC v8 (Stassun et al. 2019).
@@ -345,11 +343,11 @@ therefore regard membership in the Carina/Car-Ext complex as probable but unconf
 (Newton et al. 2016, 2017) but are not precise age indicators for a mid-M dwarf.
 
 ## 8. Figures
-- `$W/paper/figures/fig_cmd.pdf` — Gaia DR3 CMD (caption in §2). Preview: `out/star/fig_cmd_preview.png`.
-- `$W/paper/figures/fig_rotation.pdf` — periodograms, folded light curve, P_rot and amplitude vs time (caption in §5).
+- `paper/figures/fig_cmd.pdf` — Gaia DR3 CMD (caption in §2). Preview: `out/star/fig_cmd_preview.png`.
+- `paper/figures/fig_rotation.pdf` — periodograms, folded light curve, P_rot and amplitude vs time (caption in §5).
   Preview: `out/star/fig_rotation_preview.png`.
 
-## 9. References used (all verified to exist in ADS or arXiv in this session)
+## 9. References
 | Reference | Bibcode | arXiv | Used for |
 |---|---|---|---|
 | Gaia Collaboration, Vallenari et al. 2023, A&A 674, A1 | 2023A&A...674A...1G | 2208.00211 | Gaia DR3 |
@@ -381,7 +379,7 @@ therefore regard membership in the Carina/Car-Ext complex as probable but unconf
 Software: astropy (LombScargle, coordinates), astroquery, banyan_sigma (github jgagneastro/banyan_sigma), numpy,
 scipy, pandas, matplotlib.
 
-## 10. Things that failed / were not done
+## 10. Limitations
 - CDS Strasbourg (SIMBAD, VizieR) was down; used the CfA mirrors (simbad.harvard.edu, vizier.cfa.harvard.edu).
   Pecaut & Mamajek 2013 young-star table (J/ApJS/208/9) not retrieved → no young-star colour–Teff/BC scale applied.
 - The Gaia passband version of the BHAC15 `GAIA` isochrone file is undocumented; magnetic (Feiden 2016) models not run.

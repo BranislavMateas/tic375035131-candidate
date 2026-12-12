@@ -1,7 +1,8 @@
 # Recompute FPP/NFPP, scenario-family probabilities and the conditional FPP from the earlier TRICERATOPS log
 # ($R/logs/tric.txt), which lists only the 10 most probable scenarios plus FPP/NFPP.
 import re,sys
-R='/home/braniq/.t3/scratch/2026-12-09-som-zivotne-presvedceny-ze-dokazes-22d9213e/results/logs/tric.txt'
+from pix_paths import RAW
+R = RAW.resolve().parent / 'logs/tric.txt'
 L=open(R).read().splitlines(); rows=[]
 for l in L:
     m=re.match(r'^\s*\d+\s+(\d+)\s+(\w+)\s+.*\s([0-9.eE+-]+)\s*$',l)

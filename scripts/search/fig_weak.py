@@ -6,8 +6,8 @@ import warnings; warnings.filterwarnings("ignore")
 import sys, os, json, numpy as np
 from wotan import flatten
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-A = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis'
-OUT = f'{A}/out/search/weak'; FIG = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/paper/figures'
+from survey_paths import SEARCH, FIGURES as FIG
+OUT = f'{SEARCH}/weak'
 os.makedirs(FIG, exist_ok=True)
 src = open(os.path.join(os.path.dirname(__file__), 'weak.py')).read().split("segs = load()")[0]
 
@@ -30,7 +30,7 @@ panels = [
  (199547573, 2.643437, 2393.2467, 1.4, 'qlp', None, 'QLP (S14–85)', f'{OUT}/weak_199547573_qlp.json'),
  (382098683, 4.351693, 2251.6987, 2.1, 'ffi', None, 'TESS-SPOC FFI (S1–69, search data)', f'{OUT}/weak_382098683_ffi.json'),
  (382098683, 4.351693, 2251.6987, 2.1, 'qlp', set(range(1, 87)), 'QLP (S1–69)', None),
- (382098683, 4.351693, 2251.6987, 2.1, 'qlp', S87, 'QLP (S87–98, not used in search)', f'{A}/out/search/split/subset_382098683_qlp_S87-98_fullFFIephem.json'),
+ (382098683, 4.351693, 2251.6987, 2.1, 'qlp', S87, 'QLP (S87–98, not used in search)', f'{SEARCH}/split/subset_382098683_qlp_S87-98_fullFFIephem.json'),
 ]
 fig, axs = plt.subplots(2, 3, figsize=(7.2, 4.4), sharex='row', sharey='row')
 col = '#2a5caa'

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this release when using the analysis code or derived data."
+title: "A 3.96-Day Transiting Planet Candidate Around the Apparently Young M4 Dwarf TIC 375035131"
+authors:
+  - family-names: "Mateáš"
+    given-names: "Branislav"
+    affiliation: "Masaryk University"
+    orcid: "https://orcid.org/0009-0007-4713-3811"
+version: "2.0"
+date-released: 2026-12-12
+repository-code: "https://github.com/BranislavMateas/tic375035131-candidate"
+url: "https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v2.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - TESS
+  - transits
+  - exoplanet candidates
+  - M dwarfs

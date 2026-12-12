@@ -8,11 +8,11 @@ import glob,sys,json,time,numpy as np,pandas as pd
 from astropy.io import fits
 from wotan import flatten
 import triceratops.triceratops as tr
-W='/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437'; OD=W+'/analysis/out/pix/tric/'
+from pix_paths import RAW, OD
 tic=375035131; N=int(float(sys.argv[1])); depth=float(sys.argv[2]); plan=[(c,int(s)) for c,s in (x.split(':') for x in sys.argv[3].split(','))]
 CFG={'new':dict(P=3.962060,t0=2291.52385,dur=2.27/24,exptime=10/1440),'old':dict(P=3.962064,t0=2291.5220,dur=2.2/24,exptime=0.00139),
      'new2':dict(P=3.962060,t0=2291.52385,dur=2.27/24,exptime=0.00139),'old10':dict(P=3.962064,t0=2291.5220,dur=2.2/24,exptime=10/1440)}
-fns=sorted(glob.glob(f'{W}/analysis/data/spoc2min/*{tic:016d}*lc.fits'))
+fns=sorted(glob.glob(f'{RAW}/spoc2min/*{tic:016d}*lc.fits'))
 def folded(P,t0,dur):
     T=[];F=[];secs=[];aps=[]
     for fn in fns:

@@ -21,7 +21,7 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 
 tic, P, t0, T14h, ds, out = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), sys.argv[5], sys.argv[6]
 NM = int(sys.argv[7]) if len(sys.argv) > 7 else 150
-A = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis'
+from survey_paths import RAW
 os.makedirs(out, exist_ok=True); T14 = T14h/24
 tt = f"{tic:016d}"
 YEARS = [(1, 13), (14, 26), (27, 39), (40, 55), (56, 69), (70, 83), (84, 96), (97, 140)]
@@ -29,12 +29,12 @@ YEARS = [(1, 13), (14, 26), (27, 39), (40, 55), (56, 69), (70, 83), (84, 96), (9
 def load():
     segs = []
     if ds == 'spoc2min':
-        for fn in sorted(glob.glob(f'{A}/data/spoc2min/*{tt}*lc.fits')):
+        for fn in sorted(glob.glob(f'{RAW}/spoc2min/*{tt}*lc.fits')):
             h = fits.open(fn); x = h[1].data; sec = h[0].header['SECTOR']
             m = (x['QUALITY'] == 0) & np.isfinite(x['TIME']) & np.isfinite(x['PDCSAP_FLUX'])
             segs.append((sec, x['TIME'][m].astype(float), x['PDCSAP_FLUX'][m].astype(float)))
     elif ds == 'ffi':
-        z = np.load(f'{A}/data/lc_ffi/{tic}.npz')
+        z = np.load(f'{RAW}/lc_ffi/{tic}.npz')
         for sec in np.unique(z['s']):
             m = z['s'] == sec; segs.append((int(sec), z['t'][m].astype(float), z['f'][m].astype(float)))
     elif ds == 'qlp':

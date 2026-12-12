@@ -8,8 +8,8 @@ from astropy.wcs import WCS
 from wotan import flatten
 from PRF import TESS_PRF
 
-W='/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437'
-OUT=W+'/analysis/out/pix/'; PRFDIR=OUT+'prf/'
+from pix_paths import OUT
+PRFDIR=OUT+'prf/'
 TPF=sys.argv[1]
 CLIP=float(sys.argv[2]) if len(sys.argv)>2 else np.inf   # mask sector-pixels with |D/sigma_null|>CLIP (uniform rule)
 SUF='' if not np.isfinite(CLIP) else f'_clip{CLIP:g}'

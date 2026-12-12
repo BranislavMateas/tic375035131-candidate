@@ -7,9 +7,9 @@ import warnings; warnings.filterwarnings("ignore")
 import sys, os, json, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__)); import search
 tic, smax, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]; os.makedirs(out, exist_ok=True)
-A = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis'
-d = pd.read_csv(f'{A}/data/tic_sel.csv', index_col=0).loc[tic]; R, M = float(d.rad), float(d['mass'])
-z = np.load(f'{A}/data/lc_ffi/{tic}.npz'); m = z['s'] <= smax
+from survey_paths import RAW
+d = pd.read_csv(f'{RAW}/tic_sel.csv', index_col=0).loc[tic]; R, M = float(d.rad), float(d['mass'])
+z = np.load(f'{RAW}/lc_ffi/{tic}.npz'); m = z['s'] <= smax
 fn = f'{out}/{tic}_S{smax}.npz'; np.savez(fn, **{k: z[k][m] for k in z.files})
 print('training sectors:', np.unique(z['s'][m]).tolist(), 'held-out FFI sectors:', np.unique(z['s'][~m]).tolist(), flush=True)
 res = search.run(fn, R, M)

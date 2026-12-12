@@ -11,11 +11,11 @@ ap.add_argument('--exptime',type=float,default=0.00139); ap.add_argument('--eph'
 ap.add_argument('--depth',type=float,default=1084e-6); ap.add_argument('--out',required=True)
 a=ap.parse_args()
 import triceratops.triceratops as tr
-W='/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437'
+from pix_paths import RAW
 tic=375035131
 P,t0=(3.962060,2291.52385) if a.eph=='new' else (3.962064,2291.5220)
 dur=2.27/24 if a.eph=='new' else 2.2/24
-fns=sorted(glob.glob(f'{W}/analysis/data/spoc2min/*{tic:016d}*lc.fits'))
+fns=sorted(glob.glob(f'{RAW}/spoc2min/*{tic:016d}*lc.fits'))
 use=[fn for fn in fns if fits.getheader(fn)['SECTOR'] in (13,39,69,96)]
 secs=[];aps=[];T=[];F=[]
 for fn in fns:

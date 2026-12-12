@@ -3,13 +3,12 @@ MAST TCE stat files s0001-s0109 incl. multi-sector runs), the TESS-SPOC FFI DV t
 ExoFOP TOI/CTOI tables downloaded 2026-12-10. Period match: P/P_tce or P_tce/P within 0.2% of an integer 1..5
 (strict) and, separately, the original candidates.py rule (any integer, 1% tolerance)."""
 import numpy as np, pandas as pd
-A = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis'
-O = '/tmp/claude-1000/-home-braniq--t3-scratch-2026-12-09-som-zivotne-presvedceny-ze-dokazes-22d9213e/186e6a24-5754-40e6-b6e5-29aaf8b396bf/scratchpad'
-v = pd.read_csv(f'{A}/out/search/funnel_cands_with_flags.csv'); v = v[v['pass']]
-tce = pd.read_csv(f'{A}/data/tce2min.csv.gz')
-ffi = set(int(x) for x in open(f'{O}/tce/spoc_ffi_tce_tics.txt'))
-toi = pd.read_csv(f'{A}/out/search/catalogs/exofop_toi_2026-12-10.csv')
-ctoi = pd.read_csv(f'{A}/out/search/catalogs/exofop_ctoi_2026-12-10.csv')
+from survey_paths import RAW, SEARCH
+v = pd.read_csv(f'{SEARCH}/funnel_cands_with_flags.csv'); v = v[v['pass']]
+tce = pd.read_csv(f'{RAW}/tce2min.csv.gz')
+ffi = set(int(x) for x in open(f'{RAW}/tce/spoc_ffi_tce_tics.txt'))
+toi = pd.read_csv(f'{SEARCH}/catalogs/exofop_toi_2026-12-10.csv')
+ctoi = pd.read_csv(f'{SEARCH}/catalogs/exofop_ctoi_2026-12-10.csv')
 def ratio_match(P, Q, tol, kmax):
     r = P/Q
     for x in (r, 1/r):
@@ -31,4 +30,4 @@ for _, s in v.iterrows():
 d = pd.DataFrame(rows)
 pd.set_option('display.width', 300); pd.set_option('display.max_colwidth', 90)
 print(d.to_string())
-d.to_csv(f'{A}/out/search/pass21_crossmatch.csv', index=False)
+d.to_csv(f'{SEARCH}/pass21_crossmatch.csv', index=False)

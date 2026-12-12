@@ -4,13 +4,12 @@ to https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html on 2026
 FFI: TESS-SPOC DV target list (S36-S86 + S56-S69 multi-sector; all DV download scripts on MAST on 2026-12-10).
 Alias test: P_tce/P within 1% of k or 1/k (k=1..5) or 3/2, 2/3; and phase of the TCE epoch on the candidate ephemeris."""
 import numpy as np, pandas as pd
-A = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis'
-O = '/tmp/claude-1000/-home-braniq--t3-scratch-2026-12-09-som-zivotne-presvedceny-ze-dokazes-22d9213e/186e6a24-5754-40e6-b6e5-29aaf8b396bf/scratchpad'
+from survey_paths import RAW, SEARCH
 C = {375035131: (3.962060, 2291.52385), 199547573: (2.643437, 2393.2467), 382098683: (4.351693, 2251.6987)}
-tce = pd.read_csv(f'{A}/data/tce2min.csv.gz'); ffi = set(int(x) for x in open(f'{O}/tce/spoc_ffi_tce_tics.txt'))
+tce = pd.read_csv(f'{RAW}/tce2min.csv.gz'); ffi = set(int(x) for x in open(f'{RAW}/tce/spoc_ffi_tce_tics.txt'))
 R = [1, 2, 3, 4, 5, 1/2, 1/3, 1/4, 1/5, 3/2, 2/3]
 for tic, (P, t0) in C.items():
-    nb = pd.read_csv(f'{A}/out/search/tic_nb_{tic}.csv')
+    nb = pd.read_csv(f'{SEARCH}/tic_nb_{tic}.csv')
     ids = nb.ID.astype(int).tolist()
     m = tce[tce.ticid.isin(ids)].copy()
     m['ratio'] = m.tce_period/P

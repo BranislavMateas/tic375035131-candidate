@@ -1,6 +1,6 @@
 # Aggregate the TRICERATOPS runs (run_*.json, probs_*.csv) into per-config mean/std/range and scenario-family sums.
 import glob,json,numpy as np,pandas as pd
-OD='/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/out/pix/tric/'
+from pix_paths import OD
 rows=[]
 for f in sorted(glob.glob(OD+'run_*N1e06*.json')):
     j=json.load(open(f)); p=pd.read_csv(f.replace('run_','probs_').replace('.json','.csv'))

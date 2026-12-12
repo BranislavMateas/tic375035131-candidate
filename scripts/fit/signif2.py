@@ -1,10 +1,10 @@
-"""v2 (lead author, after the interim review): null runs no longer mask phase 0.5 together with the null
+"""v2: null runs no longer mask phase 0.5 together with the null
 windows, and null offsets are kept >= 0.12 in phase from the transit, so masks never collide (in v1 null windows
 near phase 0.0/0.5 left short unmasked islands between masks, inflating the null scatter).
 Detection significance with an empirical null that treats null windows exactly like the transit window:
 for every null phase offset the detrending is redone with that window masked (trend interpolated/predicted
 through it), so in-transit and null depths are measured identically.
-usage: signif.py <2min|ffi> <method> <eph: search|ffionly> <n_offsets> [tag]
+usage: signif2.py <2min|ffi> <method> <eph: search|ffionly> <n_offsets> [tag]
 """
 import sys, time
 from multiprocessing import Pool

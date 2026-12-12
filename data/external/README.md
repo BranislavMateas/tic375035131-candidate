@@ -49,6 +49,17 @@ The January 2027 screening uses Siding Spring (149.07° E, 31.27° S, 1165 m), g
 | 2027-01-17 | 14:43 | 39.1° | −22.6° | 96.2° |
 | 2027-01-21 | 13:48 | 43.5° | −23.5° | 88.8° |
 
+### Possible overlap with the 1.261-day signal
+
+The [second search peak](../search/tic375035131_peaks.json) has a period of 1.261172012 d and an epoch of BTJD 1325.681167. For each primary event we propagate this clock to the nearest cycle and convert both times to UTC at Siding Spring. These are nominal predictions for an unvetted signal. The timing interval above belongs to the primary alone.
+
+| UTC date | Weaker midpoint | Weaker minus primary | Moon altitude | Illuminated fraction |
+|---|---:|---:|---:|---:|
+| 2027-01-17 | 14:50 | +7.8 min | −5.4° | 68.4% |
+| 2027-01-21 | 09:39 | −249.3 min | 32.4° | 98.5% |
+
+With nominal durations of 2.32 h and 1.49 h, the two dips could overlap on January 17. A combined dip could affect the measured depth and colour. Prefer January 21 for an isolated primary event if the expected precision allows for the bright sky. Lunar values refer to the primary midpoint. The [offline calculation](../../scripts/external/check.py) uses the Sun–Moon angle and distances at the observatory.
+
 ## Prior catalogue checks
 
 The [MAST index](https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html) contained the same 134 statistics filenames as the discovery analysis. The target's 25 period and epoch pairs were extracted from the original merged two-minute table. The script checks P, kP, P/k (k from 2 through 5), 3P/2 and 2P/3 to within 1%. It finds no matches. Entries from overlapping sector runs can repeat the same signal.

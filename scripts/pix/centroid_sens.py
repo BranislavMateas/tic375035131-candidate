@@ -7,7 +7,7 @@ from astropy.wcs import WCS
 from scipy.special import ndtr
 from scipy import stats
 from PRF import TESS_PRF
-W='/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437'; OUT=W+'/analysis/out/pix/'
+from pix_paths import RAW, OUT
 TID=5477414712199334016
 NAMED={TID:'target',5477414677839595776:'TIC 375035134',5477414673543374976:'TIC 375035130',5477414677839595136:'TIC 375035137'}
 G=pd.read_csv(OUT+'gaia_dr3_180as.csv'); G.loc[G.source_id==TID,'tmag']=13.4581
@@ -15,7 +15,7 @@ G=G[np.isfinite(G.tmag)].reset_index(drop=True); it=int(np.where(G.source_id==TI
 flux=10**(-0.4*(G.tmag.values-13.4581))
 R=np.load(OUT+'centroid_results.npz'); obs=R['obs']; cov_f=R['cov_f']; Dwin=float(R['Dwin'])
 S=pd.read_csv(OUT+'centroid_sectors.csv')
-fns={fits.getheader(f)['SECTOR']:f for f in glob.glob(f'{W}/analysis/data/spoc2min/*0000000375035131*lc.fits')}
+fns={fits.getheader(f)['SECTOR']:f for f in glob.glob(f'{RAW}/spoc2min/*0000000375035131*lc.fits')}
 def gauss_img(x0,y0,ny,nx,s):
     Y,X=np.mgrid[0:ny,0:nx]
     return (ndtr((X+0.5-x0)/s)-ndtr((X-0.5-x0)/s))*(ndtr((Y+0.5-y0)/s)-ndtr((Y-0.5-y0)/s))

@@ -4,8 +4,8 @@ A neighbour can host an eclipse of observed depth d only if its flux ratio to th
   dmag_max = -2.5 log10(d)."""
 import io, json, numpy as np, pandas as pd, requests
 from astroquery.mast import Catalogs
-A = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis'
-OUT = f'{A}/out/search'
+from survey_paths import SEARCH
+OUT = f'{SEARCH}'
 S = {199547573: dict(gaia=1642082309271554688, depth=650e-6), 382098683: dict(gaia=4762639241115869568, depth=360e-6),
      375035131: dict(gaia=5477414712199334016, depth=1000e-6)}
 def tap(q):

@@ -1,7 +1,9 @@
 """Readers for the BHAC15 (Baraffe et al. 2015) isochrone (Gaia bands) and track files."""
 import numpy as np, re
-DL = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/out/star/raw/dl/'
-def read_iso(fn=DL + 'BHAC15_iso.GAIA'):
+import os
+from pathlib import Path
+DL = Path(os.environ.get('TIC_BHAC15', Path(__file__).resolve().parents[2] / 'local/star/raw/dl'))
+def read_iso(fn=DL / 'BHAC15_iso.GAIA'):
     iso, age, cols = {}, None, None
     for line in open(fn):
         m = re.search(r't \(Gyr\) =\s*([0-9.]+)', line)
@@ -10,7 +12,7 @@ def read_iso(fn=DL + 'BHAC15_iso.GAIA'):
         if age is not None and line.strip() and not line.strip().startswith('!'):
             iso[age].append([float(v) for v in line.split()])
     return {a: dict(zip(cols, np.array(v).T)) for a, v in iso.items()}, cols
-def read_tracks(fn=DL + 'BHAC15_tracks+structure'):
+def read_tracks(fn=DL / 'BHAC15_tracks+structure'):
     rows = []
     for line in open(fn):
         s = line.split()

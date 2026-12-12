@@ -1,6 +1,6 @@
 """Ephemeris (P, T0) and T14 with uncertainties for the two weaker signals, from the FFI search data.
 Transit-masked biweight (0.5 d), symmetric 5-MAD clip, trapezoid least-squares fit; errors scaled by
-sqrt(chi2_red) and by the red-noise factor (null std / white) from agent D; plus a bootstrap over transit epochs.
+sqrt(chi2_red) and by the red-noise factor (null std / white) from the search analysis; plus a bootstrap over transit epochs.
 Usage: python weak_eph.py LCDIR OUTDIR"""
 import warnings; warnings.filterwarnings("ignore")
 import sys, json, numpy as np

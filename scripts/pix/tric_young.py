@@ -1,7 +1,7 @@
 # TRICERATOPS sensitivity run requested by the interim (Gemini) review: same scene/apertures as tric_multi.py, but
 # (1) target stellar parameters replaced by young-star values (TIC values are main-sequence relations),
-# (2) folded light curve from the primary pw_bw03 detrending (agent A), errors inflated by the red-noise factor beta.
-# Written by the lead author. Usage: python tric_young.py N depth beta
+# (2) folded light curve from the primary pw_bw03 detrending, errors inflated by the red-noise factor beta.
+# Usage: python tric_young.py N depth beta
 import warnings; warnings.filterwarnings("ignore")
 import sys,os,json,time,numpy as np
 import lightkurve as lk
@@ -13,20 +13,19 @@ _cache_dir = os.path.expanduser('~/.lightkurve/cache/tesscut')
 class _CachedSearch:
     def __init__(self, sec): self.sec = int(sec)
     def download_all(self, cutout_size=None, **kw):
-        m = sorted(glob.glob(f'{_cache_dir}/tess-s{self.sec:04d}-*_22x22_astrocut.fits'))
-        assert m, f'missing cached tesscut for sector {self.sec}'
-        return [lk.read(m[0])]
+        from cutouts import find_target_cutout
+        return [lk.read(str(find_target_cutout(_cache_dir, self.sec)))]
 lk.search_tesscut = lambda target=None, sector=None, **kw: _CachedSearch(sector)
-W='/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437'; OD=W+'/analysis/out/pix/tric/'
+from pix_paths import RAW, FIT, OD
 tic=375035131; N=int(float(sys.argv[1])); depth=float(sys.argv[2]); beta=float(sys.argv[3])
 P,t0=3.962060,2291.52385
-z=np.load(W+'/analysis/out/fit/lc_2min_pw_bw03_ffionly.npz'); t=z['t']; f=z['f']+1.0
+z=np.load(FIT / 'lc_2min_pw_bw03_ffionly.npz'); t=z['t']; f=z['f']+1.0
 ph=((t-t0+P/2)%P)-P/2; m=np.abs(ph)<0.3; ph,f=ph[m],f[m]
 be=np.arange(-0.3,0.3001,10/1440); i=np.digitize(ph,be); kk=[k for k in range(1,len(be)) if (i==k).sum()>10]
 bt=np.array([ph[i==k].mean() for k in kk]); bf=np.array([f[i==k].mean() for k in kk]); ee=np.array([f[i==k].std()/np.sqrt((i==k).sum()) for k in kk])
 err=float(np.median(ee))*beta
 secs=[];aps=[]
-for fn in sorted(glob.glob(f'{W}/analysis/data/spoc2min/*{tic:016d}*lc.fits')):
+for fn in sorted(glob.glob(f'{RAW}/spoc2min/*{tic:016d}*lc.fits')):
     h=fits.open(fn); sec=h[0].header['SECTOR']
     if sec in (13,39,69,96):
         apm=h[2].data; c0=h[2].header['CRVAL1P']; r0=h[2].header['CRVAL2P']; yy,xx=np.where((apm&2)>0); secs.append(sec); aps.append(np.c_[xx+c0,yy+r0])
