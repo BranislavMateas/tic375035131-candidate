@@ -1,6 +1,5 @@
 """Print the key numbers from all result JSONs (for writing SUMMARY.md)."""
 import sys, json, os
-sys.path.insert(0, '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/scripts/fit')
 from common import OUT
 
 
@@ -11,7 +10,7 @@ def J(fn):
 
 ds = J('detrend_stats_2min_ffionly.json')
 if ds:
-    print('### detrending (2-min, FFI-only-ephemeris mask)')
+    print('### detrending (2-min, retrospective FFI mask)')
     for m, v in ds.items():
         print(f"{m:8s} sigma_pt {v['sigma_point_median_ppm']:.0f} p2p {v['p2p_median_ppm']:.0f} rms1h {v['rms1h_median_ppm']:.0f} "
               f"beta(1-2h) {v['beta_1to2h']:.2f} ratios {[(k, round(x[0], 2), round(x[1], 2)) for k, x in v['beta_ratios'].items()]} "
@@ -37,7 +36,7 @@ for ds_, m in (('2min', 'pw_bw03'), ('2min', 'bw05'), ('2min', 'gp'), ('ffi', 'p
                   f"ph0.5 {mn[k+'_ph05'][0]*1e6:.0f}+-{mn[k+'_ph05'][1]*1e6:.0f}w ntr {mn[k+'_ntransits'][0]}")
 e = J('eph_ffionly.json')
 if e:
-    print('### FFI-only ephemeris'); print(json.dumps({k: v for k, v in e.items() if k != 'posterior'}, default=float))
+    print('### fitted FFI ephemeris'); print(json.dumps({k: v for k, v in e.items() if k != 'posterior'}, default=float))
     print({k: (round(v['med'], 6), round(v['lo'], 6), round(v['hi'], 6)) for k, v in e['posterior'].items()})
 for tag in ('2min_pw_bw03_all_null', '2min_pw_bw03_S1-69_null', '2min_pw_bw03_all_out'):
     f = J(f'fit_{tag}.json')

@@ -4,11 +4,10 @@ injected (R*=0.43 Rsun, M*=0.42 Msun, circular, quadratic LD u=(0.15,0.49), expo
 Recovery: any search peak with SDE>=9 and |P_rec/P_inj - 1|<0.01 (or at P_inj/2, 2 P_inj).
 usage: injrec.py <n_random> <n_candidate_like> """
 import sys, os, json, time
-sys.path.insert(0, '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/scripts/fit')
 import numpy as np
 
-OUTD = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/out/fit'
-TMP = '/tmp/claude-1000/-home-braniq--t3-scratch-2026-12-10-goal-prepare-a-short-honest-49af0437/8d0a3c2d-39fa-4f2c-bd3c-9a188d5db0b3/scratchpad/inj'
+from common import OUT as OUTD, DATA
+TMP = os.path.join(OUTD, 'injection_tmp')
 RS, MS = 0.43, 0.42
 RE_RS = 6371.0 / 695700.0
 
@@ -18,7 +17,7 @@ def inject(job):
     import search_orig as so
     i, P, rp_re, b, ph = job[:5]
     aR_fix = job[5] if len(job) > 5 else None
-    z = np.load('/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/data/lc_ffi/375035131.npz')
+    z = np.load(f'{DATA}/lc_ffi/375035131.npz')
     t, f, s = z['t'].astype(float), z['f'].astype(float), z['s'].astype(int)
     eph = json.load(open(f'{OUTD}/eph_ffionly.json'))
     dtc = ((t - eph['T0'] + eph['P'] / 2) % eph['P']) - eph['P'] / 2

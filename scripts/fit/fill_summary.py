@@ -1,7 +1,7 @@
 """Fill the PENDING_* blocks of SUMMARY.md from the final JSON outputs."""
 import json, os, sys
 import numpy as np
-OUT = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/out/fit'
+from common import OUT
 s = open(f'{OUT}/SUMMARY.md').read()
 
 
@@ -40,7 +40,7 @@ if 'PENDING_FFI_SECTION' in s and os.path.exists(f'{OUT}/fit_ffi_k_pw_bw03.json'
     lines = ["Geometry fixed at the medians of the 2-min conditional (non-grazing) fit: "
              f"P = {fx['P']:.7f}, T0 = {fx['T0']:.5f}, b = {fx['b']:.2f}, log10 ρ⋆ = {fx['log10rho']:.2f}, "
              f"q1 = {fx['q1']:.2f}, q2 = {fx['q2']:.2f}. Free: k, f0, jitter. TESS-SPOC FFI light curve detrended like the "
-             "2-min data (FFI-only-ephemeris mask); model integrated over 30-min (S1–13) or 10-min (S27–69) exposures "
+             "2-min data (retrospective FFI mask); model integrated over 30-min (S1–13) or 10-min (S27–69) exposures "
              "(exact boxcar on a 24-s grid, equivalent to supersampling); errors × per-season null factor "
              f"{', '.join(f'{a} {b:.2f}' for a, b in K['S1-69']['beta'].items())}.", '',
              '| FFI subset | k | model depth [ppm] | converged |', '|---|---|---|---|']

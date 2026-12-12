@@ -1,20 +1,27 @@
-# Out-of-sample random-ephemeris test (lead author's own check; revised after the Gemini interim review)
+# Fixed-timing recurrence in Sectors 87–98
 
-Script: `analysis/scripts/oos/oos_random_ephem.py`. Data: SPOC 2-min PDCSAP of TIC 375035131, Sectors 87, 89, 90, 93-98
-only (never used in the search). Detrending is blind (no transit mask), so the signal and every null trial are treated
-identically (this suppresses part of the transit depth: 682 ppm here vs ~1040 ppm with transit-masked detrending).
-Ephemeris tested: FFI-only (S1-69) MCMC ephemeris of agent A: P = 3.9620350 d, T0 = 2160.77567 BTJD; box |phase| < 0.4*T14, T14 = 2.27 h.
-Null: 20,000 random ephemerides, P' uniform in 3-5 d (close to P so the number of in-box points, hence the null variance,
-is comparable; v1 used 1-10 d, which mixed variances - fixed), random epoch, excluding P' within 2% of P, 0.8P, 1.25P and
-of integer/half-integer multiples of P_rot = 0.928 d. Trials overlap partly in time, so they are not strictly independent.
+[The script](../../scripts/oos/oos_random_ephem.py) uses 164,235 retained SPOC two-minute PDCSAP measurements from Sectors 87, 89, 90 and 93–98. These sectors were excluded from the discovery search. The analysis protocol changed after the later data were inspected. All three checks are retrospective.
 
-| Detrending (blind) | depth [ppm] | white err | null mean / std [ppm] | null >= obs (depth) | null >= obs (SNR) | p_emp | (d-mean)/std |
-|---|---|---|---|---|---|---|---|
-| prewhitening + biweight 0.3 d (lower noise) | 682 | 152 | -83 / 193 | 0 / 20000 | 0 / 20000 | < 5e-5 | 4.0 |
-| biweight 0.5 d only (rotation residuals remain) | 785 | 162 | -83 / 297 | 57 / 20000 | 48 / 20000 | 0.003 | 2.9 |
+The first row uses the [original FFI BLS peak](../search/funnel_cands_with_flags.csv) with P = 3.962088279 d, T0 = 1328.724249 BTJD and duration 2.185980 h. The other rows use P = 3.962035 d and T0 = 2160.77567 BTJD from a fit to Sectors 1–69 FFI fluxes. Its initial mask and the 2.27 h duration used information from all 41 two-minute sectors.
 
-v1 (P' 1-10 d) results, superseded: 10/20000 (pw_bw03), 375/20000 (bw05).
+| Timing and unmasked detrending | Depth ± white error (ppm) | Control mean / std (ppm) | Depth ≥ observed | SNR ≥ observed |
+|---|---:|---:|---:|---:|
+| [Discovery BLS, prewhitening + 0.3 d biweight](oos_random_ephem_pw_bw03_bls.json) | 742 ± 155 | −82 / 197 | 0 / 20,000 | 0 / 20,000 |
+| [Fitted FFI, prewhitening + 0.3 d biweight](oos_random_ephem_pw_bw03.json) | 682 ± 152 | −83 / 193 | 0 / 20,000 | 0 / 20,000 |
+| [Fitted FFI, 0.5 d biweight alone](oos_random_ephem_bw05.json) | 785 ± 162 | −80 / 297 | 57 / 20,000 | 48 / 20,000 |
 
-QLP S87-98 with the FFI-only ephemeris (re-detrended null, 266 phases, ~41 independent windows; `analysis/out/qlp/qlp375_null_ffieph.log`):
-1212 +- 204 ppm white, null std 318 ppm -> 3.8 sigma_emp (no mean subtraction) / 4.1 (mean-subtracted); no null window deeper (floor p ~ 1/42).
-(Earlier QLP run used the all-data ephemeris for S87-98 - data leakage, superseded.)
+Each run detrends once without transit masks, then evaluates the target and controls on the same residuals in boxes of width 0.8 times the specified duration. The random periods are uniform over 3–5 d with uniform phase (seed 42), excluding periods within 2% of P, 0.8P, 1.25P and integer or half-integer multiples of 0.928 d. Control windows can overlap. The JSON rank fractions use (count + 1) / 20,001. They describe this restricted comparison on the observed data and give no survey-wide false-alarm probability or probability of planetary origin.
+
+The [QLP reduction](../qlp/qlp375_null_ffieph.log) uses the fitted timing and shares photons with SPOC. Its later-sector depth is 1212 ± 204 ppm (white error), with a null standard deviation of 318 ppm and a mean-subtracted standardized depth of 4.1.
+
+## Second BLS peak at 1.261 d
+
+The discovery search returned [two more peaks](../search/tic375035131_peaks.json) after the 3.96-d transits were masked: 1.261172 d (SDE 9.27, SNR 7.70) and 14.734808 d (SDE 8.86, SNR 7.59). Both are below the survey thresholds (SDE ≥ 10, SNR ≥ 9). [This script](../../scripts/oos/second_peak.py) measures them at their original BLS period, epoch and duration in the same nine sectors. The detrending masks no transit, and cadences within 0.07 d of the 3.96-d transits are then dropped. [Full results](second_peak.json).
+
+| Detrending | 1.261 d: depth ± white error (ppm) | Control mean / std (ppm) | Depth ≥ observed | 14.735 d: depth ± white error (ppm) | Depth ≥ observed |
+|---|---:|---:|---:|---:|---:|
+| Prewhitening + 0.3 d biweight | 345 ± 106 | −97 / 139 | 14 / 20,000 | 32 ± 261 | 7,414 / 20,000 |
+| Prewhitening + 0.5 d biweight | 358 ± 106 | −105 / 152 | 28 / 20,000 | 158 ± 262 | 5,343 / 20,000 |
+| 0.5 d biweight alone | 536 ± 113 | −99 / 190 | 25 / 20,000 | −417 ± 277 | 14,525 / 20,000 |
+
+The 1.261-d dip recurs and the 14.7-d dip does not. The check is retrospective, and the 1.261-d signal has had no pixel-level or false-positive vetting. It is not reported as a planet candidate. Without its windows, the 3.96-d depth at the discovery BLS timing is 679 ± 160 ppm instead of 742 ± 155 ppm.

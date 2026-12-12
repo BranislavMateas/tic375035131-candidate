@@ -1,24 +1,37 @@
 """batman + emcee transit fit (circular orbit, quadratic LD in Kipping q1,q2 with Claret-2017 Gaussian priors on
 u1,u2, sigma=0.1; jitter added in quadrature to beta-inflated per-point errors; free flux offset)."""
-import sys, os, time, json
+import time, json
 import numpy as np
-sys.path.insert(0, '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/scripts/fit')
 from tmodel import GridLC, claret_prior, q_to_u, u_to_q, aR_from_rho, durations
 
 NAMES = ['P', 'T0', 'k', 'b', 'log10rho', 'q1', 'q2', 'f0', 'jit']
 NAMES_T14 = ['P', 'T0', 'k', 'b', 'T14', 'q1', 'q2', 'f0', 'jit']
+FFI_TIMING_LIMITS = (0.01, 0.1)  # days, half-widths for P and T0
 G = {}
 
 
 def init_worker(fn):
-    z = np.load(fn)
-    for k in z.files: G[k] = z[k]
+    # Workers can be reinitialised for a different data set in the same process.
+    G.clear()
+    with np.load(fn) as z:
+        G.update({key: z[key] for key in z.files})
     G['lc'] = GridLC()
+    G['u1m'], G['u2m'], _ = claret_prior()
+    G['fixed'] = json.loads(str(G.get('fixed_json', '{}')))
+    G['nongrazing'] = bool(G.get('nongrazing', False))
+    G['gauss'] = json.loads(str(G.get('gauss_json', '{}')))
+    # The original FFI timing run preceded the narrow-prior optimisation.
+    # A broad timing prior invalidates both precomputed epochs and window cuts.
+    if G.get('ffi_timing', False):
+        G['timing_limits'] = FFI_TIMING_LIMITS
+        return
+    G['timing_limits'] = (1e-4, 0.02)
+    dp, dt = G['timing_limits']
     # precomputed epoch numbers (valid while |P-Pref|*max|n| << window; enforced by the prior on P, T0)
     nep = np.round((G['t'] - float(G['T0ref'])) / float(G['Pref']))
     dtr = G['t'] - float(G['T0ref']) - nep * float(G['Pref'])
     # points that can never be in transit (|dt| > T14max/2 + max ephemeris shift): sufficient statistics only
-    inner = np.abs(dtr) < 0.125 + 0.02 + 1e-4 * np.max(np.abs(nep)) + 0.01
+    inner = np.abs(dtr) < 0.125 + dt + dp * np.max(np.abs(nep)) + 0.01
     G['in'] = {k: np.ascontiguousarray(G[k][inner]) for k in ('t', 'r', 'sig', 'expo')}
     G['in']['nep'] = np.ascontiguousarray(nep[inner])
     G['in']['groups'] = {float(e): np.where(G['in']['expo'] == e)[0] for e in np.unique(G['in']['expo'])}
@@ -26,10 +39,6 @@ def init_worker(fn):
     us, inv = np.unique(so, return_inverse=True)
     G['out_stats'] = (us, np.bincount(inv), np.bincount(inv, ro), np.bincount(inv, ro ** 2))
     G['nep'] = nep
-    G['u1m'], G['u2m'], _ = claret_prior()
-    G['fixed'] = json.loads(str(G['fixed_json'])) if 'fixed_json' in z.files else {}
-    G['nongrazing'] = bool(G['nongrazing']) if 'nongrazing' in z.files else False
-    G['gauss'] = json.loads(str(G['gauss_json'])) if 'gauss_json' in z.files else {}
 
 
 def t14_to_log10rho(T14, P, k, b):
@@ -63,7 +72,8 @@ def lnprior(p):
     if not (0 < p['q1'] < 1 and 0 < p['q2'] < 1): return -np.inf
     if not (-0.01 < p['f0'] < 0.01): return -np.inf
     if not (0 <= p['jit'] < 0.02): return -np.inf
-    if abs(p['P'] - float(G['Pref'])) > 1e-4 or abs(p['T0'] - float(G['T0ref'])) > 0.02: return -np.inf
+    dp, dt = G['timing_limits']
+    if abs(p['P'] - float(G['Pref'])) > dp or abs(p['T0'] - float(G['T0ref'])) > dt: return -np.inf
     if 'T14' in p and not (p['T14'] < 0.25): return -np.inf
     u1, u2 = q_to_u(p['q1'], p['q2'])
     lp = -0.5 * ((u1 - G['u1m']) / 0.1) ** 2 - 0.5 * ((u2 - G['u2m']) / 0.1) ** 2 if G['ldprior'] else 0.0
@@ -174,6 +184,7 @@ def run_mcmc(infile, start, free, nwalkers=40, maxsteps=40000, chunk=2000, nproc
     with ctx.Pool(nproc, initializer=_init_free, initargs=(infile, free)) as pool:
         moves = [(emcee.moves.DEMove(), 0.7), (emcee.moves.DESnookerMove(), 0.1), (emcee.moves.StretchMove(), 0.2)]
         sampler = emcee.EnsembleSampler(nwalkers, len(free), lnprob, pool=pool, moves=moves)
+        sampler.random_state = np.random.RandomState(seed).get_state()
         state = p0; n = 0; tau = None; t1 = time.time(); tau_old = None
         while n < maxsteps:
             state = sampler.run_mcmc(state, chunk, progress=False); n += chunk

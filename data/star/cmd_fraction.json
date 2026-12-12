@@ -1,0 +1,16 @@
+{
+ "adql": "SELECT source_id, parallax, phot_g_mean_mag, bp_rp, random_index FROM gaiadr3.gaia_source WHERE parallax > 10 AND parallax_over_error > 10 AND ruwe < 1.4 AND bp_rp BETWEEN 2.854 AND 2.956",
+ "target_bp_rp": 2.9047976,
+ "target_height_mag": 1.1770015033745338,
+ "half_width_mag": 0.05,
+ "all": {
+  "n_at_least_as_high": 133,
+  "n": 13463,
+  "fraction": 0.009878927430736092
+ },
+ "random_10pct": {
+  "n_at_least_as_high": 8,
+  "n": 1354,
+  "fraction": 0.005908419497784343
+ }
+}

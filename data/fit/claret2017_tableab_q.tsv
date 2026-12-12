@@ -1,0 +1,62 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-10T08:26:56 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-10T08:26:56	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A%2BA/600/A30/tableab&-out.max=500&-out.all&Teff=3100..3400&logg=4.5..5.0&Z=0	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+
+#RESOURCE=yCat_36000030
+#Name: J/A+A/600/A30
+#Title: Limb-darkening for TESS satellite (Claret, 2017)
+#INFO	ivoid=ivo://cds.vizier/j/a+a/600/a30	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/j/a+a/600/a30	    IVOID of underlying data collection
+#INFO	creator=Claret A.	    First author or institution
+#INFO	cites=bibcode:2017A&A...600A..30C	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2017	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/600/A30	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.36000030	    Dataset identifier that can be used for citation
+#INFO	publication_date=2017-04-11	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	J_A_A_600_A30_tableab:
+#Name: J/A+A/600/A30/tableab
+#Title: a,b quadratic LDCs PHOENIX (tables 4, 5, 15, 16
+#Column	recno	(I8)	Record number assigned by the VizieR team. Should Not be used for identification.	[ucd=meta.record]
+#Column	logg	(F5.2)	[2.5/6.0] Surface gravity	[ucd=phys.gravity]
+#Column	Teff	(F6)	[1500/12000] Effective temperature	[ucd=phys.temperature.effective]
+#Column	Z	(F4.1)	[0] Metallicity (log[M/H])	[ucd=phys.abund.Z]
+#Column	L/HP	(F4.1)	[2] Mixing-length parameter	[ucd=stat.fit.param]
+#Column	aLSM	(F8.4)	Quadratic limb darkening coefficient a (TESS LSM) (G2)	[ucd=phot.limbDark]
+#Column	bLSM	(F8.4)	Quadratic limb darkening coefficient b (TESS LSM) (G2)	[ucd=phot.limbDark]
+#Column	aPCM	(F8.4)	Quadratic limb darkening coefficient a (TESS FCM) (G2)	[ucd=phot.limbDark]
+#Column	bPCM	(F8.4)	Quadratic limb darkening coefficient b (TESS FCM) (G2)	[ucd=phot.limbDark]
+#Column	chi2	(F7.4)	SQRT(CHI2Q) (TESS LSM)	[ucd=stat.fit.chi2]
+#Column	Type	(A1)	[qsr] PHOENIX type of model (G1)	[ucd=meta.id;stat.fit]
+#Column	Mod	(A2)	[PD PC A] Model name (G3)	[ucd=meta.id;stat.fit]
+recno	logg	Teff	Z	L/HP	aLSM	bLSM	aPCM	bPCM	chi2	Type	Mod
+ 	[cm/s2]	K	[Sun]
+--------	-----	------	----	----	--------	--------	--------	--------	-------	-	--
+     291	 4.50	  3100	 0.0	 2.0	  0.1621	  0.4852	  0.1173	  0.6158	 0.2214	q	PC
+     292	 5.00	  3100	 0.0	 2.0	  0.1606	  0.4974	  0.1454	  0.5684	 0.2322	q	PC
+     299	 4.50	  3200	 0.0	 2.0	  0.1618	  0.4700	  0.1085	  0.6170	 0.2169	q	PC
+     300	 5.00	  3200	 0.0	 2.0	  0.1533	  0.4776	  0.1298	  0.5642	 0.2263	q	PC
+     307	 4.50	  3300	 0.0	 2.0	  0.1710	  0.4514	  0.1098	  0.6127	 0.2055	q	PC
+     308	 5.00	  3300	 0.0	 2.0	  0.1529	  0.4604	  0.1211	  0.5625	 0.2175	q	PC
+     315	 4.50	  3400	 0.0	 2.0	  0.1819	  0.4364	  0.1163	  0.6052	 0.1973	q	PC
+     316	 5.00	  3400	 0.0	 2.0	  0.1555	  0.4459	  0.1168	  0.5606	 0.2078	q	PC
+     865	 4.50	  3100	 0.0	 2.0	  0.1300	  0.5314	  0.1173	  0.6158	 0.2856	r	PC
+     866	 5.00	  3100	 0.0	 2.0	  0.1315	  0.5418	  0.1454	  0.5684	 0.2897	r	PC
+     873	 4.50	  3200	 0.0	 2.0	  0.1315	  0.5128	  0.1085	  0.6170	 0.2771	r	PC
+     874	 5.00	  3200	 0.0	 2.0	  0.1247	  0.5210	  0.1298	  0.5642	 0.2838	r	PC
+     881	 4.50	  3300	 0.0	 2.0	  0.1423	  0.4910	  0.1098	  0.6127	 0.2613	r	PC
+     882	 5.00	  3300	 0.0	 2.0	  0.1260	  0.5007	  0.1211	  0.5625	 0.2716	r	PC
+     889	 4.50	  3400	 0.0	 2.0	  0.1531	  0.4759	  0.1163	  0.6052	 0.2597	r	PC
+     890	 5.00	  3400	 0.0	 2.0	  0.1309	  0.4823	  0.1168	  0.5606	 0.2565	r	PC
+

@@ -7,3 +7,4 @@ paper/*.bbl
 paper/*.blg
 paper/_arxiv/
 paper/_arxiv_test/
+/local/

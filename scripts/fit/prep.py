@@ -4,7 +4,6 @@ usage: prep.py <dataset: 2min|ffi> <eph: search|ffionly> [methods comma-separate
 """
 import sys, time
 from multiprocessing import Pool
-sys.path.insert(0, '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/scripts/fit')
 from common import *
 
 

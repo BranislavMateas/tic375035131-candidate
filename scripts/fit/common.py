@@ -1,17 +1,19 @@
 """Shared helpers for the TIC 375035131 transit analysis (agent `fit`)."""
 import warnings; warnings.filterwarnings("ignore")
 import os, glob, json
+from pathlib import Path
 import numpy as np
 from astropy.io import fits
 from wotan import flatten
 
-W = '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437'
-DATA = f'{W}/analysis/data'
-OUT = f'{W}/analysis/out/fit'
-FIG = f'{W}/paper/figures'
+ROOT = Path(__file__).resolve().parents[2]
+DATA = os.environ.get('TIC_RAW', str(ROOT / 'local/discovery_2026-12-09/data'))
+OUT = os.environ.get('TIC_FIT_OUT', str(ROOT / 'data/fit'))
+FIG = os.environ.get('TIC_FIG', str(ROOT / 'paper/figures'))
 TIC = 375035131
 
-# blind FFI search ephemeris (S1-69 only) -- used for masking where no information from S87-98 may enter
+# Historical "search" mask seed from the preliminary all-sector two-minute
+# refinement, including S87-98. The original FFI BLS values are in the funnel CSV.
 P_SEARCH, T0_SEARCH, EP_SEARCH, ET0_SEARCH = 3.962064, 2291.5220, 3.8e-5, 0.003
 T14_H = 2.27                       # earlier trapezoid T14 [h]; used for mask/box widths only
 T14 = T14_H / 24.

@@ -1,10 +1,9 @@
-"""Out-of-sample test in SPOC 2-min S87-98 (never searched): timing from the FFI-only ephemeris (S1-69),
+"""Retrospective test in SPOC 2-min S87-98 (never searched): timing from the fitted FFI ephemeris (S1-69),
 transit shape from the batman fit to 2-min S1-69. Measures (a) template amplitude at the predicted times
 (only free parameter: amplitude), (b) chi2 of the zero-free-parameter prediction vs. no transit,
 (c) a common time offset scan. Empirical nulls from masked null windows (same detrending, window masked).
 usage: oos.py <method>"""
 import sys
-sys.path.insert(0, '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/scripts/fit')
 from common import *
 import signif
 from tmodel import GridLC, aR_from_rho, q_to_u

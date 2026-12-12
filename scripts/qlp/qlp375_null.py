@@ -9,7 +9,7 @@ from wotan import flatten
 from multiprocessing import Pool
 T14=2.27/24
 out=sys.argv[1]; nproc=int(sys.argv[2])
-# ephemeris: default = all-data ephemeris; for the out-of-sample test pass the FFI-only (S1-69) ephemeris
+# ephemeris: default = all-data ephemeris; for the retrospective test pass the fitted FFI (S1-69) ephemeris
 P=float(sys.argv[3]) if len(sys.argv)>3 else 3.962060
 t0=float(sys.argv[4]) if len(sys.argv)>4 else 2291.52385
 tag=sys.argv[5] if len(sys.argv)>5 else ''

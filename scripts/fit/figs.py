@@ -1,6 +1,5 @@
 """Paper figures: fig_transit.pdf, fig_epochs.pdf, fig_corner.pdf.  usage: figs.py <method>"""
 import sys
-sys.path.insert(0, '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/scripts/fit')
 from common import *
 import matplotlib
 matplotlib.use('Agg')
@@ -15,7 +14,7 @@ plt.rcParams.update({'font.size': 8, 'axes.labelsize': 8.5, 'xtick.labelsize': 7
                      'pdf.fonttype': 42, 'savefig.dpi': 300})
 C_DATA = '#1f3b73'      # binned data
 C_MOD = '#c0392b'       # model
-C_OOS = '#d35400'       # out-of-sample highlight
+C_OOS = '#d35400'       # later sectors
 C_GREY = '0.55'
 
 
@@ -135,10 +134,10 @@ if __name__ == '__main__':
     from matplotlib.lines import Line2D
     hl = [Line2D([], [], marker='o', ls='', color=C_DATA, ms=4), Line2D([], [], marker='D', ls='', color=C_OOS, ms=4),
           Line2D([], [], marker='s', ls='', mfc='white', color=C_GREY, ms=3.2)]
-    ax.legend(hl, ['2-min', '2-min, out-of-sample', 'FFI (same transits)'], loc='lower left', frameon=False,
+    ax.legend(hl, ['2-min', '2-min, S87-98', 'FFI (same transits)'], loc='lower left', bbox_to_anchor=(0, 0.075), frameon=False,
               fontsize=6.3, handletextpad=0.3, borderaxespad=0.2)
     ax.text(0.03, 0.93, '(a)', transform=ax.transAxes, fontsize=8.5, fontweight='bold')
-    # (b) S87-98 folded at the FFI-only ephemeris, predicted model (shape from 2-min S1-69, no free parameters)
+    # (b) S87-98 folded at the fitted FFI ephemeris, predicted model (shape from 2-min S1-69, no free parameters)
     eph = json.load(open(f'{OUT}/eph_ffionly.json'))
     tg, m0, info = make_template(method, 'map')
     tg2, m02, info2 = make_template(method, 'nongrazing')

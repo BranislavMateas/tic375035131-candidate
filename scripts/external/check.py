@@ -1,0 +1,193 @@
+"""Recompute the 12 December 2026 archival checks offline. Print JSON to stdout."""
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+import zipfile
+
+import astropy.units as u
+import astropy_healpix as hp
+import numpy as np
+from astropy.coordinates import AltAz, EarthLocation, SkyCoord, get_body, get_sun
+from astropy.io import fits
+from astropy.time import Time
+from astropy.utils import iers
+
+DATA = Path(__file__).resolve().parents[2] / "data"
+EXT = DATA / "external"
+SOURCE = "5477414712199334016"
+STAR = SkyCoord(99.647286, -62.560481, unit="deg")
+P, T0, DURATION = 3.9620626, 2459560.94480, 2.32  # days, BJD TDB, hours
+GEO = EarthLocation.from_geocentric(0, 0, 0, unit="m")
+SSO = EarthLocation.from_geodetic(149.07, -31.27, 1165)
+iers.conf.auto_download = False
+iers.conf.auto_max_age = None
+
+
+def read(name):
+    with (EXT / (name + ".csv")).open() as f:
+        return list(csv.DictReader(f))
+
+
+def column(rows, key):
+    return np.array([float(row[key]) for row in rows])
+
+
+def bjd(mjd, site=GEO):
+    times = Time(mjd, format="mjd", scale="utc", location=site)
+    return (times.tdb + times.light_travel_time(STAR)).jd
+
+
+def phase(times):
+    cycles = np.rint((times - T0) / P).astype(int)
+    return cycles, (times - T0 - cycles * P) * 24
+
+
+def posterior_counts(times, post):
+    # Evaluate P, T0 and duration jointly, retaining correlations and using BTJD.
+    counts = []
+    for sl in np.array_split(np.arange(len(post["P"])), 64):
+        p = post["P"][sl, None]
+        delta = (times - 2457000) - post["T0"][sl, None]
+        offsets = delta - np.rint(delta / p) * p
+        counts.extend((np.abs(offsets) * 48 < post["T14_h"][sl, None]).sum(axis=1))
+    return np.percentile(counts, [16, 50, 84]).tolist()
+
+
+def photometry(times, rows, duration):
+    cycles, dt = phase(times)
+    groups = np.cumsum(np.r_[False, np.diff(times) > 15])
+    mag = np.column_stack([column(rows, k) for k in ("w1mpro", "w2mpro")])
+    deficits = []
+    for j in range(40):
+        inside = np.abs((dt - j * P * 24 / 40 + 12 * P) % (24 * P) - 12 * P) < duration / 2
+        if j == 0:
+            result = dict(kept=len(times), inside=int(inside.sum()), cycles=len(set(cycles[inside])))
+        residual = []
+        for g in np.unique(groups[inside]):
+            same = groups == g
+            baseline = mag[same & ~inside]
+            if not len(baseline):
+                raise ValueError("No reference points in visit")
+            residual.extend(mag[same & inside] - np.median(baseline, axis=0))
+        deficits.append(1e6 * np.mean(1 - 10 ** (-0.4 * np.array(residual)), axis=0))
+    ctrl = np.array(deficits[1:])
+    mad = np.median(np.abs(ctrl - np.median(ctrl, axis=0)), axis=0) * 1.4826
+    for i, band in enumerate(("W1", "W2")):
+        result[band] = dict(depth_ppm=round(deficits[0][i]), control_mad_scaled_ppm=round(mad[i]))
+    return result
+
+
+def archives(post):
+    raw = sorted(read("neowise"), key=lambda r: float(r["mjd"]))
+    assert len(set(column(raw, "mjd"))) == len(raw)
+    assert max(column(raw, "dist")) <= 2.5
+    good = [r for r in raw if float(r["qual_frame"]) > 0 and r["cc_flags"] == "0000"
+            and r["ph_qual"] == "AA" and r["moon_masked"] == "00" and float(r["saa_sep"]) > 5]
+    strict = [r for r in good if r["nb"] == "1" and r["w1frtr"] == r["w2frtr"] == "0000"]
+
+    def corrected(rows):
+        mjd = column(rows, "mjd")
+        return bjd(mjd - np.where(mjd < 57196.47882488, 1.57, 0.57) / 86400)
+
+    times = corrected(good)
+    neo = {str(h): photometry(times, good, h) for h in (1.82, DURATION, 3.1)}
+    neo.update(raw=len(raw), strict=photometry(corrected(strict), strict, DURATION),
+               count_p16_50_84=posterior_counts(times, post))
+    # Catalogued MJD without the small IRSA clock correction, as in the initial check.
+    neo["uncorrected"] = photometry(bjd(column(good, "mjd")), good, DURATION)
+    wise = read("wise")
+    wi = bjd(column(wise, "mjd"))
+    ident, = read("skyid")
+    sky = read("sky")
+    assert ident["gaia_dr3_id1"] == SOURCE and all(r["object_id"] == ident["object_id"] for r in sky)
+    sk = bjd(column(sky, "date") + column(sky, "exp_time") / 172800, SSO)
+    result = {"NEOWISE": neo}
+    for name, times in (("AllWISE", wi), ("SkyMapper", sk)):
+        _, dt = phase(times)
+        result[name] = dict(raw=len(dt), inside=int(sum(abs(dt) < DURATION / 2)),
+                            closest_h=round(float(min(abs(dt))), 3),
+                            count_p16_50_84=posterior_counts(times, post))
+    return result
+
+
+def catalogs():
+    gaia, = read("gaia_source")
+    rv, = read("all_source_rvs")
+    flags, = read("all_source_flags")
+    rot, = read("vari_rotation_modulation")
+    assert all(r["source_id"] == SOURCE for r in [gaia, rv, flags, rot, *read("vari_classifier_result")])
+    dr3 = next(r for r in read("../pix/gaia_dr3_180as") if r["source_id"] == SOURCE)
+    # First-order tangent-plane motion from J2016.0 to J2017.5.
+    position = SkyCoord(float(dr3["ra"]), float(dr3["dec"]), unit="deg")
+    years = float(gaia["ref_epoch"]) - float(dr3["ref_epoch"])
+    expected = position.spherical_offsets_by(float(dr3["pmra"]) * years * u.mas,
+                                             float(dr3["pmdec"]) * years * u.mas)
+    sep = expected.separation(SkyCoord(float(gaia["ra"]), float(gaia["dec"]), unit="deg")).mas
+    assert sep < 10 and rv["radial_velocity_single_is_valid"] == "true"
+    v, e = float(gaia["radial_velocity"]), float(gaia["radial_velocity_error"])
+    assert v == float(rv["radial_velocity_single"]) and e == float(rv["radial_velocity_single_error"])
+    gaia_check = dict(offset_mas=round(float(sep), 3), ruwe=float(gaia["ruwe"]),
+                      variability=flags["phot_variable_best_class"], valid_rotation_segments=int(rot["num_valid_segments"]),
+                      rv_kms=v, rv_error_kms=e, rv_transits=int(rv["rv_nb_transits"]),
+                      rv_outlier_score=float(rv["rv_single_outlier_probability"]),
+                      has_systemic_rv=rv["has_systemic_rv"] == "true",
+                      nominal_residuals=[round(float(abs(v - p) / np.hypot(e, s)), 3)
+                                         for p, s in [(21.5, 1.2), (24.7, 0.7)]])
+    tce = read("tce")
+    assert all(r["ticid"] == "375035131" for r in tce)
+    ratios = np.array([1, 2, 3, 4, 5, 1/2, 1/3, 1/4, 1/5, 3/2, 2/3])
+    matches = (abs(column(tce, "tce_period")[:, None] / (P * ratios) - 1) < 0.01).any(axis=1)
+    return {"Gaia_DR4": gaia_check, "TCE": {"total": len(tce), "matching": int(matches.sum())},
+            "Gaia_candidate_rows": len(read("gaia_exoplanet_candidates")),
+            "Gaia_transit_rows": len(read("vari_planetary_transit"))}
+
+
+def plato():
+    moc = EXT / "lops2_footprints_moc.zip"
+    assert hashlib.md5(moc.read_bytes()).hexdigest() == "e0d99c493e5c46f2e91a58eeea1c54d2"
+    regions = []
+    with zipfile.ZipFile(moc) as archive:
+        for name in archive.namelist():
+            with fits.open(io.BytesIO(archive.read(name))) as h:
+                levels, indexes = hp.uniq_to_level_ipix(h[1].data["UNIQ"])
+                if any(np.any(indexes[levels == level] == hp.lonlat_to_healpix(
+                        STAR.ra, STAR.dec, 2 ** int(level), order="nested")) for level in np.unique(levels)):
+                    regions.append(name)
+    pic = read("pic")
+    pos = SkyCoord(column(pic, "RAdeg"), column(pic, "DEdeg"), unit="deg")
+    distance = STAR.separation(pos).arcsec
+    return dict(regions=sorted(regions), same_id=any(r["StarName"] == "Gaia DR3 " + SOURCE for r in pic),
+                nearest=pic[np.argmin(distance)]["StarName"], sep_arcsec=round(float(min(distance)), 3))
+
+
+def windows(post):
+    # All January 2027 transits at Siding Spring. Invert the light-time correction.
+    epochs = np.arange(466, 474)
+    centers = Time(T0 + epochs * P, format="jd", scale="tdb", location=SSO)
+    mid = centers
+    for _ in range(2):
+        mid = (centers - mid.light_travel_time(STAR)).utc
+    grid = mid[:, None] + np.arange(-150, 151) * u.min
+    frame = AltAz(obstime=grid, location=SSO)
+    alt = STAR.transform_to(frame).alt.deg.min(axis=1)
+    sun = get_sun(grid).transform_to(frame).alt.deg.max(axis=1)
+    moon = get_body("moon", mid, SSO)
+    at_mid = AltAz(obstime=mid, location=SSO)
+    sep = moon.transform_to(at_mid).separation(STAR.transform_to(at_mid)).deg
+    result = []
+    for i in np.flatnonzero((alt > 30) & (sun < -18)):
+        n = epochs[i]
+        offset = (post["T0"] + n * post["P"] - (centers[i].jd - 2457000)) * 1440
+        result.append(dict(epoch=int(n), mid_utc=mid[i].iso, min_alt_deg=round(float(alt[i]), 1),
+                           max_sun_deg=round(float(sun[i]), 1), moon_deg=round(float(sep[i]), 1),
+                           offset_min_p16_50_84=np.percentile(offset, [16, 50, 84]).round(1).tolist()))
+    return result
+
+
+if __name__ == "__main__":
+    with np.load(DATA / "fit/post_2min_pw_bw03_all_null_ng.npz") as z:
+        post = {k: z[k] for k in ("P", "T0", "T14_h")}
+    results = {**catalogs(), **archives(post), "PLATO": plato(), "Siding_Spring": windows(post)}
+    print(json.dumps(results, indent=2, allow_nan=False))

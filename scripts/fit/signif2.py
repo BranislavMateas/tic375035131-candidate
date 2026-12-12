@@ -8,7 +8,6 @@ usage: signif.py <2min|ffi> <method> <eph: search|ffionly> <n_offsets> [tag]
 """
 import sys, time
 from multiprocessing import Pool
-sys.path.insert(0, '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/scripts/fit')
 from common import *
 from prep import get_eph
 

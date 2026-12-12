@@ -1,7 +1,8 @@
 """Fast transit model: batman (quadratic LD, circular orbit) evaluated once per call on a fine grid of time
 from mid-transit, exposure-integrated exactly by a boxcar of the exposure length, then linearly interpolated
 to the data. Exact for a strictly periodic (no TTV) transit."""
-import numpy as np, batman, json
+from pathlib import Path
+import numpy as np, batman
 
 G_CGS = 6.674e-8
 DT_GRID_MIN = 0.4
@@ -9,10 +10,10 @@ HALF = 0.45
 EXPS = (2.0, 10.0, 30.0)
 
 
-def claret_prior(fn='/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/out/fit/claret2017_tableab_q.tsv'):
+def claret_prior(fn=Path(__file__).resolve().parents[2] / 'data/fit/claret2017_tableab_q.tsv'):
     """Mean TESS quadratic LD (LSM, PHOENIX q and r models) of Claret (2017) for Teff 3200-3300 K, logg 4.5-5.0, Z=0."""
     rows = []
-    for l in open(fn):
+    for l in Path(fn).read_text().splitlines():
         if l.startswith('#') or not l.strip() or l.startswith('recno') or l.startswith('-') or l.startswith(' \t'): continue
         p = l.split('\t')
         try:

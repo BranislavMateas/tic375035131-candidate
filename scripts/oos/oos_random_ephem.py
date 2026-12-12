@@ -1,19 +1,41 @@
-"""Out-of-sample test for TIC 375035131 with a random-ephemeris null.
-Data: SPOC 2-min PDCSAP, sectors >= 87 only (never used in the search).
-Detrending is BLIND (no transit mask), so the signal and every null trial are treated identically.
-Signal: weighted box depth within |phase| < 0.4*T14 at the ephemeris predicted from the FFI search data (S1-69).
-Null: the same statistic for many random ephemerides with P' in 3-5 d (close to P, so the number of in-transit points
-and hence the null variance is comparable), random epoch, excluding P' within 2% of P, 4P/5, 5P/4 and of
-integer and half-integer multiples of P_rot. Both raw depth and SNR (depth/white error) are compared;
-the empirical p-value is the fraction of null trials >= observed.
-Usage: python oos_random_ephem.py DATA_DIR OUT_DIR P T0 T14_h [method]"""
-import warnings; warnings.filterwarnings("ignore")
-import sys, glob, json, numpy as np
+"""Retrospective unmasked test in the nine S87-98 SPOC two-minute light curves.
+
+Use --bls for the discovery FFI period, epoch and duration, or supply all
+three values explicitly. Each trial uses the same unmasked residuals.
+The random periods exclude a 2% interval around P, 0.8P, 1.25P and integer
+and half-integer multiples of 0.928 d. Ranks use the plus-one convention.
+"""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
 from astropy.io import fits
 from astropy.timeseries import LombScargle
 from wotan import flatten
-ddir,out,P,T0,T14h=sys.argv[1],sys.argv[2],float(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5])
-method=sys.argv[6] if len(sys.argv)>6 else 'pw_bw03'
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('ddir', type=Path)
+parser.add_argument('out', type=Path)
+parser.add_argument('P', type=float, nargs='?')
+parser.add_argument('T0', type=float, nargs='?')
+parser.add_argument('T14h', type=float, nargs='?')
+parser.add_argument('method', nargs='?', choices=['pw_bw03', 'bw05'], default='pw_bw03')
+parser.add_argument('--bls', action='store_true')
+args = parser.parse_args()
+method = args.method
+P, T0, T14h = args.P, args.T0, args.T14h
+if args.bls:
+    if any(v is not None for v in (P, T0, T14h)):
+        parser.error('--bls reads all timing values from the search archive')
+    table = Path(__file__).resolve().parents[2] / 'data/search/funnel_cands_with_flags.csv'
+    with table.open() as fh:
+        row, = (r for r in csv.DictReader(fh) if r['tic'] == '375035131' and r['it'] == '0')
+    P, T0, T14h = (float(row[key]) for key in ('P', 't0', 'dur_h'))
+elif None in (P, T0, T14h):
+    parser.error('specify --bls or P T0 T14h')
+args.out.mkdir(parents=True, exist_ok=True)
 T14=T14h/24; Prot=0.928
 def prewhiten(t,r,maxit=5,thr=0.03):          # as in the search pipeline (search.py)
     for it in range(maxit):
@@ -25,17 +47,29 @@ def prewhiten(t,r,maxit=5,thr=0.03):          # as in the search pipeline (searc
         X=np.array(X).T; c,*_=np.linalg.lstsq(X,r,rcond=None); r=r-X@c+c[0]
     return r
 T=[];F=[];W=[]
-for fn in sorted(glob.glob(f'{ddir}/*0000000375035131*lc.fits')):
-    h=fits.open(fn); sec=h[0].header['SECTOR']
-    if sec<87: continue
-    x=h[1].data; m=(x['QUALITY']==0)&np.isfinite(x['PDCSAP_FLUX'])&np.isfinite(x['TIME'])
-    t=np.array(x['TIME'][m],float); f=np.array(x['PDCSAP_FLUX'][m],float); f/=np.median(f)
+sectors = [87, 89, 90, 93, 94, 95, 96, 97, 98]
+seen = set()
+for fn in sorted(args.ddir.glob('*0000000375035131*lc.fits')):
+    with fits.open(fn) as h:
+        sec = h[0].header['SECTOR']
+        if sec not in sectors:
+            continue
+        if sec in seen:
+            raise ValueError(f'Duplicate SPOC input for sector {sec}')
+        seen.add(sec)
+        x = h[1].data
+        m = (x['QUALITY'] == 0) & np.isfinite(x['PDCSAP_FLUX']) & np.isfinite(x['TIME'])
+        t = np.array(x['TIME'][m], float)
+        f = np.array(x['PDCSAP_FLUX'][m], float)
+        f /= np.median(f)
     if method=='pw_bw03':
         r=prewhiten(t,f-1)+1; r=flatten(t,r,method='biweight',window_length=0.3,break_tolerance=0.4)-1
     else:
         r=flatten(t,f,method='biweight',window_length=0.5,break_tolerance=0.4)-1
     ok=np.isfinite(r); mad=1.4826*np.median(np.abs(r[ok])); ok&=np.abs(r)<5*mad
     T.append(t[ok]);F.append(r[ok]);W.append(np.full(ok.sum(),1/mad**2))
+if seen != set(sectors):
+    raise ValueError(f'Missing SPOC sectors: {sorted(set(sectors) - seen)}')
 t=np.concatenate(T);f=np.concatenate(F);w=np.concatenate(W); wf=w*f
 def depth(P_,T0_):
     m=np.abs(((t-T0_+P_/2)%P_)-P_/2)<0.4*T14
@@ -48,10 +82,15 @@ while len(nul)<N:
     if any(abs(Pp/b-1)<0.02 for b in bad): continue
     a,b_,_=depth(Pp,rng.uniform(t.min(),t.min()+Pp)); nul.append(a); nsn.append(a/b_)
 nul=np.array(nul); nsn=np.array(nsn); k=int(np.sum(nul>=d)); ks=int(np.sum(nsn>=d/e))
-res=dict(method=method,n_points=int(len(t)),depth_ppm=d*1e6,white_err_ppm=e*1e6,n_in=int(n),
+res=dict(method=method, timing='discovery_bls' if args.bls else 'supplied',
+         P_days=P, T0_btjd=T0, duration_h=T14h, sectors=sectors, seed=42,
+         n_points=int(len(t)),depth_ppm=d*1e6,white_err_ppm=e*1e6,n_in=int(n),
          null_n=N,null_mean_ppm=float(nul.mean()*1e6),null_std_ppm=float(nul.std()*1e6),null_max_ppm=float(nul.max()*1e6),
          sigma_emp=float((d-nul.mean())/nul.std()),n_null_ge_obs=k,p_emp=(k+1)/(N+1),
          snr_obs=float(d/e),snr_null_mean=float(nsn.mean()),snr_null_std=float(nsn.std()),n_null_snr_ge_obs=ks,p_emp_snr=(ks+1)/(N+1),
          sigma_emp_snr=float((d/e-nsn.mean())/nsn.std()),
          null_quantiles_ppm={q:float(np.quantile(nul,q)*1e6) for q in (0.5,0.9,0.99,0.999,0.9999)})
-json.dump(res,open(f'{out}/oos_random_ephem_{method}.json','w'),indent=1); print(json.dumps(res,indent=1))
+suffix = '_bls' if args.bls else ''
+with (args.out / f'oos_random_ephem_{method}{suffix}.json').open('w') as fh:
+    json.dump(res, fh, indent=1)
+print(json.dumps(res, indent=1))

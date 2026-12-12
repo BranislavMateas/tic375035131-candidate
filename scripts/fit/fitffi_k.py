@@ -2,7 +2,6 @@
 integrated over the exposure) for k with the geometry (P, T0, b, rho*, q1, q2) fixed at the posterior medians of
 the 2-min fit. Free: k, f0, jitter.  usage: fitffi_k.py <method>"""
 import sys
-sys.path.insert(0, '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/scripts/fit')
 from common import *
 from fitlib import run_mcmc, derived, summarize
 from eph_ffi import group_beta

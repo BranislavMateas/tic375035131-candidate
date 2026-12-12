@@ -3,7 +3,6 @@ usage: fit2min.py <method> <subset: all|S1-69> <betamode: null|out> [maxsteps]
 betamode null: per-season-group inflation = empirical-null std / white error of the in-transit box (signif.py)
 betamode out : single time-averaging beta of out-of-mask residuals at 1-2 h (prep.py)"""
 import sys
-sys.path.insert(0, '/home/braniq/.t3/scratch/2026-12-10-goal-prepare-a-short-honest-49af0437/analysis/scripts/fit')
 from common import *
 from fitlib import NAMES_T14 as NAMES, run_mcmc, derived, summarize
 from tmodel import claret_prior, u_to_q

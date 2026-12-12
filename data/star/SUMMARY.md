@@ -94,7 +94,8 @@ Background: 24,577 Gaia DR3 stars, ϖ > 10 mas, ϖ/σ > 10, RUWE < 1.4, BP−RP 
   |BP−RP − 2.905| < 0.05 (that median is 0.24 mag fainter than EEM).
 - MS width at this colour (100-pc sample, robust σ after removing the slope): **0.41 mag**; total uncertainty on
   ΔM_G (MS width ⊕ colour ⊕ parallax) = **0.41 mag**. Parallax contributes only 0.004 mag.
-- Only **0.54 % (7/1299)** of 100-pc stars at this colour lie ≥ 1.18 mag above the EEM sequence; 2.2 % lie ≥ 0.753 mag
+- **Superseded on 12 December 2026.** All DR3 stars in the colour interval give **1.0 % (133/13,463)**, excluding the target ([script](../../scripts/star/cmd_fraction.py), [counts](cmd_fraction.json)). The earlier 10 % sample gave 0.54 % (7/1299), and the same cut now gives 8/1354.
+- In that earlier sample, 7/1299 100-pc stars at this colour lie ≥ 1.18 mag above the EEM sequence; 2.2 % lie ≥ 0.753 mag
   above it.
 - Excess above the equal-mass-binary line (MS − 0.753): 0.42 mag (EEM) / 0.66 mag (100-pc median) → 1.0–1.6σ.
   So an unresolved equal-mass binary of *old* stars is disfavoured but not excluded by the CMD alone; a young single
@@ -146,6 +147,8 @@ Method choices (stated explicitly):
   (The planet agent should use its own fitted a/R★; these are for orientation only.)
 
 ## 4. Kinematics and youth (BANYAN Σ)
+
+**Gaia DR4 update, 12 December 2026.** The [archival cross-check](../external/README.md) finds a single-star velocity of 20.79 ± 4.24 km/s with an outlier score of 0.45 and no systemic velocity solution. Both astrometry-only predictions are compatible with it at the quoted precision. The BANYAN calculations below retain DR3 astrometry without RV. DR4 RUWE is 1.004. The SOLARLIKE variability label supplies no new reliable rotation period.
 
 Scripts: `04_banyan.py` (target, co-mover), `05_banyan_calib.py` (calibration), `12_uvw_rvgrid.py` (UVW, RV grid).
 Inputs: Gaia DR3 ra, dec, pmra, pmdec (+errors), parallax (+error); **no RV**. Package: `banyan_sigma`
@@ -236,10 +239,9 @@ a measured RV in that range would not by itself discriminate strongly under thos
 favours membership for RV ≈ 22.5–27 km/s.
 
 **Membership caveat for the paper:** all membership assignments (BANYAN Σ, Lee et al. 2022, Luhman 2024, Kounkel &
-Covey 2019) use Gaia astrometry without an RV for this star; membership is provisional until an RV (predicted
-21–22 km/s for the MOCAdb Car-Ext/CPL8/FCCN models) and a Li 6708 Å measurement are obtained.
+Covey 2019) use Gaia astrometry without an RV for this star; membership remains provisional pending precise multi-epoch RVs and a Li 6708 Å measurement.
 
-## 5. Rotation and activity (SPOC 2-min PDCSAP, 41 sectors, 2018–2025)
+## 5. Rotation and activity (SPOC 2-min PDCSAP, 41 sectors, 2018–2026)
 
 Script: `06_rotation.py`; tables `rotation_per_sector.csv`, `flare_candidates.csv`; log `06_rotation.log`;
 figure script `09_fig_rotation.py`.
@@ -337,7 +339,7 @@ is 33.7 (+2.0/−1.9) Myr, as well as to the Theia 113 string (Kounkel & Covey 2
 of 0.02 % with the current models (Gagné et al. 2026; best hypothesis the Platais 8 corona, predicted RV 21.5 km s⁻¹)
 but 43 % with the original models (Gagné et al. 2018; Carina 57 %); among 2,000 random Gaia DR3 stars at the same
 distance within 25° of the target, 0.45 % and 4.6 %, respectively, reach field probabilities as low as these. We
-therefore regard membership in the Carina/Car-Ext complex as probable but unconfirmed pending a radial velocity. In the SPOC 2-min light curves we measure P_rot = 0.928 d in all 41 sectors
+therefore regard membership in the Carina/Car-Ext complex as probable but unconfirmed pending precise multi-epoch radial velocities. In the SPOC 2-min light curves we measure P_rot = 0.928 d in all 41 sectors
 (2018–2025), with an amplitude that varies between 0.4 and 1.5 % (half peak-to-peak), as also noted by Ramsay et al.
 (2024), and ~0.17 flares per day with peak amplitude ≳ 2.5 %. Rapid rotation and flaring are consistent with youth
 (Newton et al. 2016, 2017) but are not precise age indicators for a mid-M dwarf.
@@ -383,6 +385,6 @@ scipy, pandas, matplotlib.
 - CDS Strasbourg (SIMBAD, VizieR) was down; used the CfA mirrors (simbad.harvard.edu, vizier.cfa.harvard.edu).
   Pecaut & Mamajek 2013 young-star table (J/ApJS/208/9) not retrieved → no young-star colour–Teff/BC scale applied.
 - The Gaia passband version of the BHAC15 `GAIA` isochrone file is undocumented; magnetic (Feiden 2016) models not run.
-- No RV, no Li, no spectrum exist for the star (none found in the catalogues checked).
+- The DR4 velocity is discussed in §4. We have no lithium measurement or independent spectroscopic classification.
 - Flare energies not computed; flare detection threshold is conservative.
 - Kaltenegger et al. 2021 catalogue row not inspected (VizieR returned an error for that query).
