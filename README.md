@@ -49,9 +49,11 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1
 export TIC_FIT_OUT="$PWD/local/fit"
 python scripts/fit/test_timing.py -v
 python scripts/fit/eph_ffi.py --replay
+cp data/fit/{lc_2min_pw_bw03_ffionly.npz,signif_2min_pw_bw03_ffionly.json,eph_ffionly.json} local/fit/
+python scripts/fit/alt_models.py local/fit/alt_models.json
 ```
 
-These commands use the archived light curves, seasonal noise factors, Claret coefficients and 920 retained draws in `data/fit/`. Replay checks the draws against the original FFI timing model, recomputes summaries and repeats 300 epoch resamplings (seeds 1000–1299). The adopted timing uncertainties come from MCMC. The bootstrap is diagnostic. For a fresh 40-walker FFI chain with up to 40,000 steps, run `TIC_FIT_OUT="$PWD/local/fresh" python scripts/fit/eph_ffi.py pw_bw03`. A fresh chain can differ from the archived draws.
+These commands use the archived light curves, seasonal noise factors, Claret coefficients and 920 retained draws in `data/fit/`. `alt_models.py` compares the planet model with grazing and eclipsing-binary alternatives (about 10 minutes). Replay checks the draws against the original FFI timing model, recomputes summaries and repeats 300 epoch resamplings (seeds 1000–1299). The adopted timing uncertainties come from MCMC. The bootstrap is diagnostic. For a fresh 40-walker FFI chain with up to 40,000 steps, run `TIC_FIT_OUT="$PWD/local/fresh" python scripts/fit/eph_ffi.py pw_bw03`. A fresh chain can differ from the archived draws.
 
 To repeat the raw-data checks, set `TIC_RAW` to a directory containing `spoc2min/` with the original SPOC two-minute light-curve FITS files from MAST. The seed refinement uses all 41 sectors. The four recurrence runs need only Sectors 87, 89, 90 and 93–98.
 

@@ -164,7 +164,7 @@ Sampler: emcee, 40 walkers, moves = DE 0.7 / DE-snooker 0.1 / stretch 0.2, 6 pro
 τ(P) = 256, τ(T0) = 180, τ(q1, q2, f0, s) ≈ 110–120 (> 150 τ: fine), but τ(k) = 1856, τ(T14) = 1376, τ(b) = 976 and still
 rising: the chain hops between a flat-bottomed solution (k ≈ 0.034, b ≈ 0.5) and a V-shaped **grazing** family
 (b > 1 − k, k up to ≈ 0.2), which contained 17 % of the samples. The relative weight of the two families is therefore
-not reliable. Direct optimisation (`grazing_check.log`): best grazing solution (k = 0.15–0.22, b = 1.11–1.18,
+not reliable. Direct optimisation (`grazing_check.log`, superseded by section 9b): best grazing solution (k = 0.15–0.22, b = 1.11–1.18,
 T14 ≈ 3.1 h) is worse than the best non-grazing one by Δln posterior ≈ 2.5 (Δχ² ≈ 5 with the β-inflated errors; it
 would be ≈ 2.4–5× larger with white-noise errors, which these data do not have) — a mild, not decisive, preference. For the 2-min S1–69 data alone the two are equal
 (Δln L = 0.4), and the S1–69 MCMC was dominated (70 %) by grazing solutions (τ ≈ 1100 after 30,000 steps; not converged).
@@ -336,6 +336,25 @@ times). The FFI data were fitted for k alone with the geometry fixed at the 2-mi
     detrending; the 0.5-d biweight gives 5.4 σ_emp with the masked null); S87–98 1021 ± 165 ppm (4.3σ) vs. 1039 ppm
     (4.6 σ_emp). T14 2.27 ± 0.15 h vs. 2.35 h (full) — consistent. The earlier P and T0 uncertainties were smaller
     (least-squares × 1.55); the MCMC ones here are larger and should replace them.
+
+## 9b. Independent rerun, 12 December 2026
+
+All long calculations were repeated in a clean copy (Python 3.12, NumPy 1.26.4, emcee 3.1.6, triceratops 1.1.0, tess-prf 0.1.3).
+
+| Calculation | Outcome |
+|---|---|
+| Non-grazing fit, new seed 20261212 | converged (129 τ_max); every parameter within 0.04σ of the archived posterior |
+| Grazing-allowed fit, new seed | 40,000 steps, not converged (τ(k) = 1688); 34 % grazing samples, against 17 % in the archived chain. The fraction is not reproducible and has no probability meaning |
+| Sectors 1–69 fit, new seed | not converged (31 τ_max), as before; medians within 0.14σ |
+| FFI timing fit, new seed | P = 3.962037 ± 0.000036 d, T0 = 2160.77535 ± 0.00455 BTJD, within 0.07σ |
+| FFI depth fits | depths within 5 ppm |
+| Re-detrended nulls (`pw_bw03`, `pw_bw05`, `bw05`, FFI, GP), template tests | identical to rounding |
+| 84 injections | same 50 recoveries and the same top peaks |
+| Centroids, sensitivity grid, difference images from newly downloaded FFI pixel files | identical |
+| QLP from newly downloaded light curves | identical log |
+| TRICERATOPS | archived seeds reproduce to 0.0005 in FPP and 0.0007 in conditional FPP. Five new seeds give FPP 0.259 ± 0.021, NFPP 0.228 ± 0.021, conditional FPP 0.040 ± 0.009 |
+
+[alt_models.py](../../scripts/fit/alt_models.py) replaces the one-off `grazing_check.log` ([results](alt_models.json)). From 12 starts per branch, the non-grazing optimum exceeds the grazing one by Δln posterior = 2.6 (all sectors; 2.57–2.61 between library versions) and 0.59 (Sectors 1–69); the older log gives 2.54 and 0.43. The best grazing solution has k = 0.044, b = 0.958 and T14 = 2.88 h. Grazing samples from both long chains span k = 0.06–0.24, b = 1.0–1.2 (16–84 %). The same script fits a diluted equal-component eclipsing binary at 2P: χ² is 4.6 higher than for the non-grazing planet with the same number of free parameters (4.7 with the stellar density fixed at 5.6 g/cm³).
 
 ## 10. Literature relied on
 
