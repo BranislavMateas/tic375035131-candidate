@@ -120,6 +120,17 @@
         "ha_A": -1.95,
         "height_mag": 0.65
       },
+      "field_1_to_1.4_mag": {
+        "stars": 57,
+        "na_A": 3.82,
+        "na_scatter_A": 0.73,
+        "na_as_weak_as_target": 7,
+        "li_A": 0.02,
+        "li_scatter_A": 0.11,
+        "li_above_target": 13,
+        "ha_A": -5.67,
+        "height_mag": 1.19
+      },
       "LCC": {
         "stars": 46,
         "na_A": 2.49,
@@ -143,6 +154,28 @@
         "height_mag": 1.8
       },
       "30-60": {
+        "stars": 26,
+        "na_A": 3.49,
+        "na_scatter_A": 0.57,
+        "na_as_weak_as_target": 5,
+        "li_A": 0.06,
+        "li_scatter_A": 0.12,
+        "li_above_target": 7,
+        "ha_A": -6.32,
+        "height_mag": 1.26
+      },
+      "30-60_above_0.5_mag": {
+        "stars": 19,
+        "na_A": 3.38,
+        "na_scatter_A": 0.38,
+        "na_as_weak_as_target": 5,
+        "li_A": 0.06,
+        "li_scatter_A": 0.1,
+        "li_above_target": 5,
+        "ha_A": -6.53,
+        "height_mag": 1.33
+      },
+      "30-60_without_Octans": {
         "stars": 16,
         "na_A": 3.46,
         "na_scatter_A": 0.3,
@@ -152,17 +185,6 @@
         "li_above_target": 4,
         "ha_A": -6.51,
         "height_mag": 1.34
-      },
-      "OCT": {
-        "stars": 10,
-        "na_A": 4.14,
-        "na_scatter_A": 0.41,
-        "na_as_weak_as_target": 0,
-        "li_A": 0.07,
-        "li_scatter_A": 0.14,
-        "li_above_target": 3,
-        "ha_A": -4.77,
-        "height_mag": 0.2
       }
     },
     "velocity": {
@@ -200,17 +222,35 @@
       }
     },
     "TIC_199547573": {
-      "phases": [
-        0.232,
-        0.611
-      ],
       "velocities_kms": [
         -8.02,
         -7.53
       ],
       "largest_change_kms": 3.1,
-      "max_amplitude_kms": 1.9,
-      "max_companion_MJup": 7.0
+      "line_components": [
+        1,
+        1
+      ],
+      "limits": [
+        {
+          "period_d": 2.643446,
+          "phases": [
+            0.232,
+            0.611
+          ],
+          "max_amplitude_kms": 1.9,
+          "max_companion_MJup": 7.0
+        },
+        {
+          "period_d": 5.286892,
+          "phases": [
+            0.616,
+            0.806
+          ],
+          "max_amplitude_kms": 11.32,
+          "max_companion_MJup": 57.1
+        }
+      ]
     }
   },
   "NEOWISE": {

@@ -19,8 +19,9 @@ GRID = 10 ** np.arange(np.log10(6450), np.log10(8300), 1e-4)
 LINES = {"ha": ((6557.6, 6571.6), ((6530, 6553), (6576, 6596))),
          "li": ((6706.0, 6713.4), ((6694, 6705), (6713.5, 6716.5))),
          "na": ((8180, 8201), ((8160, 8176), (8205, 8220)))}
-GROUPS = {"LCC": "LCC", "UCL": "UCL", "UCRA": "UCL", "OCT": "OCT", "ABDMG": "100-200", "CARN": "100-200",
-          **dict.fromkeys(("CAR", "COL", "THA", "IC2602", "PL8"), "30-60")}
+# Published ages in Myr (Gagne et al. 2018, Table 3).
+GROUPS = {"LCC": "LCC", "UCL": "UCL", "UCRA": "UCL", "ABDMG": "100-200", "CARN": "100-200",
+          **dict.fromkeys(("CAR", "COL", "THA", "IC2602", "PL8", "OCT"), "30-60")}
 
 
 def equivalent_width(wave, flux, error, name):

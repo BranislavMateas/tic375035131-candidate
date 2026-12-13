@@ -223,7 +223,7 @@ def sdss(gaia):
         scale = template if name == "li" else 1
         if abs(equivalent_width(wave, flux / scale, error / scale, name)[0] - float(star[name])) > 0.002:
             raise ValueError(f"Cannot reproduce {name}")
-    kind = np.array([r["sample"] for r in rows])
+    kind, member_of = (np.array([r[k] for r in rows]) for k in ("sample", "group"))
     colour, height, ha, li, na = (column(rows, k) for k in ("bp_rp", "height_mag", "ha", "li", "na"))
     near = abs(colour - float(star["bp_rp"])) < 0.1
     # Na I strengthens towards redder stars, so compare residuals from the clipped field relation.
@@ -244,7 +244,10 @@ def sdss(gaia):
     both = field | (kind == "field_high")
     groups = {"field": group(field), "field_below_0.5_mag": group(field & (height < 0.5)),
               "field_0.5_to_1_mag": group(both & (height > 0.5) & (height < 1)),
-              **{k: group(kind == k) for k in ("LCC", "UCL", "30-60", "OCT")}}
+              "field_1_to_1.4_mag": group(both & (height > 1) & (height < 1.4)),
+              **{k: group(kind == k) for k in ("LCC", "UCL", "30-60")},
+              "30-60_above_0.5_mag": group((kind == "30-60") & (height > 0.5)),
+              "30-60_without_Octans": group((kind == "30-60") & (member_of != "OCT"))}
     lines = {k: [float(star[k]), float(star[k + "_err"])] for k in LINES}
     lines["na_minus_field_trend_A"] = round(float(rest[kind == "target"][0]), 2)
     lines["li_upper_95_A"] = round(lines["li"][0] + 1.645 * groups["field"]["li_scatter_A"], 2)
@@ -269,21 +272,23 @@ def sdss(gaia):
                     field_stars=len(nearby),
                     field_stars_within_error=int((abs(nearby - mean) < mean_error).sum()),
                     banyan_field_probability=own["banyan"]["field_probability"])
-    # Two APOGEE visits of TIC 199547573 limit a companion on the 2.643-day orbit (circular, TIC mass).
-    period, epoch, mass = 2.643446, 2459813.5540, 0.397
-    cycle = (np.array([Time(r["date_obs"]).jd + r["exptime"] / 172800 for r in visits]) - epoch) / period % 1
+    # Two APOGEE visits of TIC 199547573 limit a companion at 2.643 days and at twice that (circular orbit, TIC mass).
+    epoch, mass = 2459813.5540, 0.397
     rvs = np.array([[r["v_rad"], r["xcorr_v_rad"]] for r in visits])
-    largest = float(abs(rvs[0] - rvs[1][:, None]).max())
-    amplitude = largest / float(abs(np.diff(np.sin(2 * np.pi * cycle)))[0])
-    companion = 0.01
-    for _ in range(50):
-        companion = amplitude / 212.9 * period ** (1 / 3) * (mass + companion) ** (2 / 3)
+    largest, limits = float(abs(rvs[0] - rvs[1][:, None]).max()), []
+    for period in (2.643446, 5.286892):
+        cycle = (np.array([Time(r["date_obs"]).jd + r["exptime"] / 172800 for r in visits]) - epoch) / period % 1
+        amplitude = largest / float(abs(np.diff(np.sin(2 * np.pi * cycle)))[0])
+        companion = 0.01
+        for _ in range(50):
+            companion = amplitude / 212.9 * period ** (1 / 3) * (mass + companion) ** (2 / 3)
+        limits.append(dict(period_d=period, phases=cycle.round(3).tolist(), max_amplitude_kms=round(amplitude, 2),
+                           max_companion_MJup=round(companion * 1047.57, 1)))
     return {"SDSS": dict(
         spectral_type=own["m_dwarf_type_boss_star"]["spectral_type"], lines_A=lines,
         other_stars_measured=len(read("sdss_lines")) - 1, comparison=groups, velocity=velocity,
-        TIC_199547573=dict(phases=cycle.round(3).tolist(), velocities_kms=rvs[:, 0].round(2).tolist(),
-                           largest_change_kms=round(largest, 2), max_amplitude_kms=round(amplitude, 2),
-                           max_companion_MJup=round(companion * 1047.57, 1)))}
+        TIC_199547573=dict(velocities_kms=rvs[:, 0].round(2).tolist(), largest_change_kms=round(largest, 2),
+                           line_components=[int(r["n_components"]) for r in visits], limits=limits))}
 
 
 def plato():

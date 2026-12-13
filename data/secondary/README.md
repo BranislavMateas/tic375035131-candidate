@@ -99,7 +99,7 @@ Rebuild using the original SPOC files and a separate Python 3.12 environment wit
 
 ## TIC 199547573 at 2.643 days
 
-Two [APOGEE velocities](../external/README.md#tic-199547573) exclude a stellar companion of the target at this period. The model below does not use them. Nearly all of its false-positive probability lies on neighbouring stars, which they do not test.
+Two [APOGEE velocities](../external/README.md#tic-199547573) exclude a stellar companion of the target at this period and at twice the period. The model below does not use them. Nearly all of its false-positive probability lies on neighbouring stars, which they do not test.
 
 The [field model](../../scripts/secondary/field.py) uses TRICERATOPS 1.1.0, with cached inputs substituted for its catalogue and cutout downloads. It uses a different aperture approximation from the centroid analysis. No centroid likelihood enters the model.
 

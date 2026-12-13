@@ -81,7 +81,7 @@ With nominal durations of 2.32 h and 1.49 h, the two dips could overlap on Janua
 [This script](../../scripts/external/sdss_lines.py) measures three equivalent widths in the star and in 1,041 other M3.5–M4.5 dwarfs observed with the same telescope. Positive values mean absorption. [The table](sdss_lines.csv) lists every star.
 
 - **Windows.** Hα 6557.6–6571.6 Å, Li I 6706.0–6713.4 Å and Na I 8180–8201 Å, below a straight line between two side windows. Lithium is measured in the ratio to the median field star within 0.06 mag in BP−RP, which removes the molecular bands.
-- **Groups.** BANYAN Σ with the 2018 models, Gaia DR3 astrometry and the SDSS velocity. Field stars have a field probability above 0.99 and members a group probability above 0.9. The published ages of the groups are 15 Myr for Lower Centaurus–Crux (`LCC`) and 42–60 Myr for Carina, Columba, Tucana–Horologium, IC 2602 and Platais 8 (`30-60`, which allows for the younger lithium age of Carina).
+- **Groups.** BANYAN Σ with the 2018 models, Gaia DR3 astrometry and the SDSS velocity. Field stars have a field probability above 0.99 and members a group probability above 0.9. The [published ages](https://arxiv.org/abs/1801.09051) are 15 Myr for Lower Centaurus–Crux (`LCC`), 35 Myr for Octans and 42–60 Myr for Carina, Columba, Tucana–Horologium, IC 2602 and Platais 8. The last six form the group `30-60`, which also allows for the younger lithium age of Carina.
 - **Samples.** `field` is a random draw of 600 from 3,539 field stars. `field_high` adds every field star within 0.1 mag in colour and more than 0.4 mag above the dwarf sequence.
 
 | Within 0.1 mag in BP−RP | Stars | Na I (Å) | As weak as the target | Li I (Å) |
@@ -90,7 +90,9 @@ With nominal durations of 2.32 h and 1.49 h, the two dips could overlap on Janua
 | Random field stars | 291 | 4.19 | 8 | 0.01 |
 | Field stars less than 0.5 mag above the sequence | 248 | 4.22 | 1 | 0.00 |
 | Field stars 0.5–1 mag above the sequence | 173 | 4.15 | 3 | 0.03 |
-| Members of 30–60 Myr groups | 16 | 3.46 | 5 | 0.06 |
+| Field stars 1–1.4 mag above the sequence | 57 | 3.82 | 7 | 0.02 |
+| Members of 30–60 Myr groups | 26 | 3.49 | 5 | 0.06 |
+| The same, more than 0.5 mag above the sequence | 19 | 3.38 | 5 | 0.06 |
 | Upper Centaurus–Lupus and Upper CrA, 10–16 Myr | 17 | 2.62 | 16 | 0.19 |
 | Lower Centaurus–Crux, 15 Myr | 46 | 2.49 | 43 | 0.50 |
 
@@ -99,8 +101,9 @@ With nominal durations of 2.32 h and 1.49 h, the two dips could overlap on Janua
 Limits of this comparison:
 
 - Seven of the eight weak random field stars lie more than 1 mag above the dwarf sequence. They may be young stars that the kinematic models miss.
-- We separated ten Octans candidates (`OCT`) after seeing that most lie near the dwarf sequence and have field-like Na I (4.14 Å). Many are probably field stars.
+- Seven of the 26 members of 30–60 Myr groups lie near the dwarf sequence and have field-like Na I. Six of them are Octans candidates. They are probably field stars, but we keep them, because we grouped the stars by published age before measuring them. Without Octans the median is 3.46 Å (16 stars).
 - A young binary would look the same. The test disfavours an old one.
+- Low metallicity also weakens Na I, but metal-poor dwarfs lie below the sequence, not above it. A flare would have to add a third of the star's light at 8190 Å to dilute a normal line this much.
 - Two other choices of the Na I windows gave 8 and 9 weak field stars. Three other M dwarfs in the same exposure have normal Na I (0.0 to +0.5 Å from the trend).
 
 To repeat the comparison, save the answers to these two [SkyServer](https://skyserver.sdss.org/dr20/) queries, select the stars, download the "lite" files named in the sample with `rsync rsync://dtn.sdss.org/dr20/` and measure them. The selection needs `banyan_sigma` and `pandas`. The offline check needs neither.
@@ -125,11 +128,11 @@ python scripts/external/fig_spectrum.py local/fig_spectrum.pdf
 
 ### Velocity
 
-SDSS measures 26.2 ± 3.9 km/s. [M4.0 dwarfs with Gaia DR3 velocities](sdss_rv.csv) show that this telescope reads 4.5 ± 0.3 km/s too high for such stars (355 stars, scatter 3.9 km/s). The corrected value is 21.7 ± 3.9 km/s. Its mean with Gaia DR4 is 21.3 ± 2.9 km/s. With that velocity the BANYAN Σ field probability is 0.05% for the 2026 models (0.02% without) and 36% for the 2018 models (43% without). Of 3,714 [Gaia DR3 stars](gaia_rv_25deg.csv) within 25° and between 9.5 and 12.5 mas, 407 (11%) match it as well by chance. The agreement is weak evidence for membership.
+SDSS measures 26.2 ± 3.9 km/s. [M4.0 dwarfs with Gaia DR3 velocities](sdss_rv.csv) show that this telescope reads 4.5 ± 0.3 km/s too high for such stars (355 stars, scatter 3.9 km/s). Other selections by type or colour give 4.1 to 4.8 km/s. The corrected value is 21.7 ± 3.9 km/s. Its mean with Gaia DR4 is 21.3 ± 2.9 km/s. With that velocity the BANYAN Σ field probability is 0.05% for the 2026 models (0.02% without) and 36% for the 2018 models (43% without). Of 3,714 [Gaia DR3 stars](gaia_rv_25deg.csv) within 25° and between 9.5 and 12.5 mas, 407 (11%) match it as well by chance. The agreement is weak evidence for membership.
 
 ### TIC 199547573
 
-The APOGEE survey observed this star on two consecutive nights in June 2019 (SDSS DR17). The velocities are −8.02 and −7.53 km/s at phases 0.23 and 0.61 of the 2.643-day signal. A second reduction gives −10.64 km/s for the first, faint spectrum. The largest difference, 3.1 km/s, limits the orbital amplitude to 1.9 km/s on a circular orbit, or about 7 Jupiter masses for the TIC mass of 0.40 solar masses. A stellar companion of the target at this period is excluded. A blended neighbour is not.
+The APOGEE survey observed this star on two consecutive nights in June 2019 (SDSS DR17). The velocities are −8.02 and −7.53 km/s at phases 0.23 and 0.61 of the 2.643-day signal. A second reduction gives −10.64 km/s for the first, faint spectrum. The largest difference, 3.1 km/s, limits the orbital amplitude to 1.9 km/s on a circular orbit, or about 7 Jupiter masses for the TIC mass of 0.40 solar masses. At twice the period the limits are 11.3 km/s and 57 Jupiter masses. Both spectra show one set of lines. This excludes a stellar companion of the target at either period. It does not exclude a blended neighbour.
 
 ### Other archives
 
