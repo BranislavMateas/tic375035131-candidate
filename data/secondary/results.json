@@ -1,0 +1,100 @@
+{
+  "short": {
+    "positive_sectors": 34,
+    "all": {
+      "shared_sectors": 39,
+      "spoc_depth_white_ppm": [
+        584.542,
+        56.635
+      ],
+      "qlp_depth_white_ppm": [
+        292.196,
+        79.442
+      ],
+      "omit_one_gap_range_ppm": [
+        249.784,
+        361.229
+      ],
+      "masked": {
+        "depth_ppm": 529.788,
+        "white_ppm": 52.366,
+        "control_mean_ppm": -76.921,
+        "control_std_ppm": 80.74,
+        "score": 7.514
+      }
+    },
+    "early": {
+      "shared_sectors": 31,
+      "spoc_depth_white_ppm": [
+        614.604,
+        64.467
+      ],
+      "qlp_depth_white_ppm": [
+        192.531,
+        95.374
+      ],
+      "omit_one_gap_range_ppm": [
+        371.197,
+        465.241
+      ]
+    },
+    "late": {
+      "shared_sectors": 8,
+      "spoc_depth_white_ppm": [
+        482.873,
+        118.555
+      ],
+      "qlp_depth_white_ppm": [
+        518.032,
+        143.567
+      ],
+      "omit_one_gap_range_ppm": [
+        -163.073,
+        183.213
+      ],
+      "masked": {
+        "depth_ppm": 422.993,
+        "white_ppm": 106.983,
+        "control_mean_ppm": -76.346,
+        "control_std_ppm": 135.678,
+        "score": 3.68
+      }
+    }
+  },
+  "short_centroids": {
+    "target_chi2": 58.415,
+    "coordinates": 82,
+    "delta_chi2": {
+      "5477414677839595776": 41.69,
+      "5477414673543374976": 47.321,
+      "5477414677839595136": 53.648
+    },
+    "infeasible": []
+  },
+  "tic199547573_centroids": {
+    "target_chi2": 35.304,
+    "coordinates": 48,
+    "delta_chi2": {
+      "1642081549061543552": 57.891,
+      "1642081553356541312": 65.265,
+      "1642082270616058624": 29.465,
+      "1642082270616047616": 54.847,
+      "1642082274911816064": 40.829,
+      "1642082274911815936": 40.339,
+      "1642082343631292544": 25.156
+    },
+    "infeasible": [
+      "1642082343630163072"
+    ]
+  },
+  "tic199547573_model": {
+    "fpp": 0.1336517,
+    "nfpp": 0.1322673,
+    "conditional": 0.0015957,
+    "fpp_range": [
+      0.1309649,
+      0.1359981
+    ],
+    "pair_share_of_nfpp": 0.5800846
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gaiadr4.all_source_astrometry": [
+    {
+      "source_id": 5477414712199334016,
+      "ruwe": 1.003647,
+      "astrometric_matched_transits": 61,
+      "sea_env_flag": 0
+    }
+  ],
+  "gaiadr4.all_source_flags": [
+    {
+      "source_id": 5477414712199334016,
+      "sea_env_flag": 0
+    }
+  ],
+  "gaiadr4.gaia_source": [
+    {
+      "source_id": 5477414712199334016,
+      "ruwe": 1.003647,
+      "astrometric_matched_transits": 61
+    }
+  ],
+  "gaiadr4.gbms": [
+    {
+      "source_id": 5477414712199334016,
+      "banyan_best_group_prob": 0.99975765,
+      "banyan_best_hyp": "CPL8"
+    }
+  ]
+}

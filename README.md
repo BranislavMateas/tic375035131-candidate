@@ -2,7 +2,9 @@
 
 **Branislav Mateáš · Masaryk University**
 
-[Read the paper](paper/main.pdf) · [Release v2.0](https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v2.0) · [Reproduce the checks](#reproducing-the-timing-checks) · [Observing windows](data/external/README.md#possible-overlap-with-the-1261-day-signal) · [Cite this release](CITATION.cff)
+Manuscript v2.1 · Review draft
+
+[Read the paper](paper/main.pdf) · [Published v2.0](https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v2.0) · [Reproduce the checks](#reproducing-the-timing-checks) · [Observing windows](data/external/README.md#possible-overlap-with-the-1261-day-signal) · [Citation metadata](CITATION.cff)
 
 A search of 1,673 small stars in TESS full-frame images found a dip of about 0.1% every 3.962 days near TIC 375035131, a rapidly rotating M4 dwarf. **The signal remains a planet candidate.** An unresolved eclipsing binary with a 7.924-day period could produce similar dips. The age and multiplicity of the host also remain uncertain.
 
@@ -15,7 +17,13 @@ A search of 1,673 small stars in TESS full-frame images found a dip of about 0.1
 - **Depth.** The masked two-minute light curves give 1,091 ± 125 parts per million (ppm) across 41 sectors. The [full-frame and QLP reductions](paper/main.pdf) recover a similar signal from the same telescope.
 - **Recurrence.** In nine later sectors excluded from the discovery search, the original timing gives 742 ± 155 ppm (white-noise error). Filtering without a transit mask can attenuate the dip. None of 20,000 restricted comparison ephemerides matched the depth. The [retrospective test](data/oos/SUMMARY.md) measures recurrence and cannot establish the probability of a planet.
 - **Source.** [Centroids and difference images](data/pix/SUMMARY.md) favour a source close to the target. High-resolution imaging, spectroscopy and multicolour photometry can help distinguish a planet from a blended binary.
-- **Follow-up.** The unvetted 1.261-day signal could overlap the main event on 17 January 2027. The [21 January window](data/external/README.md) at Siding Spring offers better separation under a nearly full Moon.
+- **Follow-up.** The 1.261-day feature could overlap the main event on 17 January 2027. At Siding Spring, 13 January offers darker skies and 21 January a longer baseline. [Two March events in Chile](data/external/README.md#proposed-observing-runs) sample alternating cycles.
+
+## Additional signals
+
+The [v2.1 analysis](data/secondary/README.md) measures a recurring **1.261-day dip** near TIC 375035131. Its depth depends on the reduction, especially in the early TESS data. Its origin is open.
+
+**TIC 199547573** remains a lower-confidence 2.643-day candidate. Centroids favour the target, but the imaging and photometry model still assigns 13.2% probability to nearby stars. Resolved observations could test the seven plausible neighbours. The 4.352-day signal near TIC 382098683 remains unclassified.
 
 ## Timing and radius under a non-grazing, single-star model
 
@@ -53,6 +61,8 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1
 python scripts/fit/test_timing.py -v
 python scripts/fit/test_templates.py -v
 python scripts/pix/test_cutouts.py -v
+python scripts/secondary/check.py > local/secondary.json
+cmp local/secondary.json data/secondary/results.json
 python scripts/external/check.py > local/external.json
 cmp local/external.json data/external/results.json
 ```
@@ -125,7 +135,7 @@ Set paths to absolute directories. Create output directories and populate the re
 
 ## Other surveys and catalogue checks
 
-[Data, queries and methods](data/external/README.md) cover Gaia DR4, NEOWISE, AllWISE, SkyMapper, the PLATO footprint and Guest Observer table, January 2027 windows at Siding Spring and the public catalogue cross-checks. The archived TESS ephemeris and BANYAN membership estimates are unchanged. The Gaia velocity is a consistency check with a substantial outlier score. The independent infrared photometry cannot resolve a transit of the TESS depth.
+[Data, queries and methods](data/external/README.md) cover Gaia DR4, NEOWISE, AllWISE, SkyMapper, the PLATO footprint and Guest Observer table, January and March 2027 windows at Siding Spring and Cerro Tololo and the public catalogue cross-checks. The archived TESS ephemeris and BANYAN membership estimates are unchanged. The Gaia velocity is a consistency check with a substantial outlier score. The independent infrared photometry cannot resolve a transit of the TESS depth.
 
 Run `python scripts/external/check.py` with NumPy, Astropy and astropy-healpix to recompute [the comparison](data/external/results.json) offline. The ExoFOP and NASA catalogue counts are dated snapshots. Third-party archive extracts retain their original terms.
 

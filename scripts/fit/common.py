@@ -33,7 +33,11 @@ def load_2min():
     """SPOC 2-min PDCSAP, QUALITY==0, normalised per sector. Returns dict sector -> (t, f, ferr)."""
     out = {}
     for fn in sorted(glob.glob(f'{DATA}/spoc2min/*{TIC:016d}*lc.fits')):
-        h = fits.open(fn); x = h[1].data; sec = int(h[0].header['SECTOR'])
+        with fits.open(fn) as h:
+            x = h[1].data
+            sec = int(h[0].header['SECTOR'])
+            if sec in out:
+                raise ValueError(f'Duplicate two-minute light curve for Sector {sec}: {fn}')
         m = (x['QUALITY'] == 0) & np.isfinite(x['PDCSAP_FLUX']) & np.isfinite(x['TIME'])
         t = np.asarray(x['TIME'][m], float); f = np.asarray(x['PDCSAP_FLUX'][m], float)
         e = np.asarray(x['PDCSAP_FLUX_ERR'][m], float)

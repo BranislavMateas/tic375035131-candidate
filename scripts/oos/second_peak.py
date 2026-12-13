@@ -57,7 +57,8 @@ def load(method):
         mad = 1.4826 * np.median(np.abs(r[ok]))
         ok &= np.abs(r) < 5 * mad
         T.append(t[ok]); F.append(r[ok]); W.append(np.full(ok.sum(), mad ** -2)); S.append(sec)
-    assert sorted(S) == SECTORS
+    if sorted(S) != SECTORS:
+        raise ValueError(f'Expected exactly one file per sector in {SECTORS}, got {sorted(S)}')
     return tuple(map(np.concatenate, (T, F, W)))
 
 

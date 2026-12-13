@@ -24,4 +24,4 @@ The discovery search returned [two more peaks](../search/tic375035131_peaks.json
 | Prewhitening + 0.5 d biweight | 358 ± 106 | −105 / 152 | 28 / 20,000 | 158 ± 262 | 5,343 / 20,000 |
 | 0.5 d biweight alone | 536 ± 113 | −99 / 190 | 25 / 20,000 | −417 ± 277 | 14,525 / 20,000 |
 
-The 1.261-d dip recurs and the 14.7-d dip does not. The check is retrospective, and the 1.261-d signal has had no pixel-level or false-positive vetting. It is not reported as a planet candidate. Without its windows, the 3.96-d depth at the discovery BLS timing is 679 ± 160 ppm instead of 742 ± 155 ppm.
+The 1.261-d dip recurs and the 14.7-d dip does not. The check is retrospective. The [centroid and matched-sector tests](../secondary/README.md) favour a source near the target but show reduction-dependent depths. We leave its origin open. Without its windows, the 3.96-d depth at the discovery BLS timing is 679 ± 160 ppm instead of 742 ± 155 ppm.

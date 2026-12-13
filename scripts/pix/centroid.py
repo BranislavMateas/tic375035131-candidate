@@ -3,6 +3,8 @@
 #         official TESS PRF models (archive.stsci.edu/missions/tess/models/prf_fitsfiles) read with the TESS_PRF package.
 # Output: out/pix/centroid_*.{csv,npz,txt}
 import warnings; warnings.filterwarnings("ignore")
+import argparse
+from pathlib import Path
 import glob,sys,json,numpy as np,pandas as pd
 from astropy.io import fits
 from astropy.wcs import WCS
@@ -13,14 +15,30 @@ from PRF import TESS_PRF
 from pix_paths import RAW, OUT
 PRFDIR=OUT+'prf/'
 tic=375035131; P=3.962060; t0=2291.52385; T14=2.27/24
-WIN_IN=0.4*T14; LOC=(T14,3*T14); MASK=0.75*T14
 TMAG_TARGET_TIC=13.4581          # TIC v8 Tmag of the target (Gaia-colour relation is at its red limit)
 NAMED={5477414712199334016:'target',5477414677839595776:'TIC 375035134',5477414673543374976:'TIC 375035130',5477414677839595136:'TIC 375035137'}
 
-G=pd.read_csv(OUT+'gaia_dr3_180as.csv')
-G.loc[G.source_id==5477414712199334016,'tmag']=TMAG_TARGET_TIC
+parser = argparse.ArgumentParser(description="Test candidate hosts using TESS centroid shifts.")
+parser.add_argument("--signal", choices=("primary", "short", "199"), default="primary")
+signal = parser.parse_args().signal
+data = Path(__file__).resolve().parents[2] / "data"
+scene = Path(OUT) / "gaia_dr3_180as.csv"
+target = 5477414712199334016
+if signal == "short":
+    peak = json.loads((data / "search/tic375035131_peaks.json").read_text())["peaks"][1]
+    P, t0, T14 = peak["P"], peak["t0"], peak["dur_h"] / 24
+    scene = data / "pix/gaia_dr3_180as.csv"
+elif signal == "199":
+    tic, P, t0, T14 = 199547573, 2.643446, 2813.55397, 1.486 / 24
+    target, TMAG_TARGET_TIC = 1642082309271554688, 13.083
+    NAMED = {target: "target"}
+    scene = data / "secondary/field/gaia199.csv"
+
+WIN_IN=0.4*T14; LOC=(T14,3*T14); MASK=0.75*T14
+G=pd.read_csv(scene)
+G.loc[G.source_id==target,'tmag']=TMAG_TARGET_TIC
 G=G[np.isfinite(G.tmag)].reset_index(drop=True)
-it=int(np.where(G.source_id==5477414712199334016)[0][0])
+it=int(np.where(G.source_id==target)[0][0])
 flux=10**(-0.4*(G.tmag.values-TMAG_TARGET_TIC))
 tg=G.iloc[it]
 
@@ -48,6 +66,8 @@ for fn in fns:
     h=fits.open(fn); x=h[1].data; H0=h[0].header; H1=h[1].header; ha=h[2].header; apm=h[2].data
     sec=H0['SECTOR']; cam=H0['CAMERA']; ccd=H0['CCD']; crowd=H1['CROWDSAP']; flfr=H1['FLFRCSAP']
     m=(x['QUALITY']==0)&np.isfinite(x['PDCSAP_FLUX'])&np.isfinite(x['TIME'])&np.isfinite(x['MOM_CENTR1'])&np.isfinite(x['MOM_CENTR2'])&np.isfinite(x['SAP_FLUX'])
+    if signal == "short":
+        m &= np.abs((x["TIME"] - 2560.94480 + 3.9620626/2) % 3.9620626 - 3.9620626/2) > 0.075
     t=x['TIME'][m]; f=x['PDCSAP_FLUX'][m]/np.nanmedian(x['PDCSAP_FLUX'][m]); sap=x['SAP_FLUX'][m]/np.nanmedian(x['SAP_FLUX'][m])
     c1=x['MOM_CENTR1'][m].astype(float); c2=x['MOM_CENTR2'][m].astype(float)
     ph=((t-t0+P/2)%P)-P/2; intr=np.abs(ph)<MASK
@@ -191,6 +211,14 @@ Hy=Hy.sort_values('sep').reset_index(drop=True)
 pd.set_option('display.width',250)
 print('\nHypothesis tests (chi2 with null-scaled, sqrt(chi2_red)-scaled errors):')
 print(Hy.to_string(float_format=lambda v:f'{v:.4g}'))
+if signal != "primary":
+    expected = 41 if signal == "short" else 24
+    if len(D) != expected or D.sector.nunique() != expected:
+        raise ValueError(f"Expected {expected} distinct sectors")
+    suffix = "375" if signal == "short" else "199"
+    Hy.to_csv(Path(OUT) / f"prf{suffix}.csv", index=False)
+    sys.exit(0)
+
 # predicted per-sector shifts for named sources, saved
 P_named={}
 for sid,nm_ in NAMED.items():
@@ -213,7 +241,7 @@ print(f'\nEmpirical target hypothesis (c_t - c_ap from rotation slope): chi2={c2
 # compare slope vs PRF model (c_t - c_ap)
 cmp=[]
 for _,r in D.iterrows():
-    sc=scenes[r.sector]; hit=[s_ for s_ in sc['src'] if s_[0]==5477414712199334016][0]
+    sc=scenes[r.sector]; hit=[s_ for s_ in sc['src'] if s_[0]==target][0]
     cmp.append((r.sector,r.slope_x,r.slope_x_err,hit[1],r.slope_y,r.slope_y_err,hit[2],r.rot_std))
 cmp=np.array(cmp)
 print('slope vs PRF model (c_t-c_ap) [pix]: median ratio x %.2f y %.2f ; rms diff x %.3f y %.3f px'%(

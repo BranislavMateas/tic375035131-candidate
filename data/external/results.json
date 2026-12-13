@@ -155,5 +155,79 @@
         7.2
       ]
     }
+  ],
+  "proposed_runs": [
+    {
+      "site": "Siding Spring",
+      "epoch": 469,
+      "start_utc": "2027-01-13 12:30:00.000",
+      "end_utc": "2027-01-13 17:30:00.000",
+      "mid_utc": "2027-01-13 15:37:13.951",
+      "min_alt_deg": 38.92,
+      "max_sun_deg": -19.16,
+      "max_moon_deg": -5.43,
+      "before_ingress_min": 117.6,
+      "after_egress_min": 43.2,
+      "weak_minus_main_min": 264.9,
+      "offset_min_p16_50_84": [
+        -6.5,
+        -0.0,
+        7.2
+      ]
+    },
+    {
+      "site": "Siding Spring",
+      "epoch": 471,
+      "start_utc": "2027-01-21 10:48:00.000",
+      "end_utc": "2027-01-21 16:48:00.000",
+      "mid_utc": "2027-01-21 13:47:55.581",
+      "min_alt_deg": 40.12,
+      "max_sun_deg": -18.73,
+      "max_moon_deg": 32.77,
+      "before_ingress_min": 110.3,
+      "after_egress_min": 110.5,
+      "weak_minus_main_min": -249.3,
+      "offset_min_p16_50_84": [
+        -6.5,
+        -0.0,
+        7.2
+      ]
+    },
+    {
+      "site": "Cerro Tololo",
+      "epoch": 482,
+      "start_utc": "2027-03-06 00:45:00.000",
+      "end_utc": "2027-03-06 05:45:00.000",
+      "mid_utc": "2027-03-06 03:47:01.142",
+      "min_alt_deg": 31.26,
+      "max_sun_deg": -20.33,
+      "max_moon_deg": -32.86,
+      "before_ingress_min": 112.4,
+      "after_egress_min": 48.4,
+      "weak_minus_main_min": 554.7,
+      "offset_min_p16_50_84": [
+        -6.6,
+        -0.0,
+        7.4
+      ]
+    },
+    {
+      "site": "Cerro Tololo",
+      "epoch": 483,
+      "start_utc": "2027-03-10 00:35:00.000",
+      "end_utc": "2027-03-10 05:35:00.000",
+      "mid_utc": "2027-03-10 02:52:24.837",
+      "min_alt_deg": 30.6,
+      "max_sun_deg": -19.36,
+      "max_moon_deg": -12.39,
+      "before_ingress_min": 67.8,
+      "after_egress_min": 93.0,
+      "weak_minus_main_min": 297.6,
+      "offset_min_p16_50_84": [
+        -6.6,
+        -0.0,
+        7.4
+      ]
+    }
   ]
 }

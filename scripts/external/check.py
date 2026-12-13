@@ -1,4 +1,4 @@
-"""Recompute the 12 December 2026 archival checks offline. Print JSON to stdout."""
+"""Recompute the 12–13 December 2026 archival checks offline. Print JSON to stdout."""
 import csv
 import hashlib
 import io
@@ -162,9 +162,9 @@ def plato():
                 nearest=pic[np.argmin(distance)]["StarName"], sep_arcsec=round(float(min(distance)), 3))
 
 
-def sso_utc(bjd_tdb):
-    """Invert the barycentric correction at Siding Spring for each event."""
-    centers = Time(bjd_tdb, format="jd", scale="tdb", location=SSO)
+def site_utc(bjd_tdb, site):
+    """Invert the barycentric correction at the observing site for each event."""
+    centers = Time(bjd_tdb, format="jd", scale="tdb", location=site)
     mid = centers
     for _ in range(2):
         mid = (centers - mid.light_travel_time(STAR)).utc
@@ -174,12 +174,12 @@ def sso_utc(bjd_tdb):
 def windows(post):
     epochs = np.arange(466, 474)
     centers = T0 + epochs * P
-    mid = sso_utc(centers)
+    mid = site_utc(centers, SSO)
     # Nominal extrapolation only. The weaker peak has no fitted timing posterior.
     weak = json.loads((DATA / "search/tic375035131_peaks.json").read_text())["peaks"][1]
     weak_t0 = weak["t0"] + 2457000
     cycles = np.rint((centers - weak_t0) / weak["P"])
-    weak_mid = sso_utc(weak_t0 + cycles * weak["P"])
+    weak_mid = site_utc(weak_t0 + cycles * weak["P"], SSO)
     separation = (weak_mid - mid).to_value(u.min)
     grid = mid[:, None] + np.arange(-150, 151) * u.min
     frame = AltAz(obstime=grid, location=SSO)
@@ -208,8 +208,39 @@ def windows(post):
     return result
 
 
+def follow_up(post):
+    """Check proposed UTC runs including asymmetric baselines. Times are not bookings."""
+    ctio = EarthLocation.from_geodetic(-70.8065, -30.169, 2207)
+    weak = json.loads((DATA / "search/tic375035131_peaks.json").read_text())["peaks"][1]
+    result = []
+    for name, site, epoch, start, minutes in [
+        ("Siding Spring", SSO, 469, "2027-01-13 12:30", 300),
+        ("Siding Spring", SSO, 471, "2027-01-21 10:48", 360),
+        ("Cerro Tololo", ctio, 482, "2027-03-06 00:45", 300),
+        ("Cerro Tololo", ctio, 483, "2027-03-10 00:35", 300),
+    ]:
+        center = T0 + epoch * P
+        mid = site_utc(center, site)
+        zero = 2457000 + weak["t0"]
+        weak_mid = site_utc(zero + round((center - zero) / weak["P"]) * weak["P"], site)
+        grid = Time(start, scale="utc", location=site) + np.arange(minutes + 1) * u.min
+        frame = AltAz(obstime=grid, location=site)
+        offsets = (post["T0"] + epoch * post["P"] - (center - 2457000)) * 1440
+        result.append(dict(
+            site=name, epoch=epoch, start_utc=grid[0].iso, end_utc=grid[-1].iso, mid_utc=mid.iso,
+            min_alt_deg=round(float(STAR.transform_to(frame).alt.deg.min()), 2),
+            max_sun_deg=round(float(get_sun(grid).transform_to(frame).alt.deg.max()), 2),
+            max_moon_deg=round(float(get_body("moon", grid, site).transform_to(frame).alt.deg.max()), 2),
+            before_ingress_min=round(float((mid - grid[0]).to_value(u.min) - DURATION * 30), 1),
+            after_egress_min=round(float((grid[-1] - mid).to_value(u.min) - DURATION * 30), 1),
+            weak_minus_main_min=round(float((weak_mid - mid).to_value(u.min)), 1),
+            offset_min_p16_50_84=np.percentile(offsets, [16, 50, 84]).round(1).tolist()))
+    return result
+
+
 if __name__ == "__main__":
     with np.load(DATA / "fit/post_2min_pw_bw03_all_null_ng.npz") as z:
         post = {k: z[k] for k in ("P", "T0", "T14_h")}
-    results = {**catalogs(), **archives(post), "PLATO": plato(), "Siding_Spring": windows(post)}
+    results = {**catalogs(), **archives(post), "PLATO": plato(), "Siding_Spring": windows(post),
+               "proposed_runs": follow_up(post)}
     print(json.dumps(results, indent=2, allow_nan=False))

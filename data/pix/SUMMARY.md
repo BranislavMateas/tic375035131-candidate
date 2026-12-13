@@ -215,7 +215,7 @@ setups).
 
 ### Caveats
 - TRICERATOPS took the TIC v8 parameters (M = 0.43 M☉, R = 0.43 R☉, Teff = 3226 K), which come from main-sequence relations.
-  The star is ~1.7 mag above the main sequence (young and/or multiple); its true radius is probably larger and the priors on
+  The star is 1.18 mag above the empirical dwarf sequence (population scatter 0.41 mag). Its true radius is probably larger and the priors on
   bound companions (PTP, PEB, STP, SEB) and on the planet radius are field-star priors not appropriate for a young star.
 - No high-resolution imaging/contrast curve: unresolved bound companions and background stars within ~1–2″ (STP, SEB, PTP,
   PEB, BTP, BEB) are limited only by priors and the light-curve shape. The conditional FPP is dominated by STP (planet around

@@ -1,6 +1,6 @@
 # Independent observations and catalogue checks for TIC 375035131
 
-These extracts were checked on 12 December 2026. Run the following from the repository root with Python, NumPy, Astropy and astropy-healpix. The calculation works offline. The reference environment used Python 3.13.5, NumPy 2.5.5, Astropy 8.0.3, astropy-healpix 2.0.1 and astropy-iers-data 0.2026.12.7.0.34.41. Earth orientation predictions may change slightly between versions.
+Archive checks dated 12 December 2026 include a 13 December supplement for Gaia and observing windows. Run the following from the repository root with Python, NumPy, Astropy and astropy-healpix. The calculation works offline. The reference environment used Python 3.13.5, NumPy 2.5.5, Astropy 8.0.3, astropy-healpix 2.0.1 and astropy-iers-data 0.2026.12.7.0.34.41. Earth orientation predictions may change slightly between versions.
 
 ```bash
 python scripts/external/check.py > local-results.json
@@ -10,6 +10,8 @@ diff -u data/external/results.json local-results.json
 [The results](results.json) use the Table 3 circular, non-grazing ephemeris and [10,360 paired posterior draws](../fit/post_2min_pw_bw03_all_null_ng.npz). The calculations below do not change the TESS fits.
 
 ## Gaia
+
+[Additional DR4 fields](dr4_environment.json) were retrieved on 13 December for source 5477414712199334016. Query the indicated Gaia tables with the same source ID below. The [source environment analysis](https://arxiv.org/abs/2612.03779) classifies flag 0 as a single point source. The 61 matched astrometric transits and RUWE 1.004 give context for that classification. Detection completeness varies with separation and contrast. The [low-mass star catalogue](https://arxiv.org/abs/2612.03434) gives CPL8 a BANYAN score of 0.99976. Its astrometric data overlap the evidence used for the DR3 membership analysis, and it supplies no independent age.
 
 Query [ESA TAP](https://gea.esac.esa.int/tap-server/tap/sync) with the following template. The CSV names are the table names. Keep the 64-bit identifier as a string or integer throughout.
 
@@ -51,14 +53,27 @@ The January 2027 screening uses Siding Spring (149.07° E, 31.27° S, 1165 m), g
 
 ### Possible overlap with the 1.261-day signal
 
-The [second search peak](../search/tic375035131_peaks.json) has a period of 1.261172012 d and an epoch of BTJD 1325.681167. For each primary event we propagate this clock to the nearest cycle and convert both times to UTC at Siding Spring. These are nominal predictions for an unvetted signal. The timing interval above belongs to the primary alone.
+The [second search peak](../search/tic375035131_peaks.json) has a period of 1.261172012 d and an epoch of BTJD 1325.681167. For each primary event we propagate this clock to the nearest cycle and convert both times to UTC at Siding Spring. These are nominal predictions for a signal of uncertain origin. The timing interval above belongs to the primary alone.
 
 | UTC date | Weaker midpoint | Weaker minus primary | Moon altitude | Illuminated fraction |
 |---|---:|---:|---:|---:|
 | 2027-01-17 | 14:50 | +7.8 min | −5.4° | 68.4% |
 | 2027-01-21 | 09:39 | −249.3 min | 32.4° | 98.5% |
 
-With nominal durations of 2.32 h and 1.49 h, the two dips could overlap on January 17. A combined dip could affect the measured depth and colour. Prefer January 21 for an isolated primary event if the expected precision allows for the bright sky. Lunar values refer to the primary midpoint. The [offline calculation](../../scripts/external/check.py) uses the Sun–Moon angle and distances at the observatory.
+With nominal durations of 2.32 h and 1.49 h, the two dips could overlap on January 17. A combined dip could affect the measured depth and colour. Lunar values refer to the primary midpoint. The [offline calculation](../../scripts/external/check.py) uses the Sun–Moon angle and distances at the observatory.
+
+## Proposed observing runs
+
+The original symmetric screen misses the darker January 13 event because the Sun rises above −18° before the end of a centred five-hour run. The [proposed runs](results.json) use a separate one-minute grid including both UTC endpoints, with the same altitude and darkness limits. Cerro Tololo is represented by 70.8065° W, 30.169° S, 2207 m. The final two columns assume a 2.32 h primary event and round to minutes.
+
+| UTC date in 2027 | Site | Run in UTC | Centre | Weak minus primary | Before ingress | After egress |
+|---|---|---|---|---:|---:|---:|
+| Jan 13 | Siding Spring | 12:30–17:30 | 15:37 | +265 min | 118 min | 43 min |
+| Jan 21 | Siding Spring | 10:48–16:48 | 13:48 | −249 min | 110 min | 111 min |
+| Mar 6 | Cerro Tololo | 00:45–05:45 | 03:47 | +555 min | 112 min | 48 min |
+| Mar 10 | Cerro Tololo | 00:35–05:35 | 02:52 | +298 min | 68 min | 93 min |
+
+The Moon is below the horizon throughout three runs. January 21 instead offers long baselines on both sides under a bright Moon, useful if the longer binary eclipse is present. March 6 and 10 sample even and odd epochs 482 and 483. Equal depths remain compatible with identical eclipses at twice the period.
 
 ## Prior catalogue checks
 
