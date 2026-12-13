@@ -35,42 +35,47 @@ python scripts/qlp/qlp375_null.py local/qlp 1 3.962035 2160.77567 _ffieph
 
 ### Sectors 27–39 with our own apertures
 
-[The measurements](apertures.csv) compare all reductions in the 11 sectors where QLP lacks the dip. [This script](../../scripts/secondary/ffi_cutouts.py) reads 17 × 17 pixel stamps from the public MAST image cubes by byte range, for the [SPOC](https://doi.org/10.17909/0cp4-2j79) and [TICA](https://doi.org/10.17909/t9-9j8c-7d30) calibrations. QLP uses TICA images in these sectors. TESSCut no longer serves TICA cutouts. [A second script](../../scripts/secondary/apertures.py) builds the light curves.
+[The measurements](apertures.csv) compare all reductions in the 11 sectors of the season where QLP lacks the dip. [This script](../../scripts/secondary/ffi_cutouts.py) reads 17 × 17 pixel stamps from the public MAST image cubes by byte range, for the [SPOC](https://doi.org/10.17909/0cp4-2j79) and [TICA](https://doi.org/10.17909/t9-9j8c-7d30) calibrations. QLP uses TICA images in these sectors. TESSCut no longer serves TICA cutouts. [A second script](../../scripts/secondary/apertures.py) builds the light curves.
 
 - `difference`: subtract the median image of the sector after letting each frame shift and blur it with a 3 × 3 pixel kernel plus a sky plane. Fit the target PRF at the same time so that the kernel does not absorb its variations. Sum the residual image in circles of 1.0, 1.75, 2.5 and 3.0 pixels around the Gaia position. The last three are the small, standard and large QLP apertures of these sectors. Scale by the target flux from a PRF fit to the median image.
 - `simple`: sum each aperture after subtracting the median of a 4–7 pixel annulus, and correct for crowding with the PRF scene.
-- `neighbour`: flux of TIC 375035137 (T = 12.3, 2.2 pixels away) from a joint PRF fit, in units of its own flux.
+- `joint` and `neighbour`: fluxes of the target and of TIC 375035137 (T = 12.3, 2.2 pixels away) from one PRF fit to both stars, each in units of its own flux.
 - `qlp` and `qlp-raw`: the three QLP apertures after its spline filter, and the standard aperture before it.
 - `spoc2min` and `tess-spoc`: the pipeline light curves. A radius of 0 means no circular aperture.
 
-Two filters are applied with the same masks and box. `bw05` is the filter of the shared-sector table. `pw_bw03` is the rotation pre-whitening and 0.3 d biweight of the main analysis. The columns `main` hold the 3.962-day control dip. The [controls](aperture_controls.csv) repeat every fit at 160 phase shifts from 0.12 to 0.88 and combine the 11 sectors. Their scatter exceeds the white errors, so use it to judge significance.
+Two filters are applied with the same masks and box. `bw05` is the filter of the shared-sector table. `pw_bw03` is the rotation pre-whitening and 0.3 d biweight of the main analysis. The columns `main` hold the 3.962-day control dip. The [controls](aperture_controls.csv) repeat every fit at 160 phase shifts from 0.12 to 0.88 and combine the 11 sectors. The second pair of files holds the [depths](apertures_common.csv) and [controls](aperture_controls_common.csv) on identical frames. Their scatter exceeds the white errors, so use it to judge significance.
 
-Depths in ppm with white errors, and the control scatter in brackets:
+QLP, TESS-SPOC and our photometry reject different cadences. The files ending in `_common` therefore repeat the test on the frames that all of them accept, with the two-minute data averaged onto the same frames. The table gives depths in ppm with white errors, and the control scatter in brackets, for the `pw_bw03` filter:
 
-| Sectors 27–39 | 1.261 d, `bw05` | 1.261 d, `pw_bw03` | 3.962 d, `pw_bw03` |
+| Sectors 27–39 | 1.261 d, own cadences | 1.261 d, identical frames | 3.962 d, identical frames |
 |---|---:|---:|---:|
-| SPOC two-minute | 467 ± 110 [289] | 423 ± 100 [180] | 1052 ± 148 [272] |
-| TESS-SPOC images | 528 ± 145 [266] | 463 ± 102 [157] | 927 ± 151 [247] |
-| QLP, 1.75 px | 127 ± 104 [133] | 171 ± 98 [134] | 739 ± 145 [172] |
-| QLP, 2.5 px | −243 ± 156 [196] | −194 ± 149 [191] | 928 ± 222 [304] |
-| QLP, 3.0 px | −303 ± 195 [230] | −352 ± 187 [256] | 886 ± 278 [465] |
-| QLP, 2.5 px, before its spline filter | −162 ± 182 [171] | −121 ± 150 [237] | 1251 ± 224 [319] |
-| Our difference images, TICA, 1.0 px | 396 ± 158 [284] | 359 ± 119 [262] | 906 ± 175 [285] |
-| Our difference images, TICA, 1.75 px | 354 ± 161 [259] | 324 ± 124 [185] | 1157 ± 183 [263] |
-| Our difference images, TICA, 2.5 px | 213 ± 173 [242] | 272 ± 139 [181] | 1174 ± 205 [271] |
-| Our difference images, TICA, 3.0 px | 130 ± 184 [257] | 68 ± 152 [289] | 1094 ± 225 [330] |
-| TIC 375035137 alone, TICA | −21 ± 75 [108] | −6 ± 74 [129] | 174 ± 109 [151] |
+| SPOC two-minute (3–7 pixels) | 423 ± 100 [180] | 601 ± 104 [159] | 1027 ± 156 [252] |
+| TESS-SPOC images | 463 ± 102 [157] | 522 ± 106 [170] | 859 ± 158 [261] |
+| Ours, 1.0 px radius | 359 ± 119 [262] | 310 ± 124 [295] | 909 ± 185 [270] |
+| Ours, 1.75 px | 324 ± 124 [185] | 281 ± 129 [214] | 984 ± 193 [296] |
+| QLP, 1.75 px | 171 ± 98 [134] | 172 ± 98 [142] | 731 ± 147 [175] |
+| Ours, 2.5 px | 272 ± 139 [181] | 104 ± 144 [247] | 1122 ± 215 [328] |
+| QLP, 2.5 px | −194 ± 149 [191] | −92 ± 150 [195] | 747 ± 224 [310] |
+| QLP, 2.5 px, before its spline filter | −121 ± 150 [237] | −93 ± 152 [197] | 1200 ± 227 [320] |
+| Ours, 3.0 px | 68 ± 152 [289] | −39 ± 158 [412] | 1146 ± 235 [354] |
+| QLP, 3.0 px | −352 ± 187 [256] | −317 ± 188 [274] | 816 ± 281 [429] |
+| Target alone, joint fit | 267 ± 126 [246] | 184 ± 131 [306] | 1022 ± 196 [293] |
+| TIC 375035137 alone | −6 ± 74 [129] | −125 ± 77 [179] | 52 ± 115 [149] |
 
-- The disagreement is real. With `pw_bw03`, SPOC minus the standard QLP aperture is 617 ppm. The same difference at the control phases has a mean of −34 and a scatter of 154 ppm (4.2σ, none of 160 as far). With `bw05` the gap of 709 ppm is 2.4σ.
-- Our 2.5 px aperture on the same TICA images lies 466 ppm above QLP with `pw_bw03` (2.5σ, 3 of 160 controls as far) and 455 ppm with `bw05` (1.8σ, 13 of 160). It agrees with SPOC within 1.3σ for both filters.
-- Swapping the SPOC and TICA calibrations changes our depths by at most 49 ppm. The QLP flux lacks the dip before its spline filter. The bright neighbour shows no dip or brightening at this clock.
-- Depths fall with aperture radius in QLP, where the 1.75 px aperture lies 365 ppm above the 2.5 px aperture (3.3σ). Our depths also fall towards 3.0 px. We cannot explain this trend.
+Our rows use the TICA images. The SPOC calibration changes them by at most 59 ppm on identical frames. The [summary](results.json) compares each difference between two reductions with the same difference at the control phases.
 
-These results favour a cause within the QLP image extraction. They do not identify the responsible step, so the conflict remains unresolved. No reduction detects the dip in this season alone above 3.3σ.
+- **SPOC and QLP disagree.** The gap is 692 ppm on identical frames, 4.3 times the control scatter. None of the 160 controls is as far from its mean.
+- **QLP and our photometry agree at equal radius.** Ours minus QLP is 109, 195 and 278 ppm at 1.75, 2.5 and 3.0 px, or 0.8, 1.0 and 0.6 times the control scatter. On each reduction's own cadences the 2.5 px gap was 466 ppm (2.5 times), so the choice of cadences explains part of the original disagreement.
+- **The depth depends on the aperture.** SPOC exceeds our 2.5 px depth by 497 ppm (2.3 times, 2 of 160 controls as far) and our 1.0 px depth by 290 ppm (1.3 times).
+- **The added light is mainly that of TIC 375035137.** It is slightly brighter in the test windows, at 0.8 times its control scatter. The joint fit, which separates the two stars, is too noisy to settle the depth on the target.
+
+The disagreement therefore does not come from the 10-minute cadence, the image calibration or the QLP processing. It appears when the aperture takes in the neighbour.
+
+[The three QLP apertures in all 39 sectors](qlp_apertures.csv) show that this is specific to one season. In the other 28 sectors the small, standard and large apertures give 397 ± 61, 434 ± 86 and 527 ± 115 ppm (`pw_bw03`, white errors). Small minus large is −130 ± 112 ppm there, against 523 ± 123 ppm in Sectors 27–39 (paired sector jackknife). The dip is therefore not confined to small apertures in general. Noise in the added light of Sectors 27–39 probably hides it. We cannot prove this. The `bw05` filter gives the same order of depths with larger scatter.
 
 We also tried to regress the simple apertures on the SPOC image motion and sky level. That raised the control scatter and was dropped. The apertures, filters and season were chosen after the disagreement was known.
 
-To repeat the measurement, store the [PRF calibrations](https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/) for camera 4 under `local/pix/prf/start_s0004`. The stamps need about 70 MB and the controls about 35 minutes.
+To repeat the measurement, store the [PRF calibrations](https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/) for camera 4 under `local/pix/prf/start_s0004`. The stamps need about 70 MB and the controls about 45 minutes.
 
 ```bash
 python scripts/secondary/ffi_cutouts.py local/stamps

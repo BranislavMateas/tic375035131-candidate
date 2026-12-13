@@ -9,11 +9,13 @@ public TESS PRF calibrations and QLP the verified light curves. The radii 1.75, 
 simple      sum over a circular aperture minus the median sky, corrected for crowding
 difference  the same apertures after subtracting the median image, which each frame may
             shift and blur with a 3 x 3 pixel kernel plus a sky plane
-neighbour   flux of TIC 375035137 from a joint PRF fit to the difference images
+joint       flux of the target from a PRF fit to the difference images that also fits
+            TIC 375035137, 2.2 pixels away, so that neither contains the light of the other
+neighbour   flux of TIC 375035137 from the same joint fit
 
 Every series gets the filter, masks and box of photometry.matched (bw05, shared sectors)
 and, with the same masks and box, the rotation pre-whitening and 0.3-d filter of the main
-analysis (pw_bw03).
+analysis (pw_bw03). The files ending in _common repeat this on identical frames.
 """
 
 import argparse
@@ -123,6 +125,7 @@ def light_curves(folder, prf_folder, sector):
             c = np.linalg.pinv(design * w) @ (pixels * w)
             if len(hosts) == 2:
                 out["neighbour", name, 0.0] = t, 1 + c[-1] / (counts * flux[ib])
+                out["joint", name, 0.0] = t, 1 + c[-2] / counts
                 continue
             change = pixels - base @ c[:-1]
             for r, a in apertures.items():
@@ -150,6 +153,43 @@ def qlp_curves(folder, sector):
     return out
 
 
+def qlp_seasons(folder):
+    """The 1.261-day depth in the small, standard and large QLP apertures of all 39 sectors."""
+    for path in sorted(Path(folder).glob("qlp_s*.fits")):
+        with fits.open(path) as hdus:
+            x, h = hdus[1].data, hdus[1].header
+            column = "KSPSAP_FLUX" if "KSPSAP_FLUX" in x.columns.names else "DET_FLUX"
+            row = [int(hdus[0].header["SECTOR"])]
+            for suffix in ("_SML", "", "_LAG"):
+                keep = (x["QUALITY"] == 0) & np.isfinite(x["TIME"]) & np.isfinite(x[column + suffix])
+                t, f = x["TIME"][keep].astype(float), x[column + suffix][keep].astype(float)
+                row += [v for m in FILTERS for v in measure(t, f / np.median(f), "short", method=m)]
+            yield [row[0], *(h[k] for k in ("SMALLAP", "BESTAP", "LARGEAP")), *np.round(row[1:], 3)]
+
+
+def restrict(curves):
+    """Put every series on the frames that QLP, TESS-SPOC and our photometry all accept."""
+    t = curves["qlp", "tica", 2.5][0]
+    nearest = {}
+    use = np.ones(len(t), bool)
+    for key, (u, _) in curves.items():
+        if key[0] != "spoc2min":
+            i = np.clip(np.searchsorted(u, t), 1, len(u) - 1)
+            i = np.where(np.abs(u[i] - t) < np.abs(u[i - 1] - t), i, i - 1)
+            nearest[key] = i
+            use &= np.abs(u[i] - t) < 3 / 1440
+    # Average the two-minute fluxes over each 10-min frame.
+    u, f = curves["spoc2min", "spoc", 0.0]
+    edge = np.searchsorted(u, np.c_[t - 5 / 1440, t + 5 / 1440])
+    total, count = np.r_[0, np.cumsum(f)], edge[:, 1] - edge[:, 0]
+    mean = (total[edge[:, 1]] - total[edge[:, 0]]) / np.maximum(count, 1)
+    use &= count >= 3
+    out = {("spoc2min", "spoc", 0.0): (t[use], mean[use])}
+    for key, i in nearest.items():
+        out[key] = t[use], curves[key][1][i][use]
+    return {k: (u, v / np.median(v)) for k, (u, v) in out.items() if k[0] != "simple"}
+
+
 def measure(t, f, signal, offset=0.0, method="bw05"):
     """Depth in a box at a phase offset. Mask both signals and the trial window."""
     P, T0, D = SIGNALS[signal]
@@ -173,33 +213,44 @@ def main():
     for name in ("stamps", "prf", "qlp", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--controls", action="store_true", help="Repeat the fit at 160 shifted phases")
+    parser.add_argument("--only", choices=("own", "common"), help="Process one set of cadences")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
+    if not args.only:
+        with (args.output / "qlp_apertures.csv").open("w", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            names = [f"{a}_{m}{e}" for a in ("small", "standard", "large") for m in FILTERS for e in ("", "_white")]
+            writer.writerow(["sector", "small_aperture", "standard_aperture", "large_aperture", *names])
+            writer.writerows(qlp_seasons(args.qlp))
     short, image = fit.load_2min(), fit.load_ffi()
     series = {s: {("spoc2min", "spoc", 0.0): short[s][:2], ("tess-spoc", "spoc", 0.0): image[s][:2],
                   **qlp_curves(args.qlp, s), **light_curves(args.stamps, args.prf, s)} for s in CCD}
-    with (args.output / "apertures.csv").open("w", newline="") as stream:
-        writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(["sector", "method", "images", "radius_px", "filter", "short", "short_white", "main", "main_white"])
-        for s, curves in series.items():
-            for key, (t, f) in curves.items():
-                for m in FILTERS:
-                    depths = [v for k in SIGNALS for v in measure(t, f, k, method=m)]
-                    writer.writerow([s, *key, m, *np.round(depths, 3)])
-    if not args.controls:
-        return
-    with (args.output / "aperture_controls.csv").open("w", newline="") as stream:
-        writer = csv.writer(stream, lineterminator="\n")
-        keys = [(*key, m, k) for m in FILTERS for key in series[27] for k in SIGNALS]
-        writer.writerow(["phase", *("_".join(map(str, k)) for k in keys)])
-        for offset in np.linspace(0.12, 0.88, 160):
-            row = []
-            for *key, m, k in keys:
-                d, e = np.array([measure(*v[tuple(key)], k, offset, m) for v in series.values()]).T
-                row.append(round(np.average(d, weights=e**-2), 2))
-            writer.writerow([offset, *row])
-            stream.flush()
-
+    # Each reduction on its own good cadences, then all of them on the same frames.
+    for name, sample in (("", series), ("_common", {s: restrict(v) for s, v in series.items()})):
+        if args.only and args.only != (name.lstrip("_") or "own"):
+            continue
+        with (args.output / f"apertures{name}.csv").open("w", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(["sector", "method", "images", "radius_px", "filter",
+                             "short", "short_white", "main", "main_white"])
+            for s, curves in sample.items():
+                for key, (t, f) in curves.items():
+                    for m in FILTERS:
+                        depths = [v for k in SIGNALS for v in measure(t, f, k, method=m)]
+                        writer.writerow([s, *key, m, *np.round(depths, 3)])
+        if not args.controls:
+            continue
+        with (args.output / f"aperture_controls{name}.csv").open("w", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            keys = [(*key, m, k) for m in FILTERS for key in sample[27] for k in SIGNALS]
+            writer.writerow(["phase", *("_".join(map(str, k)) for k in keys)])
+            for offset in np.linspace(0.12, 0.88, 160):
+                row = []
+                for *key, m, k in keys:
+                    d, e = np.array([measure(*v[tuple(key)], k, offset, m) for v in sample.values()]).T
+                    row.append(round(np.average(d, weights=e**-2), 2))
+                writer.writerow([offset, *row])
+                stream.flush()
 
 if __name__ == "__main__":
     main()

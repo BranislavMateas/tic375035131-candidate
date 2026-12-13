@@ -51,10 +51,20 @@ class SecondaryChecks(unittest.TestCase):
     def test_aperture_inputs(self):
         self.change("aperture_controls.csv", "qlp_tica_2.5_bw05_short", "nan")
         with self.assertRaisesRegex(ValueError, "Invalid control depths"):
-            check.apertures()
-        self.change("apertures.csv", "sector", "28")
+            check.apertures("", check.OWN_CADENCES)
+        self.change("apertures_common.csv", "sector", "28")
         with self.assertRaisesRegex(ValueError, "Unexpected coverage"):
-            check.apertures()
+            check.apertures("_common", check.COMMON_FRAMES)
+
+    def test_qlp_aperture_coverage(self):
+        self.change("qlp_apertures.csv", "sector", "2")
+        with self.assertRaisesRegex(ValueError, "aperture coverage"):
+            check.qlp_apertures()
+
+    def test_centroid_weighting(self):
+        result = check.weighted_by_centroids()
+        self.assertLess(result["TIC_375035131"]["nfpp_below"], 1e-9)
+        self.assertLess(result["TIC_199547573"]["sensitivity_delta_chi2"]["nfpp"], 1e-4)
 
     def test_mislabelled_scenario_with_unchanged_total(self):
         self.change("field/motion_1.csv", "scenario", "EB")

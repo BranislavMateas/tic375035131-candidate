@@ -3,7 +3,7 @@
 # (2) folded light curve from the primary pw_bw03 detrending, errors inflated by the red-noise factor beta.
 # Usage: python tric_young.py N depth beta [CONTRAST]
 # CONTRAST (separation in arcsec, magnitudes) is applied in the TESS band. The archived gaia_dr4_contrast.csv is a
-# monotonic envelope of the 50% recovery curve for G = 13.5-15.5 in Harrison et al. (2026, Fig. 2), read by eye. It
+# monotonic envelope of the 50% recovery curve for G = 13.5-15.5 in Harrison et al. (2026, Fig. 2), capped at 4 mag. It
 # describes an average Gaia DR4 source and is not a measurement of this star.
 import warnings; warnings.filterwarnings("ignore")
 import sys,os,json,time,numpy as np

@@ -29,6 +29,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 27,difference,spoc,3.0,pw_bw03,560.666,626.709,-669.748,879.124
 27,neighbour,spoc,0.0,bw05,-661.691,339.696,423.829,478.462
 27,neighbour,spoc,0.0,pw_bw03,-508.162,343.209,547.235,483.409
+27,joint,spoc,0.0,bw05,-736.339,715.448,-993.03,1003.603
+27,joint,spoc,0.0,pw_bw03,137.268,586.368,-638.708,822.534
 27,simple,tica,1.0,bw05,-624.033,623.008,-488.258,877.507
 27,simple,tica,1.0,pw_bw03,581.198,454.032,-803.31,634.283
 27,simple,tica,1.75,bw05,-1168.916,837.101,-773.319,1179.057
@@ -47,6 +49,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 27,difference,tica,3.0,pw_bw03,328.929,631.269,-581.661,885.52
 27,neighbour,tica,0.0,bw05,-665.075,344.735,275.289,485.559
 27,neighbour,tica,0.0,pw_bw03,-540.319,345.302,474.751,486.358
+27,joint,tica,0.0,bw05,-888.851,718.628,-900.022,1008.065
+27,joint,tica,0.0,pw_bw03,73.004,593.35,-528.642,832.329
 29,spoc2min,spoc,0.0,bw05,-108.919,446.531,848.102,676.054
 29,spoc2min,spoc,0.0,pw_bw03,-89.028,390.754,135.128,591.607
 29,tess-spoc,spoc,0.0,bw05,278.258,610.28,1232.825,920.032
@@ -77,6 +81,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 29,difference,spoc,3.0,pw_bw03,1041.095,558.985,630.456,801.899
 29,neighbour,spoc,0.0,bw05,176.804,247.282,-114.79,355.989
 29,neighbour,spoc,0.0,pw_bw03,314.556,239.079,-80.256,342.973
+29,joint,spoc,0.0,bw05,-444.846,578.977,1239.876,830.579
+29,joint,spoc,0.0,pw_bw03,501.625,400.442,689.808,572.432
 29,simple,tica,1.0,bw05,-57.834,565.395,1621.083,811.094
 29,simple,tica,1.0,pw_bw03,412.775,405.133,863.309,581.189
 29,simple,tica,1.75,bw05,-59.804,723.157,2075.335,1041.061
@@ -95,6 +101,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 29,difference,tica,3.0,pw_bw03,974.372,568.008,499.377,814.844
 29,neighbour,tica,0.0,bw05,128.175,247.024,-224.244,355.617
 29,neighbour,tica,0.0,pw_bw03,299.514,242.738,-129.351,348.223
+29,joint,tica,0.0,bw05,-457.64,577.528,1315.776,828.501
+29,joint,tica,0.0,pw_bw03,309.55,409.112,689.11,586.897
 30,spoc2min,spoc,0.0,bw05,472.23,369.121,2028.161,550.405
 30,spoc2min,spoc,0.0,pw_bw03,309.566,316.953,2324.003,472.615
 30,tess-spoc,spoc,0.0,bw05,-338.57,541.826,2003.882,814.409
@@ -125,6 +133,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 30,difference,spoc,3.0,pw_bw03,262.026,442.925,2242.024,663.268
 30,neighbour,spoc,0.0,bw05,339.369,236.84,-121.857,354.661
 30,neighbour,spoc,0.0,pw_bw03,187.828,237.889,-148.752,356.232
+30,joint,spoc,0.0,bw05,-88.28,549.391,1971.865,822.699
+30,joint,spoc,0.0,pw_bw03,445.361,392.034,2772.008,587.06
 30,simple,tica,1.0,bw05,-535.331,534.955,2343.29,801.08
 30,simple,tica,1.0,pw_bw03,-140.03,349.032,2966.403,522.666
 30,simple,tica,1.75,bw05,-622.338,645.935,2818.598,967.27
@@ -143,6 +153,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 30,difference,tica,3.0,pw_bw03,168.896,450.573,2013.357,674.721
 30,neighbour,tica,0.0,bw05,336.856,237.458,-116.613,355.587
 30,neighbour,tica,0.0,pw_bw03,198.573,238.836,-116.118,357.65
+30,joint,tica,0.0,bw05,-156.069,557.19,1970.072,834.377
+30,joint,tica,0.0,pw_bw03,360.326,399.017,2637.223,597.517
 31,spoc2min,spoc,0.0,bw05,20.205,341.296,1450.241,480.432
 31,spoc2min,spoc,0.0,pw_bw03,267.272,305.666,2152.759,430.277
 31,tess-spoc,spoc,0.0,bw05,113.583,479.981,1346.436,671.038
@@ -173,6 +185,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 31,difference,spoc,3.0,pw_bw03,-285.631,427.353,1362.223,590.683
 31,neighbour,spoc,0.0,bw05,-393.083,236.757,383.65,327.244
 31,neighbour,spoc,0.0,pw_bw03,-432.13,234.718,286.939,324.425
+31,joint,spoc,0.0,bw05,-210.94,511.988,897.141,707.664
+31,joint,spoc,0.0,pw_bw03,-104.303,372.915,682.792,515.439
 31,simple,tica,1.0,bw05,-66.972,519.41,1177.04,717.923
 31,simple,tica,1.0,pw_bw03,-97.216,350.949,1099.649,485.078
 31,simple,tica,1.75,bw05,147.932,623.633,2225.834,861.979
@@ -191,6 +205,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 31,difference,tica,3.0,pw_bw03,-295.315,447.694,1370.864,618.798
 31,neighbour,tica,0.0,bw05,-431.644,242.774,506.692,335.559
 31,neighbour,tica,0.0,pw_bw03,-487.225,235.781,392.656,325.894
+31,joint,tica,0.0,bw05,-191.32,516.376,894.984,713.729
+31,joint,tica,0.0,pw_bw03,-132.325,372.75,728.95,515.211
 32,spoc2min,spoc,0.0,bw05,-158.529,335.337,1926.156,512.774
 32,spoc2min,spoc,0.0,pw_bw03,-468.459,305.132,458.719,466.586
 32,tess-spoc,spoc,0.0,bw05,285.154,448.839,1268.629,680.15
@@ -221,6 +237,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 32,difference,spoc,3.0,pw_bw03,-895.981,456.539,244.116,727.179
 32,neighbour,spoc,0.0,bw05,281.99,209.027,287.124,329.275
 32,neighbour,spoc,0.0,pw_bw03,328.192,203.9,19.566,327.136
+32,joint,spoc,0.0,bw05,937.089,478.055,1674.881,753.067
+32,joint,spoc,0.0,pw_bw03,-1.659,338.76,189.593,543.504
 32,simple,tica,1.0,bw05,2096.997,480.514,1585.7,762.568
 32,simple,tica,1.0,pw_bw03,459.182,335.0,-472.677,533.59
 32,simple,tica,1.75,bw05,906.401,616.631,1956.813,953.067
@@ -239,6 +257,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 32,difference,tica,3.0,pw_bw03,-623.553,476.749,287.525,762.135
 32,neighbour,tica,0.0,bw05,326.163,217.065,334.646,341.936
 32,neighbour,tica,0.0,pw_bw03,262.062,210.201,108.804,337.245
+32,joint,tica,0.0,bw05,1058.965,492.834,1855.179,776.348
+32,joint,tica,0.0,pw_bw03,96.178,349.303,492.875,560.42
 33,spoc2min,spoc,0.0,bw05,1511.605,315.399,3991.678,500.343
 33,spoc2min,spoc,0.0,pw_bw03,1179.502,280.832,1784.253,445.506
 33,tess-spoc,spoc,0.0,bw05,1638.737,421.381,3954.571,662.618
@@ -269,6 +289,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 33,difference,spoc,3.0,pw_bw03,930.891,431.587,1832.724,678.667
 33,neighbour,spoc,0.0,bw05,-8.78,234.769,362.212,369.172
 33,neighbour,spoc,0.0,pw_bw03,-2.716,231.314,526.967,363.739
+33,joint,spoc,0.0,bw05,1292.28,506.084,3440.735,795.813
+33,joint,spoc,0.0,pw_bw03,920.105,386.405,1888.179,607.619
 33,simple,tica,1.0,bw05,1046.972,478.092,3870.492,751.795
 33,simple,tica,1.0,pw_bw03,491.791,333.127,1878.863,523.839
 33,simple,tica,1.75,bw05,737.049,581.62,3683.138,914.592
@@ -287,6 +309,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 33,difference,tica,3.0,pw_bw03,865.304,446.569,1878.134,702.226
 33,neighbour,tica,0.0,bw05,-86.456,243.089,277.505,382.255
 33,neighbour,tica,0.0,pw_bw03,-79.297,240.497,309.51,378.179
+33,joint,tica,0.0,bw05,1160.429,502.994,3693.169,790.953
+33,joint,tica,0.0,pw_bw03,849.873,386.465,1930.791,607.712
 34,spoc2min,spoc,0.0,bw05,762.89,340.389,2745.737,523.762
 34,spoc2min,spoc,0.0,pw_bw03,524.113,305.732,768.808,470.435
 34,tess-spoc,spoc,0.0,bw05,726.325,462.483,3720.143,714.815
@@ -317,6 +341,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 34,difference,spoc,3.0,pw_bw03,-20.422,543.218,1482.544,847.483
 34,neighbour,spoc,0.0,bw05,-68.459,255.212,89.928,398.161
 34,neighbour,spoc,0.0,pw_bw03,-110.535,256.405,84.859,400.022
+34,joint,spoc,0.0,bw05,456.343,583.875,3801.549,910.913
+34,joint,spoc,0.0,pw_bw03,495.141,463.969,1419.282,723.846
 34,simple,tica,1.0,bw05,481.364,510.846,3531.581,796.979
 34,simple,tica,1.0,pw_bw03,319.273,376.331,1120.768,587.12
 34,simple,tica,1.75,bw05,353.746,639.928,3621.17,998.362
@@ -335,6 +361,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 34,difference,tica,3.0,pw_bw03,-21.641,554.471,1520.157,865.04
 34,neighbour,tica,0.0,bw05,-92.65,264.068,138.698,411.977
 34,neighbour,tica,0.0,pw_bw03,-135.498,257.778,13.562,402.163
+34,joint,tica,0.0,bw05,392.74,594.388,3763.377,927.315
+34,joint,tica,0.0,pw_bw03,406.802,467.942,1383.25,730.044
 35,spoc2min,spoc,0.0,bw05,1069.425,383.251,3455.274,600.135
 35,spoc2min,spoc,0.0,pw_bw03,1028.98,353.849,1099.453,554.093
 35,tess-spoc,spoc,0.0,bw05,1222.919,477.361,3935.722,740.923
@@ -365,6 +393,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 35,difference,spoc,3.0,pw_bw03,-189.237,527.351,1003.4,735.547
 35,neighbour,spoc,0.0,bw05,164.457,247.148,-46.576,346.328
 35,neighbour,spoc,0.0,pw_bw03,314.408,235.552,80.445,328.547
+35,joint,spoc,0.0,bw05,1720.159,559.076,2523.812,779.797
+35,joint,spoc,0.0,pw_bw03,445.455,422.234,1307.23,588.931
 35,simple,tica,1.0,bw05,291.568,539.707,2448.003,756.29
 35,simple,tica,1.0,pw_bw03,1756.08,422.885,3963.531,592.588
 35,simple,tica,1.75,bw05,-909.439,687.329,2037.642,963.152
@@ -383,6 +413,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 35,difference,tica,3.0,pw_bw03,-177.344,535.963,904.664,747.559
 35,neighbour,tica,0.0,bw05,148.874,246.291,-106.478,345.127
 35,neighbour,tica,0.0,pw_bw03,294.07,239.981,34.963,334.724
+35,joint,tica,0.0,bw05,1676.063,566.7,2408.008,790.431
+35,joint,tica,0.0,pw_bw03,478.092,431.413,1225.12,601.733
 36,spoc2min,spoc,0.0,bw05,194.882,332.062,-1141.077,469.606
 36,spoc2min,spoc,0.0,pw_bw03,543.76,308.356,1289.691,435.7
 36,tess-spoc,spoc,0.0,bw05,262.476,419.19,-856.23,595.418
@@ -413,6 +445,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 36,difference,spoc,3.0,pw_bw03,778.348,485.163,1682.861,739.206
 36,neighbour,spoc,0.0,bw05,320.903,231.804,763.801,353.181
 36,neighbour,spoc,0.0,pw_bw03,409.946,228.818,795.759,348.632
+36,joint,spoc,0.0,bw05,317.181,502.33,-1327.449,765.362
+36,joint,spoc,0.0,pw_bw03,710.9,405.911,1173.897,618.456
 36,simple,tica,1.0,bw05,434.212,462.361,-1642.807,704.464
 36,simple,tica,1.0,pw_bw03,564.371,337.207,320.141,513.777
 36,simple,tica,1.75,bw05,403.318,550.816,-1360.998,839.236
@@ -431,6 +465,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 36,difference,tica,3.0,pw_bw03,664.949,487.309,1614.155,742.476
 36,neighbour,tica,0.0,bw05,300.83,235.473,816.004,358.772
 36,neighbour,tica,0.0,pw_bw03,398.465,230.676,821.361,351.463
+36,joint,tica,0.0,bw05,244.279,502.845,-1355.863,766.146
+36,joint,tica,0.0,pw_bw03,631.983,408.994,1162.809,623.153
 37,spoc2min,spoc,0.0,bw05,53.789,378.438,694.797,565.427
 37,spoc2min,spoc,0.0,pw_bw03,314.88,356.594,495.594,532.79
 37,tess-spoc,spoc,0.0,bw05,-12.01,477.783,981.061,706.033
@@ -461,6 +497,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 37,difference,spoc,3.0,pw_bw03,-877.127,489.43,1247.509,717.645
 37,neighbour,spoc,0.0,bw05,-669.61,251.578,334.815,368.885
 37,neighbour,spoc,0.0,pw_bw03,-608.506,247.205,-287.76,362.474
+37,joint,spoc,0.0,bw05,-917.699,537.907,2235.564,788.726
+37,joint,spoc,0.0,pw_bw03,-485.813,438.995,1005.871,643.694
 37,simple,tica,1.0,bw05,-70.395,471.84,1717.312,691.853
 37,simple,tica,1.0,pw_bw03,1020.042,377.838,1640.644,554.02
 37,simple,tica,1.75,bw05,-286.786,605.46,1396.506,887.779
@@ -479,6 +517,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 37,difference,tica,3.0,pw_bw03,-930.133,500.978,1086.506,734.578
 37,neighbour,tica,0.0,bw05,-628.204,254.632,363.112,373.364
 37,neighbour,tica,0.0,pw_bw03,-551.188,250.631,-270.75,367.497
+37,joint,tica,0.0,bw05,-910.208,537.847,2178.965,788.639
+37,joint,tica,0.0,pw_bw03,-460.777,447.106,997.565,655.586
 39,spoc2min,spoc,0.0,bw05,512.123,370.491,-25.631,507.592
 39,spoc2min,spoc,0.0,pw_bw03,11.749,357.079,-471.757,489.217
 39,tess-spoc,spoc,0.0,bw05,909.994,451.011,570.348,611.421
@@ -509,6 +549,8 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 39,difference,spoc,3.0,pw_bw03,-193.281,533.837,387.955,747.163
 39,neighbour,spoc,0.0,bw05,-109.582,252.576,531.497,355.971
 39,neighbour,spoc,0.0,pw_bw03,-199.338,248.674,365.884,350.471
+39,joint,spoc,0.0,bw05,612.91,494.964,1045.092,692.755
+39,joint,spoc,0.0,pw_bw03,101.65,445.678,531.153,623.774
 39,simple,tica,1.0,bw05,630.661,493.357,-583.801,690.507
 39,simple,tica,1.0,pw_bw03,304.843,419.372,-239.025,586.957
 39,simple,tica,1.75,bw05,773.082,658.418,-442.921,924.744
@@ -527,3 +569,5 @@ sector,method,images,radius_px,filter,short,short_white,main,main_white
 39,difference,tica,3.0,pw_bw03,-75.468,546.604,465.407,765.031
 39,neighbour,tica,0.0,bw05,-80.531,254.463,503.59,358.631
 39,neighbour,tica,0.0,pw_bw03,-163.385,248.326,336.59,349.981
+39,joint,tica,0.0,bw05,662.695,498.716,977.465,698.007
+39,joint,tica,0.0,pw_bw03,218.701,447.077,545.486,625.733

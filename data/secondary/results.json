@@ -12,18 +12,9 @@
     "shared_seasons": {
       "S1-13": {
         "shared_sectors": 12,
-        "spoc_depth_white_ppm": [
-          756.962,
-          103.01
-        ],
-        "ffi_depth_white_ppm": [
-          849.431,
-          146.81
-        ],
-        "qlp_depth_white_ppm": [
-          426.634,
-          162.454
-        ],
+        "spoc_depth_white_ppm": [756.962, 103.01],
+        "ffi_depth_white_ppm": [849.431, 146.81],
+        "qlp_depth_white_ppm": [426.634, 162.454],
         "positive_sectors": {
           "spoc": 10,
           "ffi": 10,
@@ -32,18 +23,9 @@
       },
       "S27-39": {
         "shared_sectors": 11,
-        "spoc_depth_white_ppm": [
-          466.872,
-          109.828
-        ],
-        "ffi_depth_white_ppm": [
-          528.361,
-          144.822
-        ],
-        "qlp_depth_white_ppm": [
-          -242.559,
-          156.121
-        ],
+        "spoc_depth_white_ppm": [466.872, 109.828],
+        "ffi_depth_white_ppm": [528.361, 144.822],
+        "qlp_depth_white_ppm": [-242.559, 156.121],
         "positive_sectors": {
           "spoc": 9,
           "ffi": 8,
@@ -52,18 +34,9 @@
       },
       "S62-69": {
         "shared_sectors": 8,
-        "spoc_depth_white_ppm": [
-          596.196,
-          125.518
-        ],
-        "ffi_depth_white_ppm": [
-          666.716,
-          144.161
-        ],
-        "qlp_depth_white_ppm": [
-          482.06,
-          179.557
-        ],
+        "spoc_depth_white_ppm": [596.196, 125.518],
+        "ffi_depth_white_ppm": [666.716, 144.161],
+        "qlp_depth_white_ppm": [482.06, 179.557],
         "positive_sectors": {
           "spoc": 7,
           "ffi": 8,
@@ -72,48 +45,27 @@
       },
       "S87-98": {
         "shared_sectors": 8,
-        "spoc_depth_white_ppm": [
-          482.873,
-          118.555
-        ],
-        "qlp_depth_white_ppm": [
-          518.032,
-          143.567
-        ],
+        "spoc_depth_white_ppm": [482.873, 118.555],
+        "qlp_depth_white_ppm": [518.032, 143.567],
         "positive_sectors": {
           "spoc": 7,
           "qlp": 7
         }
       }
     },
-    "ffi_S1-69_depth_white_ppm": [
-      679.943,
-      83.861
-    ],
+    "ffi_S1-69_depth_white_ppm": [679.943, 83.861],
     "S1-69_scatter_over_white": {
       "spoc": 1.712,
       "ffi": 1.306,
       "qlp": 1.41
     },
-    "gap_outside_S27-39_white_ppm": [
-      148.13,
-      113.514
-    ],
+    "gap_outside_S27-39_white_ppm": [148.13, 113.514],
     "all": {
       "shared_sectors": 39,
-      "spoc_depth_white_ppm": [
-        584.542,
-        56.635
-      ],
-      "qlp_depth_white_ppm": [
-        292.196,
-        79.442
-      ],
+      "spoc_depth_white_ppm": [584.542, 56.635],
+      "qlp_depth_white_ppm": [292.196, 79.442],
       "equal_weight_gap_ppm": 319.109,
-      "omit_one_gap_range_ppm": [
-        249.784,
-        361.229
-      ],
+      "omit_one_gap_range_ppm": [249.784, 361.229],
       "paired_jackknife_se_ppm": 121.072,
       "masked": {
         "depth_ppm": 529.788,
@@ -125,36 +77,18 @@
     },
     "early": {
       "shared_sectors": 31,
-      "spoc_depth_white_ppm": [
-        614.604,
-        64.467
-      ],
-      "qlp_depth_white_ppm": [
-        192.531,
-        95.374
-      ],
+      "spoc_depth_white_ppm": [614.604, 64.467],
+      "qlp_depth_white_ppm": [192.531, 95.374],
       "equal_weight_gap_ppm": 395.721,
-      "omit_one_gap_range_ppm": [
-        371.197,
-        465.241
-      ],
+      "omit_one_gap_range_ppm": [371.197, 465.241],
       "paired_jackknife_se_ppm": 124.633
     },
     "late": {
       "shared_sectors": 8,
-      "spoc_depth_white_ppm": [
-        482.873,
-        118.555
-      ],
-      "qlp_depth_white_ppm": [
-        518.032,
-        143.567
-      ],
+      "spoc_depth_white_ppm": [482.873, 118.555],
+      "qlp_depth_white_ppm": [518.032, 143.567],
       "equal_weight_gap_ppm": 22.241,
-      "omit_one_gap_range_ppm": [
-        -163.073,
-        183.213
-      ],
+      "omit_one_gap_range_ppm": [-163.073, 183.213],
       "paired_jackknife_se_ppm": 264.678,
       "masked": {
         "depth_ppm": 422.993,
@@ -173,10 +107,7 @@
       "5477414673543374976": 0.04,
       "5477414677839595136": 0.0154
     },
-    "local_depth_white_ppm": [
-      655.925,
-      61.049
-    ],
+    "local_depth_white_ppm": [655.925, 61.049],
     "fixed_intrinsic_delta_chi2": {
       "5477414677839595776": 43.179,
       "5477414673543374976": 59.222,
@@ -197,841 +128,513 @@
     },
     "infeasible": []
   },
-  "short_S27-39": {
+  "short_S27-39_own_cadences": {
     "depths": {
       "bw05": {
         "spoc2min spoc 0.0": {
           "short": {
-            "depth_white_ppm": [
-              466.9,
-              109.8
-            ],
+            "depth_white_ppm": [466.9, 109.8],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -64.3,
-              289.0
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-64.3, 289.0],
+            "standardized": 1.84
           },
           "main": {
-            "depth_white_ppm": [
-              1334.2,
-              163.5
-            ],
+            "depth_white_ppm": [1334.2, 163.5],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              -32.8,
-              658.4
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-32.8, 658.4],
+            "standardized": 2.08
           }
         },
         "tess-spoc spoc 0.0": {
           "short": {
-            "depth_white_ppm": [
-              528.4,
-              144.8
-            ],
+            "depth_white_ppm": [528.4, 144.8],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              -47.2,
-              266.3
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-47.2, 266.3],
+            "standardized": 2.16
           },
           "main": {
-            "depth_white_ppm": [
-              1402.3,
-              214.3
-            ],
+            "depth_white_ppm": [1402.3, 214.3],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -15.3,
-              576.2
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-15.3, 576.2],
+            "standardized": 2.46
           }
         },
         "qlp tica 1.75": {
           "short": {
-            "depth_white_ppm": [
-              127.5,
-              104.3
-            ],
+            "depth_white_ppm": [127.5, 104.3],
             "positive_sectors": 7,
-            "control_mean_std_ppm": [
-              -46.9,
-              133.3
-            ],
-            "controls_at_least_as_deep": 20
+            "control_mean_std_ppm": [-46.9, 133.3],
+            "standardized": 1.31
           },
           "main": {
-            "depth_white_ppm": [
-              681.6,
-              155.4
-            ],
+            "depth_white_ppm": [681.6, 155.4],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -46.0,
-              198.6
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-46.0, 198.6],
+            "standardized": 3.66
           }
         },
         "qlp tica 2.5": {
           "short": {
-            "depth_white_ppm": [
-              -242.6,
-              156.1
-            ],
+            "depth_white_ppm": [-242.6, 156.1],
             "positive_sectors": 3,
-            "control_mean_std_ppm": [
-              -59.7,
-              195.8
-            ],
-            "controls_at_least_as_deep": 133
+            "control_mean_std_ppm": [-59.7, 195.8],
+            "standardized": -0.93
           },
           "main": {
-            "depth_white_ppm": [
-              959.7,
-              232.5
-            ],
+            "depth_white_ppm": [959.7, 232.5],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -69.9,
-              300.6
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-69.9, 300.6],
+            "standardized": 3.43
           }
         },
         "qlp tica 3.0": {
           "short": {
-            "depth_white_ppm": [
-              -303.4,
-              195.1
-            ],
+            "depth_white_ppm": [-303.4, 195.1],
             "positive_sectors": 2,
-            "control_mean_std_ppm": [
-              -76.6,
-              230.1
-            ],
-            "controls_at_least_as_deep": 134
+            "control_mean_std_ppm": [-76.6, 230.1],
+            "standardized": -0.99
           },
           "main": {
-            "depth_white_ppm": [
-              1045.2,
-              289.8
-            ],
+            "depth_white_ppm": [1045.2, 289.8],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              -99.8,
-              454.7
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-99.8, 454.7],
+            "standardized": 2.52
           }
         },
         "qlp-raw tica 2.5": {
           "short": {
-            "depth_white_ppm": [
-              -162.2,
-              181.8
-            ],
+            "depth_white_ppm": [-162.2, 181.8],
             "positive_sectors": 3,
-            "control_mean_std_ppm": [
-              1.4,
-              170.9
-            ],
-            "controls_at_least_as_deep": 136
+            "control_mean_std_ppm": [1.4, 170.9],
+            "standardized": -0.96
           },
           "main": {
-            "depth_white_ppm": [
-              1312.2,
-              270.6
-            ],
+            "depth_white_ppm": [1312.2, 270.6],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -9.0,
-              674.0
-            ],
-            "controls_at_least_as_deep": 1
+            "control_mean_std_ppm": [-9.0, 674.0],
+            "standardized": 1.96
           }
         },
         "difference spoc 1.0": {
           "short": {
-            "depth_white_ppm": [
-              422.1,
-              157.3
-            ],
+            "depth_white_ppm": [422.1, 157.3],
             "positive_sectors": 7,
-            "control_mean_std_ppm": [
-              -71.3,
-              287.3
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-71.3, 287.3],
+            "standardized": 1.72
           },
           "main": {
-            "depth_white_ppm": [
-              1289.4,
-              231.9
-            ],
+            "depth_white_ppm": [1289.4, 231.9],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -32.1,
-              465.7
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-32.1, 465.7],
+            "standardized": 2.84
           }
         },
         "difference spoc 1.75": {
           "short": {
-            "depth_white_ppm": [
-              403.1,
-              159.9
-            ],
+            "depth_white_ppm": [403.1, 159.9],
             "positive_sectors": 7,
-            "control_mean_std_ppm": [
-              -68.9,
-              265.1
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-68.9, 265.1],
+            "standardized": 1.78
           },
           "main": {
-            "depth_white_ppm": [
-              1484.4,
-              235.7
-            ],
+            "depth_white_ppm": [1484.4, 235.7],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -36.4,
-              488.6
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-36.4, 488.6],
+            "standardized": 3.11
           }
         },
         "difference spoc 2.5": {
           "short": {
-            "depth_white_ppm": [
-              239.4,
-              171.0
-            ],
+            "depth_white_ppm": [239.4, 171.0],
             "positive_sectors": 5,
-            "control_mean_std_ppm": [
-              -44.2,
-              248.5
-            ],
-            "controls_at_least_as_deep": 16
+            "control_mean_std_ppm": [-44.2, 248.5],
+            "standardized": 1.14
           },
           "main": {
-            "depth_white_ppm": [
-              1671.7,
-              252.0
-            ],
+            "depth_white_ppm": [1671.7, 252.0],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -30.3,
-              485.1
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-30.3, 485.1],
+            "standardized": 3.51
           }
         },
         "difference spoc 3.0": {
           "short": {
-            "depth_white_ppm": [
-              172.4,
-              181.0
-            ],
+            "depth_white_ppm": [172.4, 181.0],
             "positive_sectors": 5,
-            "control_mean_std_ppm": [
-              -38.0,
-              260.7
-            ],
-            "controls_at_least_as_deep": 38
+            "control_mean_std_ppm": [-38.0, 260.7],
+            "standardized": 0.81
           },
           "main": {
-            "depth_white_ppm": [
-              1673.9,
-              266.8
-            ],
+            "depth_white_ppm": [1673.9, 266.8],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -29.3,
-              523.6
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-29.3, 523.6],
+            "standardized": 3.25
           }
         },
         "neighbour spoc 0.0": {
           "short": {
-            "depth_white_ppm": [
-              -12.0,
-              73.8
-            ],
+            "depth_white_ppm": [-12.0, 73.8],
             "positive_sectors": 5,
-            "control_mean_std_ppm": [
-              6.8,
-              109.9
-            ],
-            "controls_at_least_as_deep": 87
+            "control_mean_std_ppm": [6.8, 109.9],
+            "standardized": -0.17
           },
           "main": {
-            "depth_white_ppm": [
-              259.8,
-              109.1
-            ],
+            "depth_white_ppm": [259.8, 109.1],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              10.6,
-              146.2
-            ],
-            "controls_at_least_as_deep": 6
+            "control_mean_std_ppm": [10.6, 146.2],
+            "standardized": 1.7
+          }
+        },
+        "joint spoc 0.0": {
+          "short": {
+            "depth_white_ppm": [334.7, 162.3],
+            "positive_sectors": 6,
+            "control_mean_std_ppm": [-71.1, 272.5],
+            "standardized": 1.49
+          },
+          "main": {
+            "depth_white_ppm": [1493.1, 239.0],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-31.8, 502.9],
+            "standardized": 3.03
           }
         },
         "difference tica 1.0": {
           "short": {
-            "depth_white_ppm": [
-              396.3,
-              158.1
-            ],
+            "depth_white_ppm": [396.3, 158.1],
             "positive_sectors": 7,
-            "control_mean_std_ppm": [
-              -68.0,
-              283.7
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-68.0, 283.7],
+            "standardized": 1.64
           },
           "main": {
-            "depth_white_ppm": [
-              1312.6,
-              233.1
-            ],
+            "depth_white_ppm": [1312.6, 233.1],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -29.1,
-              466.1
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-29.1, 466.1],
+            "standardized": 2.88
           }
         },
         "difference tica 1.75": {
           "short": {
-            "depth_white_ppm": [
-              354.0,
-              160.8
-            ],
+            "depth_white_ppm": [354.0, 160.8],
             "positive_sectors": 7,
-            "control_mean_std_ppm": [
-              -70.0,
-              258.8
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-70.0, 258.8],
+            "standardized": 1.64
           },
           "main": {
-            "depth_white_ppm": [
-              1508.4,
-              237.1
-            ],
+            "depth_white_ppm": [1508.4, 237.1],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -34.9,
-              482.4
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-34.9, 482.4],
+            "standardized": 3.2
           }
         },
         "difference tica 2.5": {
           "short": {
-            "depth_white_ppm": [
-              212.8,
-              172.9
-            ],
+            "depth_white_ppm": [212.8, 172.9],
             "positive_sectors": 5,
-            "control_mean_std_ppm": [
-              -48.0,
-              242.3
-            ],
-            "controls_at_least_as_deep": 18
+            "control_mean_std_ppm": [-48.0, 242.3],
+            "standardized": 1.08
           },
           "main": {
-            "depth_white_ppm": [
-              1669.1,
-              254.7
-            ],
+            "depth_white_ppm": [1669.1, 254.7],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -31.0,
-              488.7
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-31.0, 488.7],
+            "standardized": 3.48
           }
         },
         "difference tica 3.0": {
           "short": {
-            "depth_white_ppm": [
-              130.4,
-              184.1
-            ],
+            "depth_white_ppm": [130.4, 184.1],
             "positive_sectors": 5,
-            "control_mean_std_ppm": [
-              -38.9,
-              256.5
-            ],
-            "controls_at_least_as_deep": 50
+            "control_mean_std_ppm": [-38.9, 256.5],
+            "standardized": 0.66
           },
           "main": {
-            "depth_white_ppm": [
-              1655.7,
-              271.3
-            ],
+            "depth_white_ppm": [1655.7, 271.3],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -24.8,
-              514.8
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-24.8, 514.8],
+            "standardized": 3.26
           }
         },
         "neighbour tica 0.0": {
           "short": {
-            "depth_white_ppm": [
-              -21.2,
-              75.1
-            ],
+            "depth_white_ppm": [-21.2, 75.1],
             "positive_sectors": 5,
-            "control_mean_std_ppm": [
-              5.4,
-              108.5
-            ],
-            "controls_at_least_as_deep": 91
+            "control_mean_std_ppm": [5.4, 108.5],
+            "standardized": -0.25
           },
           "main": {
-            "depth_white_ppm": [
-              252.2,
-              110.9
-            ],
+            "depth_white_ppm": [252.2, 110.9],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              12.0,
-              144.5
-            ],
-            "controls_at_least_as_deep": 7
+            "control_mean_std_ppm": [12.0, 144.5],
+            "standardized": 1.66
+          }
+        },
+        "joint tica 0.0": {
+          "short": {
+            "depth_white_ppm": [306.5, 163.6],
+            "positive_sectors": 6,
+            "control_mean_std_ppm": [-68.2, 270.1],
+            "standardized": 1.39
+          },
+          "main": {
+            "depth_white_ppm": [1511.1, 240.9],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-18.9, 503.7],
+            "standardized": 3.04
           }
         }
       },
       "pw_bw03": {
         "spoc2min spoc 0.0": {
           "short": {
-            "depth_white_ppm": [
-              422.9,
-              99.6
-            ],
+            "depth_white_ppm": [422.9, 99.6],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -68.9,
-              180.3
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-68.9, 180.3],
+            "standardized": 2.73
           },
           "main": {
-            "depth_white_ppm": [
-              1052.4,
-              148.4
-            ],
+            "depth_white_ppm": [1052.4, 148.4],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -50.8,
-              271.8
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-50.8, 271.8],
+            "standardized": 4.06
           }
         },
         "tess-spoc spoc 0.0": {
           "short": {
-            "depth_white_ppm": [
-              462.9,
-              101.9
-            ],
+            "depth_white_ppm": [462.9, 101.9],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -54.4,
-              156.6
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-54.4, 156.6],
+            "standardized": 3.3
           },
           "main": {
-            "depth_white_ppm": [
-              926.7,
-              151.2
-            ],
+            "depth_white_ppm": [926.7, 151.2],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              -29.1,
-              246.8
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-29.1, 246.8],
+            "standardized": 3.87
           }
         },
         "qlp tica 1.75": {
           "short": {
-            "depth_white_ppm": [
-              171.3,
-              97.8
-            ],
+            "depth_white_ppm": [171.3, 97.8],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              -24.1,
-              133.7
-            ],
-            "controls_at_least_as_deep": 12
+            "control_mean_std_ppm": [-24.1, 133.7],
+            "standardized": 1.46
           },
           "main": {
-            "depth_white_ppm": [
-              739.4,
-              145.2
-            ],
+            "depth_white_ppm": [739.4, 145.2],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -13.8,
-              171.8
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-13.8, 171.8],
+            "standardized": 4.38
           }
         },
         "qlp tica 2.5": {
           "short": {
-            "depth_white_ppm": [
-              -193.7,
-              149.4
-            ],
+            "depth_white_ppm": [-193.7, 149.4],
             "positive_sectors": 5,
-            "control_mean_std_ppm": [
-              -35.4,
-              191.4
-            ],
-            "controls_at_least_as_deep": 126
+            "control_mean_std_ppm": [-35.4, 191.4],
+            "standardized": -0.83
           },
           "main": {
-            "depth_white_ppm": [
-              927.6,
-              222.2
-            ],
+            "depth_white_ppm": [927.6, 222.2],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              -52.5,
-              304.2
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-52.5, 304.2],
+            "standardized": 3.22
           }
         },
         "qlp tica 3.0": {
           "short": {
-            "depth_white_ppm": [
-              -351.5,
-              187.2
-            ],
+            "depth_white_ppm": [-351.5, 187.2],
             "positive_sectors": 1,
-            "control_mean_std_ppm": [
-              -57.0,
-              256.0
-            ],
-            "controls_at_least_as_deep": 140
+            "control_mean_std_ppm": [-57.0, 256.0],
+            "standardized": -1.15
           },
           "main": {
-            "depth_white_ppm": [
-              886.4,
-              278.0
-            ],
+            "depth_white_ppm": [886.4, 278.0],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              -75.1,
-              465.1
-            ],
-            "controls_at_least_as_deep": 2
+            "control_mean_std_ppm": [-75.1, 465.1],
+            "standardized": 2.07
           }
         },
         "qlp-raw tica 2.5": {
           "short": {
-            "depth_white_ppm": [
-              -121.4,
-              150.4
-            ],
+            "depth_white_ppm": [-121.4, 150.4],
             "positive_sectors": 3,
-            "control_mean_std_ppm": [
-              29.0,
-              236.7
-            ],
-            "controls_at_least_as_deep": 111
+            "control_mean_std_ppm": [29.0, 236.7],
+            "standardized": -0.64
           },
           "main": {
-            "depth_white_ppm": [
-              1251.5,
-              223.6
-            ],
+            "depth_white_ppm": [1251.5, 223.6],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -42.9,
-              319.2
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-42.9, 319.2],
+            "standardized": 4.05
           }
         },
         "difference spoc 1.0": {
           "short": {
-            "depth_white_ppm": [
-              371.5,
-              118.0
-            ],
+            "depth_white_ppm": [371.5, 118.0],
             "positive_sectors": 11,
-            "control_mean_std_ppm": [
-              -134.0,
-              264.1
-            ],
-            "controls_at_least_as_deep": 3
+            "control_mean_std_ppm": [-134.0, 264.1],
+            "standardized": 1.91
           },
           "main": {
-            "depth_white_ppm": [
-              891.2,
-              174.0
-            ],
+            "depth_white_ppm": [891.2, 174.0],
             "positive_sectors": 9,
-            "control_mean_std_ppm": [
-              -48.1,
-              291.0
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-48.1, 291.0],
+            "standardized": 3.23
           }
         },
         "difference spoc 1.75": {
           "short": {
-            "depth_white_ppm": [
-              316.6,
-              122.3
-            ],
+            "depth_white_ppm": [316.6, 122.3],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -91.7,
-              189.0
-            ],
-            "controls_at_least_as_deep": 2
+            "control_mean_std_ppm": [-91.7, 189.0],
+            "standardized": 2.16
           },
           "main": {
-            "depth_white_ppm": [
-              1126.2,
-              181.0
-            ],
+            "depth_white_ppm": [1126.2, 181.0],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -15.7,
-              281.4
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-15.7, 281.4],
+            "standardized": 4.06
           }
         },
         "difference spoc 2.5": {
           "short": {
-            "depth_white_ppm": [
-              279.3,
-              135.7
-            ],
+            "depth_white_ppm": [279.3, 135.7],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              -28.8,
-              175.9
-            ],
-            "controls_at_least_as_deep": 3
+            "control_mean_std_ppm": [-28.8, 175.9],
+            "standardized": 1.75
           },
           "main": {
-            "depth_white_ppm": [
-              1179.2,
-              200.5
-            ],
+            "depth_white_ppm": [1179.2, 200.5],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -34.9,
-              290.8
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-34.9, 290.8],
+            "standardized": 4.18
           }
         },
         "difference spoc 3.0": {
           "short": {
-            "depth_white_ppm": [
-              75.9,
-              148.4
-            ],
+            "depth_white_ppm": [75.9, 148.4],
             "positive_sectors": 5,
-            "control_mean_std_ppm": [
-              -111.2,
-              294.1
-            ],
-            "controls_at_least_as_deep": 43
+            "control_mean_std_ppm": [-111.2, 294.1],
+            "standardized": 0.64
           },
           "main": {
-            "depth_white_ppm": [
-              1135.1,
-              219.0
-            ],
+            "depth_white_ppm": [1135.1, 219.0],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -80.7,
-              335.2
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-80.7, 335.2],
+            "standardized": 3.63
           }
         },
         "neighbour spoc 0.0": {
           "short": {
-            "depth_white_ppm": [
-              16.6,
-              72.7
-            ],
+            "depth_white_ppm": [16.6, 72.7],
             "positive_sectors": 5,
-            "control_mean_std_ppm": [
-              -5.4,
-              134.2
-            ],
-            "controls_at_least_as_deep": 71
+            "control_mean_std_ppm": [-5.4, 134.2],
+            "standardized": 0.16
           },
           "main": {
-            "depth_white_ppm": [
-              184.7,
-              107.5
-            ],
+            "depth_white_ppm": [184.7, 107.5],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              4.9,
-              150.7
-            ],
-            "controls_at_least_as_deep": 19
+            "control_mean_std_ppm": [4.9, 150.7],
+            "standardized": 1.19
+          }
+        },
+        "joint spoc 0.0": {
+          "short": {
+            "depth_white_ppm": [292.1, 124.2],
+            "positive_sectors": 8,
+            "control_mean_std_ppm": [-90.4, 251.9],
+            "standardized": 1.52
+          },
+          "main": {
+            "depth_white_ppm": [1040.1, 183.6],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-41.1, 301.6],
+            "standardized": 3.58
           }
         },
         "difference tica 1.0": {
           "short": {
-            "depth_white_ppm": [
-              359.2,
-              118.8
-            ],
+            "depth_white_ppm": [359.2, 118.8],
             "positive_sectors": 11,
-            "control_mean_std_ppm": [
-              -117.6,
-              262.1
-            ],
-            "controls_at_least_as_deep": 4
+            "control_mean_std_ppm": [-117.6, 262.1],
+            "standardized": 1.82
           },
           "main": {
-            "depth_white_ppm": [
-              906.4,
-              175.1
-            ],
+            "depth_white_ppm": [906.4, 175.1],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -46.4,
-              285.3
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-46.4, 285.3],
+            "standardized": 3.34
           }
         },
         "difference tica 1.75": {
           "short": {
-            "depth_white_ppm": [
-              323.6,
-              124.0
-            ],
+            "depth_white_ppm": [323.6, 124.0],
             "positive_sectors": 11,
-            "control_mean_std_ppm": [
-              -75.7,
-              185.0
-            ],
-            "controls_at_least_as_deep": 2
+            "control_mean_std_ppm": [-75.7, 185.0],
+            "standardized": 2.16
           },
           "main": {
-            "depth_white_ppm": [
-              1157.0,
-              183.4
-            ],
+            "depth_white_ppm": [1157.0, 183.4],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -19.8,
-              263.5
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-19.8, 263.5],
+            "standardized": 4.47
           }
         },
         "difference tica 2.5": {
           "short": {
-            "depth_white_ppm": [
-              272.4,
-              138.6
-            ],
+            "depth_white_ppm": [272.4, 138.6],
             "positive_sectors": 7,
-            "control_mean_std_ppm": [
-              -27.9,
-              180.8
-            ],
-            "controls_at_least_as_deep": 6
+            "control_mean_std_ppm": [-27.9, 180.8],
+            "standardized": 1.66
           },
           "main": {
-            "depth_white_ppm": [
-              1173.6,
-              204.5
-            ],
+            "depth_white_ppm": [1173.6, 204.5],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -21.7,
-              271.2
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-21.7, 271.2],
+            "standardized": 4.41
           }
         },
         "difference tica 3.0": {
           "short": {
-            "depth_white_ppm": [
-              68.3,
-              152.1
-            ],
+            "depth_white_ppm": [68.3, 152.1],
             "positive_sectors": 5,
-            "control_mean_std_ppm": [
-              -80.4,
-              289.2
-            ],
-            "controls_at_least_as_deep": 51
+            "control_mean_std_ppm": [-80.4, 289.2],
+            "standardized": 0.51
           },
           "main": {
-            "depth_white_ppm": [
-              1093.9,
-              224.5
-            ],
+            "depth_white_ppm": [1093.9, 224.5],
             "positive_sectors": 10,
-            "control_mean_std_ppm": [
-              -76.4,
-              329.5
-            ],
-            "controls_at_least_as_deep": 0
+            "control_mean_std_ppm": [-76.4, 329.5],
+            "standardized": 3.55
           }
         },
         "neighbour tica 0.0": {
           "short": {
-            "depth_white_ppm": [
-              -5.6,
-              73.7
-            ],
+            "depth_white_ppm": [-5.6, 73.7],
             "positive_sectors": 5,
-            "control_mean_std_ppm": [
-              -8.0,
-              129.4
-            ],
-            "controls_at_least_as_deep": 78
+            "control_mean_std_ppm": [-8.0, 129.4],
+            "standardized": 0.02
           },
           "main": {
-            "depth_white_ppm": [
-              173.7,
-              108.9
-            ],
+            "depth_white_ppm": [173.7, 108.9],
             "positive_sectors": 8,
-            "control_mean_std_ppm": [
-              3.8,
-              150.8
-            ],
-            "controls_at_least_as_deep": 22
+            "control_mean_std_ppm": [3.8, 150.8],
+            "standardized": 1.13
+          }
+        },
+        "joint tica 0.0": {
+          "short": {
+            "depth_white_ppm": [266.8, 125.9],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-62.2, 246.4],
+            "standardized": 1.34
+          },
+          "main": {
+            "depth_white_ppm": [1067.6, 186.0],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-47.7, 299.3],
+            "standardized": 3.73
           }
         }
       }
@@ -1040,64 +643,37 @@
       "bw05": {
         "spoc2min spoc 0.0 - qlp tica 2.5": {
           "gap_ppm": 709.4,
-          "control_mean_std_ppm": [
-            -4.7,
-            303.3
-          ],
+          "control_mean_std_ppm": [-4.7, 303.3],
           "standardized": 2.35,
           "controls_at_least_as_far": 0
         },
         "tess-spoc spoc 0.0 - qlp tica 2.5": {
           "gap_ppm": 770.9,
-          "control_mean_std_ppm": [
-            12.5,
-            274.5
-          ],
+          "control_mean_std_ppm": [12.5, 274.5],
           "standardized": 2.76,
           "controls_at_least_as_far": 0
         },
-        "qlp tica 1.75 - qlp tica 2.5": {
-          "gap_ppm": 370.0,
-          "control_mean_std_ppm": [
-            12.8,
-            114.4
-          ],
-          "standardized": 3.12,
-          "controls_at_least_as_far": 0
-        },
-        "difference tica 1.0 - qlp tica 2.5": {
-          "gap_ppm": 638.9,
-          "control_mean_std_ppm": [
-            -8.3,
-            270.7
-          ],
-          "standardized": 2.39,
-          "controls_at_least_as_far": 0
-        },
-        "difference tica 1.75 - qlp tica 2.5": {
-          "gap_ppm": 596.5,
-          "control_mean_std_ppm": [
-            -10.3,
-            247.5
-          ],
-          "standardized": 2.45,
-          "controls_at_least_as_far": 3
+        "difference tica 1.75 - qlp tica 1.75": {
+          "gap_ppm": 226.5,
+          "control_mean_std_ppm": [-23.2, 215.7],
+          "standardized": 1.16,
+          "controls_at_least_as_far": 46
         },
         "difference tica 2.5 - qlp tica 2.5": {
           "gap_ppm": 455.3,
-          "control_mean_std_ppm": [
-            11.6,
-            242.7
-          ],
+          "control_mean_std_ppm": [11.6, 242.7],
           "standardized": 1.83,
           "controls_at_least_as_far": 13
         },
+        "difference tica 3.0 - qlp tica 3.0": {
+          "gap_ppm": 433.7,
+          "control_mean_std_ppm": [37.7, 259.1],
+          "standardized": 1.53,
+          "controls_at_least_as_far": 20
+        },
         "difference tica 2.5 - spoc2min spoc 0.0": {
           "gap_ppm": -254.1,
-          "control_mean_std_ppm": [
-            16.3,
-            204.9
-          ],
+          "control_mean_std_ppm": [16.3, 204.9],
           "standardized": -1.32,
           "controls_at_least_as_far": 28
         }
@@ -1105,67 +681,722 @@
       "pw_bw03": {
         "spoc2min spoc 0.0 - qlp tica 2.5": {
           "gap_ppm": 616.6,
-          "control_mean_std_ppm": [
-            -33.5,
-            154.1
-          ],
+          "control_mean_std_ppm": [-33.5, 154.1],
           "standardized": 4.22,
           "controls_at_least_as_far": 0
         },
         "tess-spoc spoc 0.0 - qlp tica 2.5": {
           "gap_ppm": 656.6,
-          "control_mean_std_ppm": [
-            -19.0,
-            139.8
-          ],
+          "control_mean_std_ppm": [-19.0, 139.8],
           "standardized": 4.83,
           "controls_at_least_as_far": 0
         },
-        "qlp tica 1.75 - qlp tica 2.5": {
-          "gap_ppm": 365.0,
-          "control_mean_std_ppm": [
-            11.3,
-            108.0
-          ],
-          "standardized": 3.28,
-          "controls_at_least_as_far": 0
-        },
-        "difference tica 1.0 - qlp tica 2.5": {
-          "gap_ppm": 552.9,
-          "control_mean_std_ppm": [
-            -82.2,
-            256.4
-          ],
-          "standardized": 2.48,
-          "controls_at_least_as_far": 1
-        },
-        "difference tica 1.75 - qlp tica 2.5": {
-          "gap_ppm": 517.3,
-          "control_mean_std_ppm": [
-            -40.3,
-            181.8
-          ],
-          "standardized": 3.07,
-          "controls_at_least_as_far": 1
+        "difference tica 1.75 - qlp tica 1.75": {
+          "gap_ppm": 152.4,
+          "control_mean_std_ppm": [-51.6, 143.6],
+          "standardized": 1.42,
+          "controls_at_least_as_far": 22
         },
         "difference tica 2.5 - qlp tica 2.5": {
           "gap_ppm": 466.1,
-          "control_mean_std_ppm": [
-            7.5,
-            186.0
-          ],
+          "control_mean_std_ppm": [7.5, 186.0],
           "standardized": 2.47,
           "controls_at_least_as_far": 3
         },
+        "difference tica 3.0 - qlp tica 3.0": {
+          "gap_ppm": 419.9,
+          "control_mean_std_ppm": [-23.4, 327.3],
+          "standardized": 1.35,
+          "controls_at_least_as_far": 28
+        },
         "difference tica 2.5 - spoc2min spoc 0.0": {
           "gap_ppm": -150.5,
-          "control_mean_std_ppm": [
-            41.0,
-            171.0
-          ],
+          "control_mean_std_ppm": [41.0, 171.0],
           "standardized": -1.12,
           "controls_at_least_as_far": 36
         }
+      }
+    }
+  },
+  "short_S27-39_common_frames": {
+    "depths": {
+      "bw05": {
+        "spoc2min spoc 0.0": {
+          "short": {
+            "depth_white_ppm": [564.9, 148.6],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-6.6, 299.5],
+            "standardized": 1.91
+          },
+          "main": {
+            "depth_white_ppm": [1056.0, 222.5],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-13.4, 618.5],
+            "standardized": 1.73
+          }
+        },
+        "tess-spoc spoc 0.0": {
+          "short": {
+            "depth_white_ppm": [474.7, 149.6],
+            "positive_sectors": 8,
+            "control_mean_std_ppm": [-11.1, 274.1],
+            "standardized": 1.77
+          },
+          "main": {
+            "depth_white_ppm": [948.6, 224.0],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-19.7, 642.5],
+            "standardized": 1.51
+          }
+        },
+        "qlp tica 1.75": {
+          "short": {
+            "depth_white_ppm": [120.8, 105.2],
+            "positive_sectors": 8,
+            "control_mean_std_ppm": [-40.9, 138.2],
+            "standardized": 1.17
+          },
+          "main": {
+            "depth_white_ppm": [620.7, 157.6],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-39.3, 199.8],
+            "standardized": 3.3
+          }
+        },
+        "qlp tica 2.5": {
+          "short": {
+            "depth_white_ppm": [-132.1, 157.0],
+            "positive_sectors": 5,
+            "control_mean_std_ppm": [-54.5, 209.8],
+            "standardized": -0.37
+          },
+          "main": {
+            "depth_white_ppm": [723.4, 235.0],
+            "positive_sectors": 8,
+            "control_mean_std_ppm": [-56.6, 298.7],
+            "standardized": 2.61
+          }
+        },
+        "qlp tica 3.0": {
+          "short": {
+            "depth_white_ppm": [-260.6, 196.0],
+            "positive_sectors": 2,
+            "control_mean_std_ppm": [-69.7, 270.6],
+            "standardized": -0.71
+          },
+          "main": {
+            "depth_white_ppm": [843.4, 293.2],
+            "positive_sectors": 7,
+            "control_mean_std_ppm": [-80.5, 430.1],
+            "standardized": 2.15
+          }
+        },
+        "qlp-raw tica 2.5": {
+          "short": {
+            "depth_white_ppm": [-133.8, 183.4],
+            "positive_sectors": 3,
+            "control_mean_std_ppm": [10.7, 180.1],
+            "standardized": -0.8
+          },
+          "main": {
+            "depth_white_ppm": [1153.7, 274.5],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [8.9, 736.8],
+            "standardized": 1.55
+          }
+        },
+        "difference spoc 1.0": {
+          "short": {
+            "depth_white_ppm": [336.2, 166.3],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-21.8, 276.2],
+            "standardized": 1.3
+          },
+          "main": {
+            "depth_white_ppm": [1017.5, 248.7],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-24.1, 700.0],
+            "standardized": 1.49
+          }
+        },
+        "difference spoc 1.75": {
+          "short": {
+            "depth_white_ppm": [349.1, 169.5],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-16.8, 270.1],
+            "standardized": 1.35
+          },
+          "main": {
+            "depth_white_ppm": [1041.4, 253.5],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-16.8, 739.8],
+            "standardized": 1.43
+          }
+        },
+        "difference spoc 2.5": {
+          "short": {
+            "depth_white_ppm": [161.2, 179.9],
+            "positive_sectors": 7,
+            "control_mean_std_ppm": [-8.4, 251.1],
+            "standardized": 0.68
+          },
+          "main": {
+            "depth_white_ppm": [1203.8, 269.0],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [1.5, 751.8],
+            "standardized": 1.6
+          }
+        },
+        "difference spoc 3.0": {
+          "short": {
+            "depth_white_ppm": [82.5, 189.8],
+            "positive_sectors": 6,
+            "control_mean_std_ppm": [-3.5, 276.9],
+            "standardized": 0.31
+          },
+          "main": {
+            "depth_white_ppm": [1274.0, 283.6],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [10.3, 791.2],
+            "standardized": 1.6
+          }
+        },
+        "neighbour spoc 0.0": {
+          "short": {
+            "depth_white_ppm": [-125.0, 76.2],
+            "positive_sectors": 4,
+            "control_mean_std_ppm": [9.0, 134.1],
+            "standardized": -1.0
+          },
+          "main": {
+            "depth_white_ppm": [66.6, 114.1],
+            "positive_sectors": 6,
+            "control_mean_std_ppm": [11.3, 144.3],
+            "standardized": 0.38
+          }
+        },
+        "joint spoc 0.0": {
+          "short": {
+            "depth_white_ppm": [236.3, 170.9],
+            "positive_sectors": 7,
+            "control_mean_std_ppm": [-8.9, 250.5],
+            "standardized": 0.98
+          },
+          "main": {
+            "depth_white_ppm": [1106.0, 255.6],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-8.8, 750.4],
+            "standardized": 1.49
+          }
+        },
+        "difference tica 1.0": {
+          "short": {
+            "depth_white_ppm": [327.3, 167.7],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-22.5, 275.1],
+            "standardized": 1.27
+          },
+          "main": {
+            "depth_white_ppm": [1068.4, 250.8],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-24.3, 690.0],
+            "standardized": 1.58
+          }
+        },
+        "difference tica 1.75": {
+          "short": {
+            "depth_white_ppm": [314.3, 171.1],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-20.3, 266.2],
+            "standardized": 1.26
+          },
+          "main": {
+            "depth_white_ppm": [1103.0, 255.9],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-20.5, 734.2],
+            "standardized": 1.53
+          }
+        },
+        "difference tica 2.5": {
+          "short": {
+            "depth_white_ppm": [119.5, 181.9],
+            "positive_sectors": 6,
+            "control_mean_std_ppm": [-18.3, 242.0],
+            "standardized": 0.57
+          },
+          "main": {
+            "depth_white_ppm": [1211.6, 271.9],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-4.9, 756.9],
+            "standardized": 1.61
+          }
+        },
+        "difference tica 3.0": {
+          "short": {
+            "depth_white_ppm": [23.8, 192.9],
+            "positive_sectors": 4,
+            "control_mean_std_ppm": [-13.8, 265.2],
+            "standardized": 0.14
+          },
+          "main": {
+            "depth_white_ppm": [1310.5, 288.3],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [0.4, 783.2],
+            "standardized": 1.67
+          }
+        },
+        "neighbour tica 0.0": {
+          "short": {
+            "depth_white_ppm": [-139.0, 77.6],
+            "positive_sectors": 4,
+            "control_mean_std_ppm": [7.6, 135.7],
+            "standardized": -1.08
+          },
+          "main": {
+            "depth_white_ppm": [68.9, 116.1],
+            "positive_sectors": 5,
+            "control_mean_std_ppm": [11.3, 144.5],
+            "standardized": 0.4
+          }
+        },
+        "joint tica 0.0": {
+          "short": {
+            "depth_white_ppm": [202.0, 172.4],
+            "positive_sectors": 8,
+            "control_mean_std_ppm": [-12.5, 245.4],
+            "standardized": 0.87
+          },
+          "main": {
+            "depth_white_ppm": [1175.2, 257.9],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-8.9, 742.8],
+            "standardized": 1.59
+          }
+        }
+      },
+      "pw_bw03": {
+        "spoc2min spoc 0.0": {
+          "short": {
+            "depth_white_ppm": [600.6, 104.4],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-57.3, 158.9],
+            "standardized": 4.14
+          },
+          "main": {
+            "depth_white_ppm": [1026.7, 156.1],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-36.5, 252.3],
+            "standardized": 4.21
+          }
+        },
+        "tess-spoc spoc 0.0": {
+          "short": {
+            "depth_white_ppm": [521.6, 105.6],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-70.5, 169.9],
+            "standardized": 3.48
+          },
+          "main": {
+            "depth_white_ppm": [858.9, 157.8],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-39.1, 260.5],
+            "standardized": 3.45
+          }
+        },
+        "qlp tica 1.75": {
+          "short": {
+            "depth_white_ppm": [172.1, 98.4],
+            "positive_sectors": 7,
+            "control_mean_std_ppm": [-21.8, 141.6],
+            "standardized": 1.37
+          },
+          "main": {
+            "depth_white_ppm": [730.6, 147.2],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-9.7, 175.4],
+            "standardized": 4.22
+          }
+        },
+        "qlp tica 2.5": {
+          "short": {
+            "depth_white_ppm": [-91.8, 150.0],
+            "positive_sectors": 5,
+            "control_mean_std_ppm": [-34.1, 194.5],
+            "standardized": -0.3
+          },
+          "main": {
+            "depth_white_ppm": [746.5, 224.5],
+            "positive_sectors": 7,
+            "control_mean_std_ppm": [-49.8, 310.3],
+            "standardized": 2.57
+          }
+        },
+        "qlp tica 3.0": {
+          "short": {
+            "depth_white_ppm": [-316.7, 188.0],
+            "positive_sectors": 2,
+            "control_mean_std_ppm": [-47.7, 273.6],
+            "standardized": -0.98
+          },
+          "main": {
+            "depth_white_ppm": [815.5, 281.0],
+            "positive_sectors": 7,
+            "control_mean_std_ppm": [-73.0, 429.1],
+            "standardized": 2.07
+          }
+        },
+        "qlp-raw tica 2.5": {
+          "short": {
+            "depth_white_ppm": [-92.5, 151.6],
+            "positive_sectors": 3,
+            "control_mean_std_ppm": [0.1, 197.2],
+            "standardized": -0.47
+          },
+          "main": {
+            "depth_white_ppm": [1200.3, 226.7],
+            "positive_sectors": 11,
+            "control_mean_std_ppm": [-31.1, 320.4],
+            "standardized": 3.84
+          }
+        },
+        "difference spoc 1.0": {
+          "short": {
+            "depth_white_ppm": [321.2, 122.9],
+            "positive_sectors": 8,
+            "control_mean_std_ppm": [-16.4, 292.3],
+            "standardized": 1.15
+          },
+          "main": {
+            "depth_white_ppm": [885.1, 183.1],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-32.4, 268.8],
+            "standardized": 3.41
+          }
+        },
+        "difference spoc 1.75": {
+          "short": {
+            "depth_white_ppm": [307.6, 127.6],
+            "positive_sectors": 7,
+            "control_mean_std_ppm": [-48.1, 213.0],
+            "standardized": 1.67
+          },
+          "main": {
+            "depth_white_ppm": [950.8, 190.5],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-32.7, 302.7],
+            "standardized": 3.25
+          }
+        },
+        "difference spoc 2.5": {
+          "short": {
+            "depth_white_ppm": [159.3, 141.1],
+            "positive_sectors": 6,
+            "control_mean_std_ppm": [-44.0, 242.0],
+            "standardized": 0.84
+          },
+          "main": {
+            "depth_white_ppm": [1083.2, 210.7],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-32.6, 331.1],
+            "standardized": 3.37
+          }
+        },
+        "difference spoc 3.0": {
+          "short": {
+            "depth_white_ppm": [11.3, 152.7],
+            "positive_sectors": 5,
+            "control_mean_std_ppm": [6.1, 385.1],
+            "standardized": 0.01
+          },
+          "main": {
+            "depth_white_ppm": [1158.3, 227.9],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-47.4, 339.8],
+            "standardized": 3.55
+          }
+        },
+        "neighbour spoc 0.0": {
+          "short": {
+            "depth_white_ppm": [-115.2, 75.4],
+            "positive_sectors": 4,
+            "control_mean_std_ppm": [21.3, 177.3],
+            "standardized": -0.77
+          },
+          "main": {
+            "depth_white_ppm": [66.2, 112.9],
+            "positive_sectors": 6,
+            "control_mean_std_ppm": [11.8, 147.6],
+            "standardized": 0.37
+          }
+        },
+        "joint spoc 0.0": {
+          "short": {
+            "depth_white_ppm": [214.8, 128.9],
+            "positive_sectors": 7,
+            "control_mean_std_ppm": [-20.5, 298.2],
+            "standardized": 0.79
+          },
+          "main": {
+            "depth_white_ppm": [934.6, 192.4],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-18.7, 290.9],
+            "standardized": 3.28
+          }
+        },
+        "difference tica 1.0": {
+          "short": {
+            "depth_white_ppm": [310.5, 124.0],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-15.8, 295.3],
+            "standardized": 1.11
+          },
+          "main": {
+            "depth_white_ppm": [908.6, 184.9],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-33.0, 270.2],
+            "standardized": 3.48
+          }
+        },
+        "difference tica 1.75": {
+          "short": {
+            "depth_white_ppm": [281.1, 129.4],
+            "positive_sectors": 9,
+            "control_mean_std_ppm": [-49.1, 213.5],
+            "standardized": 1.55
+          },
+          "main": {
+            "depth_white_ppm": [983.7, 193.4],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-31.3, 296.0],
+            "standardized": 3.43
+          }
+        },
+        "difference tica 2.5": {
+          "short": {
+            "depth_white_ppm": [103.7, 144.0],
+            "positive_sectors": 5,
+            "control_mean_std_ppm": [-44.3, 246.8],
+            "standardized": 0.6
+          },
+          "main": {
+            "depth_white_ppm": [1122.5, 215.0],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-25.0, 328.2],
+            "standardized": 3.5
+          }
+        },
+        "difference tica 3.0": {
+          "short": {
+            "depth_white_ppm": [-38.6, 157.7],
+            "positive_sectors": 5,
+            "control_mean_std_ppm": [8.3, 412.0],
+            "standardized": -0.11
+          },
+          "main": {
+            "depth_white_ppm": [1145.5, 235.3],
+            "positive_sectors": 10,
+            "control_mean_std_ppm": [-46.2, 354.5],
+            "standardized": 3.36
+          }
+        },
+        "neighbour tica 0.0": {
+          "short": {
+            "depth_white_ppm": [-125.3, 76.6],
+            "positive_sectors": 4,
+            "control_mean_std_ppm": [18.3, 178.8],
+            "standardized": -0.8
+          },
+          "main": {
+            "depth_white_ppm": [52.2, 114.6],
+            "positive_sectors": 6,
+            "control_mean_std_ppm": [10.5, 148.9],
+            "standardized": 0.28
+          }
+        },
+        "joint tica 0.0": {
+          "short": {
+            "depth_white_ppm": [183.6, 131.2],
+            "positive_sectors": 7,
+            "control_mean_std_ppm": [-21.5, 305.7],
+            "standardized": 0.67
+          },
+          "main": {
+            "depth_white_ppm": [1022.1, 196.0],
+            "positive_sectors": 11,
+            "control_mean_std_ppm": [-20.8, 292.7],
+            "standardized": 3.56
+          }
+        }
+      }
+    },
+    "differences": {
+      "bw05": {
+        "spoc2min spoc 0.0 - qlp tica 2.5": {
+          "gap_ppm": 697.0,
+          "control_mean_std_ppm": [47.8, 392.8],
+          "standardized": 1.65,
+          "controls_at_least_as_far": 17
+        },
+        "tess-spoc spoc 0.0 - qlp tica 2.5": {
+          "gap_ppm": 606.8,
+          "control_mean_std_ppm": [43.3, 355.9],
+          "standardized": 1.58,
+          "controls_at_least_as_far": 14
+        },
+        "difference tica 1.75 - qlp tica 1.75": {
+          "gap_ppm": 193.5,
+          "control_mean_std_ppm": [20.5, 278.0],
+          "standardized": 0.62,
+          "controls_at_least_as_far": 92
+        },
+        "difference tica 2.5 - qlp tica 2.5": {
+          "gap_ppm": 251.7,
+          "control_mean_std_ppm": [36.2, 328.5],
+          "standardized": 0.66,
+          "controls_at_least_as_far": 97
+        },
+        "difference tica 3.0 - qlp tica 3.0": {
+          "gap_ppm": 284.4,
+          "control_mean_std_ppm": [56.0, 353.9],
+          "standardized": 0.65,
+          "controls_at_least_as_far": 97
+        },
+        "spoc2min spoc 0.0 - difference tica 1.0": {
+          "gap_ppm": 237.6,
+          "control_mean_std_ppm": [15.8, 158.0],
+          "standardized": 1.4,
+          "controls_at_least_as_far": 26
+        },
+        "spoc2min spoc 0.0 - difference tica 2.5": {
+          "gap_ppm": 445.4,
+          "control_mean_std_ppm": [11.6, 181.2],
+          "standardized": 2.39,
+          "controls_at_least_as_far": 5
+        },
+        "tess-spoc spoc 0.0 - difference tica 2.5": {
+          "gap_ppm": 355.1,
+          "control_mean_std_ppm": [7.1, 154.0],
+          "standardized": 2.26,
+          "controls_at_least_as_far": 3
+        },
+        "spoc2min spoc 0.0 - joint tica 0.0": {
+          "gap_ppm": 362.9,
+          "control_mean_std_ppm": [5.9, 190.2],
+          "standardized": 1.88,
+          "controls_at_least_as_far": 9
+        },
+        "difference tica 1.0 - difference tica 2.5": {
+          "gap_ppm": 207.8,
+          "control_mean_std_ppm": [-4.2, 100.4],
+          "standardized": 2.11,
+          "controls_at_least_as_far": 6
+        },
+        "qlp tica 1.75 - qlp tica 2.5": {
+          "gap_ppm": 252.9,
+          "control_mean_std_ppm": [13.6, 120.6],
+          "standardized": 1.98,
+          "controls_at_least_as_far": 7
+        }
+      },
+      "pw_bw03": {
+        "spoc2min spoc 0.0 - qlp tica 2.5": {
+          "gap_ppm": 692.3,
+          "control_mean_std_ppm": [-23.2, 168.0],
+          "standardized": 4.26,
+          "controls_at_least_as_far": 0
+        },
+        "tess-spoc spoc 0.0 - qlp tica 2.5": {
+          "gap_ppm": 613.3,
+          "control_mean_std_ppm": [-36.4, 157.4],
+          "standardized": 4.13,
+          "controls_at_least_as_far": 0
+        },
+        "difference tica 1.75 - qlp tica 1.75": {
+          "gap_ppm": 109.0,
+          "control_mean_std_ppm": [-27.3, 173.1],
+          "standardized": 0.79,
+          "controls_at_least_as_far": 83
+        },
+        "difference tica 2.5 - qlp tica 2.5": {
+          "gap_ppm": 195.4,
+          "control_mean_std_ppm": [-10.2, 199.4],
+          "standardized": 1.03,
+          "controls_at_least_as_far": 49
+        },
+        "difference tica 3.0 - qlp tica 3.0": {
+          "gap_ppm": 278.1,
+          "control_mean_std_ppm": [56.0, 369.3],
+          "standardized": 0.6,
+          "controls_at_least_as_far": 65
+        },
+        "spoc2min spoc 0.0 - difference tica 1.0": {
+          "gap_ppm": 290.1,
+          "control_mean_std_ppm": [-41.6, 250.1],
+          "standardized": 1.33,
+          "controls_at_least_as_far": 35
+        },
+        "spoc2min spoc 0.0 - difference tica 2.5": {
+          "gap_ppm": 496.9,
+          "control_mean_std_ppm": [-13.1, 219.7],
+          "standardized": 2.32,
+          "controls_at_least_as_far": 2
+        },
+        "tess-spoc spoc 0.0 - difference tica 2.5": {
+          "gap_ppm": 417.9,
+          "control_mean_std_ppm": [-26.2, 212.9],
+          "standardized": 2.09,
+          "controls_at_least_as_far": 5
+        },
+        "spoc2min spoc 0.0 - joint tica 0.0": {
+          "gap_ppm": 417.0,
+          "control_mean_std_ppm": [-35.9, 280.0],
+          "standardized": 1.62,
+          "controls_at_least_as_far": 19
+        },
+        "difference tica 1.0 - difference tica 2.5": {
+          "gap_ppm": 206.8,
+          "control_mean_std_ppm": [28.5, 206.8],
+          "standardized": 0.86,
+          "controls_at_least_as_far": 57
+        },
+        "qlp tica 1.75 - qlp tica 2.5": {
+          "gap_ppm": 263.8,
+          "control_mean_std_ppm": [12.3, 109.3],
+          "standardized": 2.3,
+          "controls_at_least_as_far": 4
+        }
+      }
+    }
+  },
+  "short_qlp_apertures": {
+    "S27-39": {
+      "sectors": 11,
+      "bw05": {
+        "small_white_ppm": [127.5, 104.3],
+        "standard_white_ppm": [-242.6, 156.1],
+        "large_white_ppm": [-303.4, 195.1],
+        "small_minus_large_jackknife_ppm": [430.8, 116.3]
+      },
+      "pw_bw03": {
+        "small_white_ppm": [171.3, 97.8],
+        "standard_white_ppm": [-193.7, 149.4],
+        "large_white_ppm": [-351.5, 187.2],
+        "small_minus_large_jackknife_ppm": [522.8, 122.7]
+      }
+    },
+    "other_28_sectors": {
+      "sectors": 28,
+      "bw05": {
+        "small_white_ppm": [407.7, 67.2],
+        "standard_white_ppm": [479.0, 92.3],
+        "large_white_ppm": [513.3, 119.8],
+        "small_minus_large_jackknife_ppm": [-105.6, 116.0]
+      },
+      "pw_bw03": {
+        "small_white_ppm": [397.1, 61.4],
+        "standard_white_ppm": [434.4, 86.2],
+        "large_white_ppm": [526.6, 114.7],
+        "small_minus_large_jackknife_ppm": [-129.5, 112.3]
       }
     }
   },
@@ -1181,10 +1412,7 @@
       "1642082274911815936": 0.00664,
       "1642082343631292544": 0.107
     },
-    "local_depth_white_ppm": [
-      671.145,
-      85.003
-    ],
+    "local_depth_white_ppm": [671.145, 85.003],
     "fixed_intrinsic_delta_chi2": {
       "1642081549061543552": 61.533,
       "1642081553356541312": 72.79,
@@ -1224,16 +1452,40 @@
     "fpp": 0.1336517,
     "nfpp": 0.1322673,
     "conditional": 0.0015957,
-    "fpp_range": [
-      0.1309649,
-      0.1359981
-    ],
+    "fpp_range": [0.1309649, 0.1359981],
     "pair_share_of_nfpp": 0.5800846
   },
   "primary_snr": {
     "transits": 225,
-    "rms_cdpp2_0_ppm": 1995.0,
-    "snr": 8.2,
-    "depth_over_white": 14.63
+    "depth_over_white": 14.63,
+    "cdpp2_0_ppm": {
+      "rms_ppm": 1995.0,
+      "snr": 8.2
+    },
+    "lightkurve_ppm": {
+      "rms_ppm": 515.2,
+      "snr": 31.77
+    }
+  },
+  "centroid_weighted_nfpp": {
+    "TIC_375035131": {
+      "least_delta_chi2": 44.85,
+      "runs": 46,
+      "nfpp_below": 1.83e-10
+    },
+    "TIC_199547573": {
+      "delta_chi2": {
+        "fpp": 0.001596,
+        "nfpp": 1.05e-07
+      },
+      "fixed_intrinsic_delta_chi2": {
+        "fpp": 0.001596,
+        "nfpp": 3.42e-07
+      },
+      "sensitivity_delta_chi2": {
+        "fpp": 0.00164,
+        "nfpp": 4.44e-05
+      }
+    }
   }
 }
