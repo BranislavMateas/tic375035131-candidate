@@ -130,7 +130,7 @@ python scripts/external/fig_spectrum.py local/fig_spectrum.pdf
 
 ### Velocity
 
-SDSS measures 26.2 ± 3.9 km/s. [M4.0 dwarfs with Gaia DR3 velocities](sdss_rv.csv) show that this telescope reads 4.5 ± 0.3 km/s too high for such stars (355 stars, scatter 3.9 km/s). Other selections by type or colour give 4.1 to 4.8 km/s. The corrected value is 21.7 ± 3.9 km/s. Its mean with Gaia DR4 is 21.3 ± 2.9 km/s. With that velocity the BANYAN Σ field probability is 0.05% for the 2026 models (0.02% without) and 36% for the 2018 models (43% without). Of 3,714 [Gaia DR3 stars](gaia_rv_25deg.csv) within 25° and between 9.5 and 12.5 mas, 407 (11%) match it as well by chance. The agreement is weak evidence for membership.
+SDSS measures 26.2 ± 3.9 km/s. [M4.0 dwarfs with Gaia DR3 velocities](sdss_rv.csv) show that this telescope reads 4.5 ± 0.3 km/s too high for such stars (355 stars, scatter 3.9 km/s). Other selections by type or colour give 4.1 to 4.8 km/s. The corrected value is 21.7 ± 3.9 km/s. Two small samples closer to this exposure give lower offsets: 3.4 ± 0.9 km/s for 23 mostly warmer stars in the same field and 1.9 ± 0.8 km/s for six similar stars within 30 days. They would raise the corrected velocity by up to 2.6 km/s, which is less than its error. Its mean with Gaia DR4 is 21.3 ± 2.9 km/s. With that velocity the BANYAN Σ field probability is 0.05% for the 2026 models (0.02% without) and 36% for the 2018 models (43% without). Of 3,714 [Gaia DR3 stars](gaia_rv_25deg.csv) within 25° and between 9.5 and 12.5 mas, 407 (11%) match it as well by chance. The agreement is weak evidence for membership.
 
 ### TIC 199547573
 
