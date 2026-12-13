@@ -3,8 +3,8 @@ import csv
 import hashlib
 import io
 import json
-from pathlib import Path
 import zipfile
+from pathlib import Path
 
 import astropy.units as u
 import astropy_healpix as hp
@@ -128,7 +128,26 @@ def catalogs():
     assert sep < 10 and rv["radial_velocity_single_is_valid"] == "true"
     v, e = float(gaia["radial_velocity"]), float(gaia["radial_velocity_error"])
     assert v == float(rv["radial_velocity_single"]) and e == float(rv["radial_velocity_single_error"])
+    extra = json.loads((EXT / "dr4_environment.json").read_text())
+    astrometry, = extra["gaiadr4.all_source_astrometry"]
+    source, = extra["gaiadr4.gaia_source"]
+    environment, = extra["gaiadr4.all_source_flags"]
+    group, = extra["gaiadr4.gbms"]
+    if any(str(row["source_id"]) != SOURCE for row in (astrometry, source, environment, group)):
+        raise ValueError("Gaia supplement contains a different source")
+    for row in astrometry, source:
+        if (row["ruwe"] != float(gaia["ruwe"]) or
+                row["astrometric_matched_transits"] != int(gaia["astrometric_matched_transits"])):
+            raise ValueError("Inconsistent Gaia astrometry")
+    if not astrometry["sea_env_flag"] == environment["sea_env_flag"] == int(flags["sea_env_flag"]):
+        raise ValueError("Inconsistent Gaia environment flags")
+    if not 0 <= group["banyan_best_group_prob"] <= 1:
+        raise ValueError("Invalid Gaia group score")
     gaia_check = dict(offset_mas=round(float(sep), 3), ruwe=float(gaia["ruwe"]),
+                      astrometric_matched_transits=source["astrometric_matched_transits"],
+                      sea_env_flag=environment["sea_env_flag"],
+                      banyan_best_hyp=group["banyan_best_hyp"],
+                      banyan_best_group_prob=group["banyan_best_group_prob"],
                       variability=flags["phot_variable_best_class"], valid_rotation_segments=int(rot["num_valid_segments"]),
                       rv_kms=v, rv_error_kms=e, rv_transits=int(rv["rv_nb_transits"]),
                       rv_outlier_score=float(rv["rv_single_outlier_probability"]),
@@ -210,6 +229,7 @@ def windows(post):
 
 def follow_up(post):
     """Check proposed UTC runs including asymmetric baselines. Times are not bookings."""
+    binary = json.loads((DATA / "fit/alt_models.json").read_text())["binary"]["equal_binary"]
     ctio = EarthLocation.from_geodetic(-70.8065, -30.169, 2207)
     weak = json.loads((DATA / "search/tic375035131_peaks.json").read_text())["peaks"][1]
     result = []
@@ -221,6 +241,9 @@ def follow_up(post):
     ]:
         center = T0 + epoch * P
         mid = site_utc(center, site)
+        # One eclipse per half orbit. This fit has a different epoch and period.
+        binary_mid = site_utc(2457000 + binary["T0"] + epoch * binary["P_bin"] / 2, site)
+        half_eclipse = binary["duration_h"] * 30
         zero = 2457000 + weak["t0"]
         weak_mid = site_utc(zero + round((center - zero) / weak["P"]) * weak["P"], site)
         grid = Time(start, scale="utc", location=site) + np.arange(minutes + 1) * u.min
@@ -233,6 +256,9 @@ def follow_up(post):
             max_moon_deg=round(float(get_body("moon", grid, site).transform_to(frame).alt.deg.max()), 2),
             before_ingress_min=round(float((mid - grid[0]).to_value(u.min) - DURATION * 30), 1),
             after_egress_min=round(float((grid[-1] - mid).to_value(u.min) - DURATION * 30), 1),
+            binary_mid_utc=binary_mid.iso,
+            binary_before_ingress_min=round(float((binary_mid - grid[0]).to_value(u.min) - half_eclipse), 1),
+            binary_after_egress_min=round(float((grid[-1] - binary_mid).to_value(u.min) - half_eclipse), 1),
             weak_minus_main_min=round(float((weak_mid - mid).to_value(u.min)), 1),
             offset_min_p16_50_84=np.percentile(offsets, [16, 50, 84]).round(1).tolist()))
     return result

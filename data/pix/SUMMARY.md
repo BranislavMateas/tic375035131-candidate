@@ -173,7 +173,7 @@ the listed nearby-star scenarios give 0.1150: 375035134 NTP 0.0476; 375035137 NT
 375035130 NEB 0.0073 (unlisted nearby ≈ 0.0020). Target-position false positives: STP 0.0152 + BTP 0.0010 + unlisted
 ≈ 0.0003 = 0.0164. **Conditional FPP** after removing *all* nearby-star scenarios (NTP, NEB, NEBx2P on every TIC star other
 than the target, i.e. on TIC 375035134, 375035130, 375035137 and the fainter ones such as TIC 737169488 and 375035144 — all
-≥ 18″ away and excluded by both the centroid and the difference-image tests) and renormalising: 0.0164/(1 − 0.117) =
+≥ 18″ away and assumed excluded in this conditional calculation) and renormalising: 0.0164/(1 − 0.117) =
 **0.019** (bounds 0.018–0.021 given the unlisted scenarios).
 
 ### (b) New runs, N = 10⁶ per scenario
@@ -200,15 +200,15 @@ BEB + BEBx2P ≈ 0.0007; target EB scenarios (EB, PEB, SEB, DEB and x2P) < 0.000
 ≤ 0.004 (mainly TIC 737169488 NEBx2P).
 **Conditional FPP**: removed scenarios = every NTP, NEB and NEBx2P on every star other than the target (TIC 375035134,
 375035130, 375035137, 737169488, 375035144 and the rest of the TRICERATOPS star list, all ≥ 18″ from the target;
-justification: centroid test rejects every Gaia source within 90″ at Δχ² ≥ 84 / ≥ 5σ and the difference-image fit puts the
-source within ~6″ of the target at 3σ). Kept: TP, PTP, DTP (planet) and STP, BTP, EB, EBx2P, PEB, PEBx2P, SEB, SEBx2P, DEB,
+the centroid model disfavours the modelled neighbours within 90″ and the difference-image fit places the
+source near the target. Neither likelihood enters TRICERATOPS). Kept: TP, PTP, DTP (planet) and STP, BTP, EB, EBx2P, PEB, PEBx2P, SEB, SEBx2P, DEB,
 DEBx2P, BEB, BEBx2P (false positives at the target position, which pixel data cannot test). Conditional FPP =
 Σ(kept FP)/Σ(kept) = **0.036 ± 0.010 (range 0.022–0.052) for the adopted setup; 0.019–0.052 over all 16 runs**. It is
 dominated by STP.
 
 Honest reading: FPP changes by a factor ~2.5 between the old and new setups, although the changes (2.6-min shift of T0,
 model integration time) are small; the main sensitivity is in the nearby-star (NTP/NEB) probabilities, i.e. exactly the
-scenarios the pixel tests exclude. The seed-to-seed scatter at N = 10⁶ is ±0.03 in FPP and ±0.01 in the conditional FPP. I
+scenarios the pixel tests disfavour. The seed-to-seed scatter at N = 10⁶ is ±0.03 in FPP and ±0.01 in the conditional FPP. I
 could not reproduce the earlier FPP = 0.13 / NFPP = 0.12 with its exact setup (0.08–0.10 / 0.07 at N = 10⁶); the earlier
 N is not recorded and the package version may differ. The conditional FPP is the more stable number (0.02–0.05 in all
 setups).
@@ -224,6 +224,8 @@ setups).
 - MC scatter at N = 10⁶ is large (see table) because the marginal likelihoods are dominated by few high-likelihood draws;
   quote ranges, not single values. FPP < 0.015 / NFPP < 10⁻³ ("validated") is not reached in any run.
 
+The adopted NFPP of 0.218 exceeds the [Giacalone et al.](https://arxiv.org/pdf/2002.00691#page=18) threshold of 0.1 for a likely nearby false positive. The young-star sensitivity runs in the paper give lower NFPPs of 0.073 and 0.061, still above the validation threshold of 0.001. No model includes a joint localization likelihood.
+
 ## 5. Methods summary
 
 *Centroid analysis.* For each of the 41 SPOC 2-min sectors we detrended the PDCSAP flux and the flux-weighted centroids
@@ -236,8 +238,8 @@ star, we modelled each sector's pixel scene with the TESS PRF models (Gaia DR3 p
 fluxes from Gaia photometry) and computed Δc = −D(c_j − c_ap), where D is the fractional dip of the aperture flux and c_j
 and c_ap are the flux-weighted centroids, inside the photometric aperture, of star j and of the whole scene. The observed
 shifts agree with the on-target prediction (χ² = 76.9 for 82 data points) and reject TIC 375035134, 375035130 and
-375035137 as the source at 5.3σ, 5.3σ and 5.9σ (Δχ² = 90, 89 and 103 relative to the target); all other Gaia sources
-within 90″ are excluded at ≥ 5σ and most are too faint to produce the transit. Leaving the source position free confines
+375035137 as the source at 5.3σ, 5.3σ and 5.9σ (Δχ² = 90, 89 and 103 relative to the target); all other modelled Gaia sources
+within 90″ are disfavoured at a nominal ≥ 5σ under the adopted error model and most are too faint to produce the transit. Leaving the source position free confines
 it to within 6.3″ of the target (99.7 %). *Difference imaging.* From the 32 TESS-SPOC FFI target-pixel files (sectors 1–69)
 we built per-sector out-of-transit minus in-transit images (per-pixel biweight detrending, local baselines, noise from
 phase-shifted windows), normalised them by the target flux and stacked them on a common sky grid. The stacked signal peaks
@@ -245,9 +247,8 @@ on the target (SNR 7.4), and a joint fit of a single PRF to all per-sector diffe
 1.1 ± 1.7″ from the target (Δχ² = 0.4 at the target position), disfavouring the three neighbours by Δχ² = 60–85. *Statistical validation.* We ran TRICERATOPS (Giacalone et al. 2021) on the phase-folded 2-min light curve (10-min
 bins), using the SPOC apertures of four sectors, the TIC stellar parameters and no high-resolution imaging, with
 N = 10⁶ draws per scenario and ten random seeds. It returns FPP = 0.25 ± 0.03 and NFPP = 0.22 ± 0.02, where the NFPP comes
-entirely from scenarios on TIC 375035137, 375035134 and 375035130 (and fainter stars ≥ 18″ away). Because our centroid
-and difference-image analyses exclude all of these stars as the source, we removed the nearby-star scenarios and
-renormalised, obtaining FPP = 0.04 ± 0.01 (0.02–0.05 over all setups tried), dominated by a planet orbiting an unresolved
+entirely from scenarios on TIC 375035137, 375035134 and 375035130 (and fainter stars ≥ 18″ away). As a sensitivity check we assumed that
+all nearby stars could be excluded, removed their scenarios and renormalised. This gives a conditional FPP of 0.036 ± 0.010 (0.02–0.05 over all setups tried), dominated by a planet orbiting an unresolved
 bound companion. This does not meet the usual FPP < 0.015 validation threshold, and the result depends on field-star priors
 that are not appropriate for this young, over-luminous star; we therefore do not claim statistical validation.
 

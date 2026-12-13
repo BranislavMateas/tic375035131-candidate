@@ -105,7 +105,7 @@ folded SNR > 8; T14/T_c < 1.8; ≤ 2 peaks with SDE ≥ 12 on the star.
 | Passed all automated tests | **21** |
 | … of which period matches a SPOC 2-min TCE (strict rule) | 11 |
 | … rejected on visual inspection: broad quasi-sinusoidal phase curve (stellar variability), not box-shaped (TIC 287438823, 462615036, 140945145, 32089522, 349192028, 278725797, 349273278) | 7 |
-| **Retained as candidates** (no TCE/TOI/CTOI at that period) | **3**: TIC 375035131, 199547573, 382098683 |
+| **Retained for further study** (no TCE/TOI/CTOI at that period) | **3**: TIC 375035131, 199547573, 382098683 |
 
 Sequential counts for the automated tests (in the order odd/even → secondary → centroid → single-transit → SNR →
 duration → strong peaks): 62 → 60 → 38 → 27 → 24 → 21 → 21 → 21.
@@ -186,7 +186,7 @@ Consistency (2-min / FFI / QLP, variant M): odd − even = 66 ± 156 / 104 ± 13
 phase-0.5 depth 120 ± 68 / 76 ± 62 / −72 ± 93 ppm (1.8 / 1.2 / −0.8σ);
 per TESS year, FFI: S14–26 845 ± 115, S40–55 561 ± 128, S56–69 706 ± 200, S70–83 754 ± 155, S84–85 1132 ± 284
 (χ² = 4.7 / 4 dof); 2-min: 667 ± 110, 667 ± 120, 1101 ± 278 (χ² 2.2 / 2); QLP: χ² 0.7 / 4.
-**Out-of-sample:** none possible. All 2-min sectors are a subset of the FFI sectors searched; TESSCut lists no
+**Data outside the discovery search.** All 2-min sectors are a subset of the FFI sectors searched; TESSCut lists no
 observation of this star after S85 (query 2026-12-10). The only data not used by the search is QLP S19 (no TESS-SPOC
 FFI light curve): 885 ± 640 ppm, 1.4σ_emp, 6 transits — uninformative.
 **Split test (pseudo out-of-sample):** blind search on FFI S14–55 only → top peak P = 2.643404 d (SDE 11.1,
@@ -243,30 +243,16 @@ single-sector S39 TCE at P = 15.0417 d (DV fit 15.0512 ± 0.0088 d, T0 = 2364.42
 depth 8× larger). Not a TOI/CTOI; no TCE on neighbours.
 Rp ≈ 1.27 ± 0.13 R⊕ for 350 ± 40 ppm (no LD correction).
 
-### 3c. Recommendation
+### 3c. Original search estimates
 
 | TIC | P [d] | T0 [BTJD] | Depth [ppm] | T14 [h] | Rp [R⊕] | Detections (σ_emp, red-noise calibrated) | Caveats |
 |---|---|---|---|---|---|---|---|
-| 199547573 | 2.643437 ± 0.000054 | 2393.2467 | 700 ± 80 (2-min) | 1.4 ± 0.2 | 1.17 ± 0.08 | FFI 11.0, SPOC 2-min 9.0, QLP 7.4; split test (ephemeris from S14–55, tested on S56–85): FFI 5.0, QLP 5.2 | all data share the same photons; no out-of-sample data exist; difference image low S/N (3.2σ at target); 8 Gaia neighbours within 60″ able to mimic the depth |
+| 199547573 | 2.643437 ± 0.000054 | 2393.2467 | 700 ± 80 (2-min) | 1.4 ± 0.2 | 1.17 ± 0.08 | FFI 11.0, SPOC 2-min 9.0, QLP 7.4; split test (ephemeris from S14–55, tested on S56–85): FFI 5.0, QLP 5.2 | only QLP S19 outside the search, weak difference image (3.2σ at target), 7 of 8 neighbours within 60″ feasible under the aperture model |
 | 382098683 | 4.351693 ± 0.00009 | 2251.6987 | 350 ± 40 | 2.1 ± 0.3 | 1.27 ± 0.13 | FFI 10.6, QLP 7.7; **out-of-sample QLP S87–98: 3.8–4.0** (S1–39-only ephemeris: 1.8, timing-diluted) | out-of-sample < 5σ; RUWE 1.28; no 2-min data; unexplained SNR-7 difference-image feature 67″ N–NW; shallow (350 ppm) on a K5 star |
 
 (P uncertainties and T14 are from the original analysis (`VYSLEDKY.md`, `logs/ref382.txt`); not re-derived here.)
 
-- **TIC 199547573 — include in a clearly labelled lower-confidence table ("signals of interest, not vetted at the
-  pixel level / no independent photons")**, not as a candidate on par with TIC 375035131. Reasons for: three
-  pipelines (different apertures, cadences, detrending) give consistent depths at 7–11σ_emp; odd/even, secondary,
-  per-year depths and duration all consistent with a small planet on the TIC star; a blind search of the first
-  half of the data alone finds it as the top peak, and its ephemeris predicts the transit in the second half
-  (FFI 5.0σ, QLP 5.2σ). Reasons for caution: no TESS data
-  outside the searched epochs exist (TESSCut: last sector S85), so no clean prediction test on new photons is
-  possible, and the split test is not free of selection bias; the 2-min and QLP detections share photons
-  with the search data; the difference image is weak; SPOC TPS never produced a TCE for it (reason unknown).
-- **TIC 382098683 — omit from the main text, or list in the same lower-confidence table with explicit flags.** It is
-  the only one of the two with a genuine out-of-sample test, and that test is positive (274 ± 71 ppm, consistent
-  with the in-sample 355 ± 53 ppm; no null phase out of 266 reached it) but only 3.8–4.0σ, below the ~5σ bar,
-  and it drops to 1.8σ if the ephemeris is taken from S1–39 only (timing dilution, see 3b). Together with the off-target
-  difference-image feature and RUWE 1.28, I would not call it a candidate. Conservative choice: omit, or one table
-  row with "flag: out-of-sample 3.8–4.0σ; off-target difference-image feature".
+The [v2.1 source tests](../secondary/README.md) update this initial assessment. The TIC 199547573 centroid model favours the target, but a separate photometry and imaging calculation gives substantial probability to nearby stars. The original brightness screen above ignored aperture losses. Seven of the eight neighbours remain plausible under the median throughput test. This is a lower-confidence candidate. TIC 382098683 remains unclassified given the unexplained difference-image feature and weak recurrence.
 
 ## 4. Prior-knowledge re-check (2026-12-10)
 

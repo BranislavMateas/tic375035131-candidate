@@ -38,9 +38,11 @@ def load_2min():
             sec = int(h[0].header['SECTOR'])
             if sec in out:
                 raise ValueError(f'Duplicate two-minute light curve for Sector {sec}: {fn}')
-        m = (x['QUALITY'] == 0) & np.isfinite(x['PDCSAP_FLUX']) & np.isfinite(x['TIME'])
-        t = np.asarray(x['TIME'][m], float); f = np.asarray(x['PDCSAP_FLUX'][m], float)
-        e = np.asarray(x['PDCSAP_FLUX_ERR'][m], float)
+            if int(h[0].header['TICID']) != TIC:
+                raise ValueError(f'Unexpected target in {fn}')
+            m = (x['QUALITY'] == 0) & np.isfinite(x['PDCSAP_FLUX']) & np.isfinite(x['TIME'])
+            t = np.asarray(x['TIME'][m], float); f = np.asarray(x['PDCSAP_FLUX'][m], float)
+            e = np.asarray(x['PDCSAP_FLUX_ERR'][m], float)
         med = np.nanmedian(f)
         out[sec] = (t, f / med, e / med)
     return out

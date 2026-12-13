@@ -60,11 +60,18 @@ def gaia_xy(w,year):
 
 rows=[]; scenes={}
 fns=sorted(glob.glob(f'{RAW}/spoc2min/*{tic:016d}*lc.fits'))
+if signal != "primary":
+    manifest = "spoc.sha256" if signal == "short" else "field/fits.sha256"
+    products = (data / "secondary" / manifest).read_text().splitlines()
+    if sorted(Path(f).name for f in fns) != sorted(r.split()[1] for r in products):
+        raise ValueError(f"Expected the SPOC products listed in {manifest}")
 nullofs=np.linspace(0.08,0.92,169)   # phase offsets for empirical null (in units of P)
 NUL=[]
 for fn in fns:
     h=fits.open(fn); x=h[1].data; H0=h[0].header; H1=h[1].header; ha=h[2].header; apm=h[2].data
     sec=H0['SECTOR']; cam=H0['CAMERA']; ccd=H0['CCD']; crowd=H1['CROWDSAP']; flfr=H1['FLFRCSAP']
+    if int(H0["TICID"]) != tic or sec in scenes:
+        raise ValueError(f"Unexpected target or duplicate sector in {fn}")
     m=(x['QUALITY']==0)&np.isfinite(x['PDCSAP_FLUX'])&np.isfinite(x['TIME'])&np.isfinite(x['MOM_CENTR1'])&np.isfinite(x['MOM_CENTR2'])&np.isfinite(x['SAP_FLUX'])
     if signal == "short":
         m &= np.abs((x["TIME"] - 2560.94480 + 3.9620626/2) % 3.9620626 - 3.9620626/2) > 0.075
@@ -217,6 +224,17 @@ if signal != "primary":
         raise ValueError(f"Expected {expected} distinct sectors")
     suffix = "375" if signal == "short" else "199"
     Hy.to_csv(Path(OUT) / f"prf{suffix}.csv", index=False)
+    # Sufficient inputs for independent depth and centroid sensitivity checks.
+    # Limit comparisons to sources measured in all sectors, within 60 arcsec.
+    ids = Hy.loc[(Hy.sep <= 60) & (Hy.npt == 2 * expected), "source_id"].to_numpy()
+    pred, eps = map(np.array, zip(*(predict_from_src(i) for i in ids)))
+    np.savez_compressed(
+        Path(OUT) / f"shifts{suffix}.npz",
+        source_id=ids, sector=D.sector.to_numpy(),
+        depth=D.depth_win.to_numpy(), error=D.depth_win_err.to_numpy(),
+        crowd=D.crowdsap.to_numpy(), fraction=D.Dsap.to_numpy() / eps,
+        observed_mas=obs, covariance_mas2=cov_f, predicted_mas=pred,
+    )
     sys.exit(0)
 
 # predicted per-sector shifts for named sources, saved

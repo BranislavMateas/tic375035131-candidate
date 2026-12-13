@@ -3,7 +3,8 @@ for every null phase the transit-masked detrending is redone with the mask moved
 so signal and null are treated identically. Uses QLP files cached by qlp375.py.
 Usage: python qlp375_null.py OUTDIR NPROC"""
 import warnings; warnings.filterwarnings("ignore")
-import sys, glob, json, numpy as np
+import sys, json, hashlib, numpy as np
+from pathlib import Path
 from astropy.io import fits
 from wotan import flatten
 from multiprocessing import Pool
@@ -14,11 +15,21 @@ P=float(sys.argv[3]) if len(sys.argv)>3 else 3.962060
 t0=float(sys.argv[4]) if len(sys.argv)>4 else 2291.52385
 tag=sys.argv[5] if len(sys.argv)>5 else ''
 D=[]
-for fn in sorted(glob.glob(f'{out}/qlp_s*.fits')):
-    h=fits.open(fn); x=h[1].data; sec=h[0].header['SECTOR']
-    col='KSPSAP_FLUX' if 'KSPSAP_FLUX' in x.columns.names else 'DET_FLUX'
-    m=np.isfinite(x['TIME'])&np.isfinite(x[col])&(x['QUALITY']==0)
-    t=np.array(x['TIME'][m],float); f=np.array(x[col][m],float); D.append((sec,t,f/np.nanmedian(f)))
+manifest = Path(__file__).resolve().parents[2] / "data/secondary/qlp.sha256"
+for line in manifest.read_text().splitlines():
+    digest, key = line.split()
+    fn = Path(out) / f"qlp_{key.split('/')[3]}.fits"
+    if hashlib.sha256(fn.read_bytes()).hexdigest() != digest:
+        raise ValueError(f"Unexpected QLP file {fn}")
+    with fits.open(fn) as h:
+        x = h[1].data
+        sec = h[0].header['SECTOR']
+        col = 'KSPSAP_FLUX' if 'KSPSAP_FLUX' in x.columns.names else 'DET_FLUX'
+        m = np.isfinite(x['TIME']) & np.isfinite(x[col]) & (x['QUALITY'] == 0)
+        t, f = np.array(x['TIME'][m], float), np.array(x[col][m], float)
+        D.append((sec, t, f/np.nanmedian(f)))
+if len(D) != 39 or len({row[0] for row in D}) != 39:
+    raise ValueError("Expected 39 distinct QLP sectors")
 def measure(off):
     """detrend with mask at phase offset 'off', return depths (all, groups)"""
     T=[];F=[];W=[];S=[]

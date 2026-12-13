@@ -15,7 +15,7 @@ A search of 1,673 small stars in TESS full-frame images found a dip of about 0.1
 ## Evidence and limitations
 
 - **Depth.** The masked two-minute light curves give 1,091 ± 125 parts per million (ppm) across 41 sectors. The [full-frame and QLP reductions](paper/main.pdf) recover a similar signal from the same telescope.
-- **Recurrence.** In nine later sectors excluded from the discovery search, the original timing gives 742 ± 155 ppm (white-noise error). Filtering without a transit mask can attenuate the dip. None of 20,000 restricted comparison ephemerides matched the depth. The [retrospective test](data/oos/SUMMARY.md) measures recurrence and cannot establish the probability of a planet.
+- **Recurrence.** In nine later sectors excluded from the discovery search, the original timing gives 742 ± 155 ppm (white-noise error). The comparison depths have a scatter of 197 ppm. Filtering without a transit mask can attenuate the dip. None of 20,000 restricted comparison ephemerides matched the depth. The [retrospective test](data/oos/SUMMARY.md) measures recurrence and cannot establish the probability of a planet.
 - **Source.** [Centroids and difference images](data/pix/SUMMARY.md) favour a source close to the target. High-resolution imaging, spectroscopy and multicolour photometry can help distinguish a planet from a blended binary.
 - **Follow-up.** The 1.261-day feature could overlap the main event on 17 January 2027. At Siding Spring, 13 January offers darker skies and 21 January a longer baseline. [Two March events in Chile](data/external/README.md#proposed-observing-runs) sample alternating cycles.
 
@@ -23,7 +23,7 @@ A search of 1,673 small stars in TESS full-frame images found a dip of about 0.1
 
 The [v2.1 analysis](data/secondary/README.md) measures a recurring **1.261-day dip** near TIC 375035131. Its depth depends on the reduction, especially in the early TESS data. Its origin is open.
 
-**TIC 199547573** remains a lower-confidence 2.643-day candidate. Centroids favour the target, but the imaging and photometry model still assigns 13.2% probability to nearby stars. Resolved observations could test the seven plausible neighbours. The 4.352-day signal near TIC 382098683 remains unclassified.
+**TIC 199547573** remains a lower-confidence 2.643-day candidate. Centroids favour the target. A separate [exploratory model](data/secondary/README.md#tic-199547573-at-2643-days) gives a mean false-positive probability of 13.37%, including 13.23% assigned to nearby stars. That exceeds the model’s 10% threshold for a likely nearby false positive. The model omits the centroids. Resolved observations could test the seven plausible neighbours. The 4.352-day signal near TIC 382098683 remains unclassified.
 
 ## Timing and radius under a non-grazing, single-star model
 
@@ -47,11 +47,12 @@ The [posterior samples](data/fit/post_2min_pw_bw03_all_null_ng.npz) also assume 
 | Timing in later sectors | [Recurrence](scripts/oos/) | [Comparison tests](data/oos/SUMMARY.md) |
 | Source localization and blends | [Pixels](scripts/pix/) | [Pixel analysis](data/pix/SUMMARY.md) |
 | Alternative photometry and weaker signals | [QLP](scripts/qlp/), [timing](scripts/weakeph/) | [QLP results](data/qlp/), [weaker signals](data/weakeph/) |
+| Short-period dip and TIC 199547573 field | [Secondary checks](scripts/secondary/) | [Inputs, methods and results](data/secondary/README.md) |
 | Other surveys and observing windows | [Offline checks](scripts/external/check.py) | [Sources and methods](data/external/README.md) |
 
 ## Reproducing the timing checks
 
-Run these commands from the repository root in Bash. The [pinned environment](requirements.txt) covers the timing tests, unmasked recurrence, external catalogue checks and transit figures. It was tested on Linux with Python 3.13.5. The first six tests and the external checks use the files in the release and require no archive downloads.
+Run these commands from the repository root in Bash. The [pinned environment](requirements.txt) covers the timing tests, unmasked recurrence, external catalogue checks and transit figures. It was tested on Linux with Python 3.13.5. The tests and both offline checks use the files in the release and require no archive downloads.
 
 ```bash
 python3.13 -m venv local/venv
@@ -61,6 +62,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1
 python scripts/fit/test_timing.py -v
 python scripts/fit/test_templates.py -v
 python scripts/pix/test_cutouts.py -v
+python scripts/secondary/test_check.py -v
 python scripts/secondary/check.py > local/secondary.json
 cmp local/secondary.json data/secondary/results.json
 python scripts/external/check.py > local/external.json

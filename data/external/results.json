@@ -2,6 +2,10 @@
   "Gaia_DR4": {
     "offset_mas": 0.192,
     "ruwe": 1.003647,
+    "astrometric_matched_transits": 61,
+    "sea_env_flag": 0,
+    "banyan_best_hyp": "CPL8",
+    "banyan_best_group_prob": 0.99975765,
     "variability": "SOLARLIKE",
     "valid_rotation_segments": 0,
     "rv_kms": 20.788,
@@ -168,6 +172,9 @@
       "max_moon_deg": -5.43,
       "before_ingress_min": 117.6,
       "after_egress_min": 43.2,
+      "binary_mid_utc": "2027-01-13 15:24:12.828",
+      "binary_before_ingress_min": 64.2,
+      "binary_after_egress_min": 15.8,
       "weak_minus_main_min": 264.9,
       "offset_min_p16_50_84": [
         -6.5,
@@ -186,6 +193,9 @@
       "max_moon_deg": 32.77,
       "before_ingress_min": 110.3,
       "after_egress_min": 110.5,
+      "binary_mid_utc": "2027-01-21 13:34:51.834",
+      "binary_before_ingress_min": 56.9,
+      "binary_after_egress_min": 83.1,
       "weak_minus_main_min": -249.3,
       "offset_min_p16_50_84": [
         -6.5,
@@ -204,6 +214,9 @@
       "max_moon_deg": -32.86,
       "before_ingress_min": 112.4,
       "after_egress_min": 48.4,
+      "binary_mid_utc": "2027-03-06 03:33:42.966",
+      "binary_before_ingress_min": 58.7,
+      "binary_after_egress_min": 21.3,
       "weak_minus_main_min": 554.7,
       "offset_min_p16_50_84": [
         -6.6,
@@ -222,6 +235,9 @@
       "max_moon_deg": -12.39,
       "before_ingress_min": 67.8,
       "after_egress_min": 93.0,
+      "binary_mid_utc": "2027-03-10 02:39:05.349",
+      "binary_before_ingress_min": 14.1,
+      "binary_after_egress_min": 65.9,
       "weak_minus_main_min": 297.6,
       "offset_min_p16_50_84": [
         -6.6,

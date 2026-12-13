@@ -11,7 +11,7 @@ diff -u data/external/results.json local-results.json
 
 ## Gaia
 
-[Additional DR4 fields](dr4_environment.json) were retrieved on 13 December for source 5477414712199334016. Query the indicated Gaia tables with the same source ID below. The [source environment analysis](https://arxiv.org/abs/2612.03779) classifies flag 0 as a single point source. The 61 matched astrometric transits and RUWE 1.004 give context for that classification. Detection completeness varies with separation and contrast. The [low-mass star catalogue](https://arxiv.org/abs/2612.03434) gives CPL8 a BANYAN score of 0.99976. Its astrometric data overlap the evidence used for the DR3 membership analysis, and it supplies no independent age.
+[Additional DR4 fields](dr4_environment.json) were retrieved on 13 December for source 5477414712199334016. Query the indicated Gaia tables with the same source ID below. The [flag definition](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_all--source_catalogues/ssec_dm_all_source_flags.html) indicates consistency with a single point source for flag 0. The [source environment analysis](https://arxiv.org/abs/2612.03779) describes detection limits. The 61 matched astrometric transits and RUWE 1.004 give context for that classification. Detection completeness varies with separation and contrast. The [low-mass star catalogue](https://arxiv.org/abs/2612.03434) gives CPL8 a BANYAN score of 0.99976. Its astrometric data overlap the evidence used for the DR3 membership analysis, and it supplies no independent age.
 
 Query [ESA TAP](https://gea.esac.esa.int/tap-server/tap/sync) with the following template. The CSV names are the table names. Keep the 64-bit identifier as a string or integer throughout.
 
@@ -69,11 +69,13 @@ The original symmetric screen misses the darker January 13 event because the Sun
 | UTC date in 2027 | Site | Run in UTC | Centre | Weak minus primary | Before ingress | After egress |
 |---|---|---|---|---:|---:|---:|
 | Jan 13 | Siding Spring | 12:30–17:30 | 15:37 | +265 min | 118 min | 43 min |
-| Jan 21 | Siding Spring | 10:48–16:48 | 13:48 | −249 min | 110 min | 111 min |
+| Jan 21 | Siding Spring | 10:48–16:48 | 13:48 | −249 min | 110 min | 110 min |
 | Mar 6 | Cerro Tololo | 00:45–05:45 | 03:47 | +555 min | 112 min | 48 min |
 | Mar 10 | Cerro Tololo | 00:35–05:35 | 02:52 | +298 min | 68 min | 93 min |
 
-The Moon is below the horizon throughout three runs. January 21 instead offers long baselines on both sides under a bright Moon, useful if the longer binary eclipse is present. March 6 and 10 sample even and odd epochs 482 and 483. Equal depths remain compatible with identical eclipses at twice the period.
+The [illustrative equal-binary fit](../fit/alt_models.json) predicts a 3.67 h eclipse every half orbit with its own fitted period and epoch. The `binary_*` entries give its nominal UTC centre and baseline lengths, without a timing uncertainty estimate. In date order the minutes before ingress and after egress are 64/16, 57/83, 59/21 and 14/66. The posterior timing offsets apply only to the non-grazing transit model.
+
+The Moon is below the horizon throughout three runs. January 21 instead offers long baselines on both sides under a bright Moon, useful if the longer binary eclipse is present. March 6 and 10 sample even and odd epochs 482 and 483 relative to Table 3. The fitted FFI epoch used for the alternating-depth test is 101 cycles earlier, so its parity labels are reversed. Equal depths remain compatible with identical eclipses at twice the period.
 
 ## Prior catalogue checks
 

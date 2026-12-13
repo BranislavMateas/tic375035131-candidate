@@ -47,6 +47,8 @@ def load(method):
         with fits.open(fn) as h:
             sec = h[0].header['SECTOR']
             if sec not in SECTORS: continue
+            if int(h[0].header["TICID"]) != 375035131:
+                raise ValueError(f"Unexpected target in {fn}")
             x = h[1].data
             m = (x['QUALITY'] == 0) & np.isfinite(x['PDCSAP_FLUX']) & np.isfinite(x['TIME'])
             t, f = np.array(x['TIME'][m], float), np.array(x['PDCSAP_FLUX'][m], float)

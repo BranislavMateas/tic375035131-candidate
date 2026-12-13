@@ -1,6 +1,60 @@
 {
   "short": {
     "positive_sectors": 34,
+    "season_depths_ppm": {
+      "S1-13": 649.401,
+      "S27-39": 425.629,
+      "S62-69": 630.095,
+      "S87-98": 422.993
+    },
+    "masked_constant_depth_chi2": 108.232,
+    "masked_constant_depth_dof": 40,
+    "shared_seasons": {
+      "S1-13": {
+        "shared_sectors": 12,
+        "spoc_depth_white_ppm": [
+          756.962,
+          103.01
+        ],
+        "qlp_depth_white_ppm": [
+          426.634,
+          162.454
+        ]
+      },
+      "S27-39": {
+        "shared_sectors": 11,
+        "spoc_depth_white_ppm": [
+          466.872,
+          109.828
+        ],
+        "qlp_depth_white_ppm": [
+          -242.559,
+          156.121
+        ]
+      },
+      "S62-69": {
+        "shared_sectors": 8,
+        "spoc_depth_white_ppm": [
+          596.196,
+          125.518
+        ],
+        "qlp_depth_white_ppm": [
+          482.06,
+          179.557
+        ]
+      },
+      "S87-98": {
+        "shared_sectors": 8,
+        "spoc_depth_white_ppm": [
+          482.873,
+          118.555
+        ],
+        "qlp_depth_white_ppm": [
+          518.032,
+          143.567
+        ]
+      }
+    },
     "all": {
       "shared_sectors": 39,
       "spoc_depth_white_ppm": [
@@ -11,10 +65,12 @@
         292.196,
         79.442
       ],
+      "equal_weight_gap_ppm": 319.109,
       "omit_one_gap_range_ppm": [
         249.784,
         361.229
       ],
+      "paired_jackknife_se_ppm": 121.072,
       "masked": {
         "depth_ppm": 529.788,
         "white_ppm": 52.366,
@@ -33,10 +89,12 @@
         192.531,
         95.374
       ],
+      "equal_weight_gap_ppm": 395.721,
       "omit_one_gap_range_ppm": [
         371.197,
         465.241
-      ]
+      ],
+      "paired_jackknife_se_ppm": 124.633
     },
     "late": {
       "shared_sectors": 8,
@@ -48,10 +106,12 @@
         518.032,
         143.567
       ],
+      "equal_weight_gap_ppm": 22.241,
       "omit_one_gap_range_ppm": [
         -163.073,
         183.213
       ],
+      "paired_jackknife_se_ppm": 264.678,
       "masked": {
         "depth_ppm": 422.993,
         "white_ppm": 106.983,
@@ -62,6 +122,21 @@
     }
   },
   "short_centroids": {
+    "local_depth_white_ppm": [
+      655.925,
+      61.049
+    ],
+    "fixed_intrinsic_delta_chi2": {
+      "5477414677839595776": 43.179,
+      "5477414673543374976": 59.222,
+      "5477414677839595136": 57.695
+    },
+    "sensitivity_depth_ppm": 292.196,
+    "sensitivity_delta_chi2": {
+      "5477414677839595776": 12.574,
+      "5477414673543374976": 9.92,
+      "5477414677839595136": 16.013
+    },
     "target_chi2": 58.415,
     "coordinates": 82,
     "delta_chi2": {
@@ -72,6 +147,19 @@
     "infeasible": []
   },
   "tic199547573_centroids": {
+    "local_depth_white_ppm": [
+      671.145,
+      85.003
+    ],
+    "fixed_intrinsic_delta_chi2": {
+      "1642081549061543552": 61.533,
+      "1642081553356541312": 72.79,
+      "1642082270616058624": 20.059,
+      "1642082270616047616": 55.092,
+      "1642082274911816064": 43.428,
+      "1642082274911815936": 43.581,
+      "1642082343631292544": 25.448
+    },
     "target_chi2": 35.304,
     "coordinates": 48,
     "delta_chi2": {

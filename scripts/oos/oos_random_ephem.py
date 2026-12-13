@@ -35,6 +35,8 @@ if args.bls:
     P, T0, T14h = (float(row[key]) for key in ('P', 't0', 'dur_h'))
 elif None in (P, T0, T14h):
     parser.error('specify --bls or P T0 T14h')
+if not np.isfinite([P, T0, T14h]).all() or P <= 0 or not 0 < T14h < 24 * P:
+    parser.error('expected finite timing values, positive period and duration shorter than a period')
 args.out.mkdir(parents=True, exist_ok=True)
 T14=T14h/24; Prot=0.928
 def prewhiten(t,r,maxit=5,thr=0.03):          # as in the search pipeline (search.py)
@@ -54,6 +56,8 @@ for fn in sorted(args.ddir.glob('*0000000375035131*lc.fits')):
         sec = h[0].header['SECTOR']
         if sec not in sectors:
             continue
+        if int(h[0].header['TICID']) != 375035131:
+            raise ValueError(f'Unexpected target in {fn}')
         if sec in seen:
             raise ValueError(f'Duplicate SPOC input for sector {sec}')
         seen.add(sec)
