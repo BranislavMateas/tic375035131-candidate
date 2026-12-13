@@ -1,4 +1,4 @@
-"""Regression tests for the two predictions plotted in Figure 4b."""
+"""Regression tests for the two predictions plotted in Figure 5b."""
 import json
 import unittest
 

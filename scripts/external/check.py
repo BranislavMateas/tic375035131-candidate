@@ -14,6 +14,8 @@ from astropy.io import fits
 from astropy.time import Time
 from astropy.utils import iers
 
+from sdss_lines import LINES, equivalent_width
+
 DATA = Path(__file__).resolve().parents[2] / "data"
 EXT = DATA / "external"
 SOURCE = "5477414712199334016"
@@ -202,6 +204,88 @@ def catalogs():
             "Gaia_transit_rows": len(read("vari_planetary_transit"))}
 
 
+def robust(x):
+    return 1.4826 * float(np.median(np.abs(x - np.median(x))))
+
+
+def sdss(gaia):
+    """Archival SDSS DR20 spectra: line strengths, calibrated velocity and an orbit limit for TIC 199547573."""
+    facts = json.loads((EXT / "sdss_dr20.json").read_text())
+    own, visits = facts["TIC_375035131"], facts["TIC_199547573"]["mwm_apogee_allvisit"]
+    rows = [r for r in read("sdss_lines") if all(r[k] for k in LINES)]  # gaps leave empty fields
+    star, = (r for r in rows if r["sample"] == "target")
+    if star["gaia_dr3_source_id"] != SOURCE or len({r["gaia_dr3_source_id"] for r in rows}) != len(rows):
+        raise ValueError("Unexpected stars in the SDSS table")
+    # Repeat the measurement of the target with its archived spectrum.
+    table = read("sdss_375035131")
+    wave, flux, error, template = (column(table, k) for k in ("rest_vacuum_A", "flux", "error", "field_median"))
+    for name in LINES:
+        scale = template if name == "li" else 1
+        if abs(equivalent_width(wave, flux / scale, error / scale, name)[0] - float(star[name])) > 0.002:
+            raise ValueError(f"Cannot reproduce {name}")
+    kind = np.array([r["sample"] for r in rows])
+    colour, height, ha, li, na = (column(rows, k) for k in ("bp_rp", "height_mag", "ha", "li", "na"))
+    near = abs(colour - float(star["bp_rp"])) < 0.1
+    # Na I strengthens towards redder stars, so compare residuals from the clipped field relation.
+    field = kind == "field"
+    use = field
+    for _ in range(6):
+        rest = na - np.polyval(np.polyfit(colour[use], na[use], 1), colour)
+        use = field & (abs(rest) < 3 * robust(rest[field]))
+    weak = rest <= rest[kind == "target"][0]
+
+    def group(mask):
+        mask = mask & near
+        return dict(stars=int(mask.sum()), na_A=round(float(np.median(na[mask])), 2), na_scatter_A=round(robust(rest[mask]), 2),
+                    na_as_weak_as_target=int((mask & weak).sum()), li_A=round(float(np.median(li[mask])), 2),
+                    li_scatter_A=round(robust(li[mask]), 2), li_above_target=int((mask & (li > float(star["li"]))).sum()),
+                    ha_A=round(float(np.median(ha[mask])), 2), height_mag=round(float(np.median(height[mask])), 2))
+
+    both = field | (kind == "field_high")
+    groups = {"field": group(field), "field_below_0.5_mag": group(field & (height < 0.5)),
+              "field_0.5_to_1_mag": group(both & (height > 0.5) & (height < 1)),
+              **{k: group(kind == k) for k in ("LCC", "UCL", "30-60", "OCT")}}
+    lines = {k: [float(star[k]), float(star[k + "_err"])] for k in LINES}
+    lines["na_minus_field_trend_A"] = round(float(rest[kind == "target"][0]), 2)
+    lines["li_upper_95_A"] = round(lines["li"][0] + 1.645 * groups["field"]["li_scatter_A"], 2)
+    lines["weak_field_stars_above_1_mag"] = int((field & near & weak & (height > 1)).sum())
+    # Velocity zero point from M4.0 dwarfs observed with the same telescope.
+    same = [r for r in read("sdss_rv") if r["spectral_type"] == "M4.0"]
+    shift = column(same, "sdss_rv") - column(same, "gaia_rv")
+    offset, offset_error = float(np.median(shift)), 1.2533 * robust(shift) / len(shift) ** 0.5
+    visit = own["mwm_boss_allvisit"]
+    v = np.array([visit["xcsao_v_rad"] - offset, gaia["rv_kms"]])
+    e = np.array([np.hypot(visit["xcsao_e_v_rad"], offset_error), gaia["rv_error_kms"]])
+    mean, mean_error = float((v / e**2).sum() / (e**-2).sum()), float((e**-2).sum() ** -0.5)
+    used = own["banyan"]["velocities_kms"]
+    if not np.allclose([v[0], e[0], mean, mean_error], used["SDSS"] + used["mean"], atol=0.01):
+        raise ValueError("BANYAN used different velocities")
+    nearby = column(read("gaia_rv_25deg"), "radial_velocity")
+    velocity = dict(offset_kms=round(offset, 2), offset_error_kms=round(offset_error, 2), offset_stars=len(same),
+                    offset_scatter_kms=round(robust(shift), 2), sdss_kms=[round(float(v[0]), 2), round(float(e[0]), 2)],
+                    mean_with_DR4_kms=[round(mean, 2), round(mean_error, 2)],
+                    nominal_residuals=[round(float(abs(mean - p) / np.hypot(mean_error, s)), 2)
+                                       for p, s in [(21.5, 1.2), (24.7, 0.7)]],
+                    field_stars=len(nearby),
+                    field_stars_within_error=int((abs(nearby - mean) < mean_error).sum()),
+                    banyan_field_probability=own["banyan"]["field_probability"])
+    # Two APOGEE visits of TIC 199547573 limit a companion on the 2.643-day orbit (circular, TIC mass).
+    period, epoch, mass = 2.643446, 2459813.5540, 0.397
+    cycle = (np.array([Time(r["date_obs"]).jd + r["exptime"] / 172800 for r in visits]) - epoch) / period % 1
+    rvs = np.array([[r["v_rad"], r["xcorr_v_rad"]] for r in visits])
+    largest = float(abs(rvs[0] - rvs[1][:, None]).max())
+    amplitude = largest / float(abs(np.diff(np.sin(2 * np.pi * cycle)))[0])
+    companion = 0.01
+    for _ in range(50):
+        companion = amplitude / 212.9 * period ** (1 / 3) * (mass + companion) ** (2 / 3)
+    return {"SDSS": dict(
+        spectral_type=own["m_dwarf_type_boss_star"]["spectral_type"], lines_A=lines,
+        other_stars_measured=len(read("sdss_lines")) - 1, comparison=groups, velocity=velocity,
+        TIC_199547573=dict(phases=cycle.round(3).tolist(), velocities_kms=rvs[:, 0].round(2).tolist(),
+                           largest_change_kms=round(largest, 2), max_amplitude_kms=round(amplitude, 2),
+                           max_companion_MJup=round(companion * 1047.57, 1)))}
+
+
 def plato():
     moc = EXT / "lops2_footprints_moc.zip"
     assert hashlib.md5(moc.read_bytes()).hexdigest() == "e0d99c493e5c46f2e91a58eeea1c54d2"
@@ -312,6 +396,7 @@ def follow_up(post):
 if __name__ == "__main__":
     with np.load(DATA / "fit/post_2min_pw_bw03_all_null_ng.npz") as z:
         post = {k: z[k] for k in ("P", "T0", "T14_h")}
-    results = {**catalogs(), **other_star(), **archives(post), "PLATO": plato(), "Siding_Spring": windows(post),
+    catalog = catalogs()
+    results = {**catalog, **other_star(), **sdss(catalog["Gaia_DR4"]), **archives(post), "PLATO": plato(), "Siding_Spring": windows(post),
                "proposed_runs": follow_up(post)}
     print(json.dumps(results, indent=2, allow_nan=False))

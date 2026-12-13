@@ -99,6 +99,8 @@ Rebuild using the original SPOC files and a separate Python 3.12 environment wit
 
 ## TIC 199547573 at 2.643 days
 
+Two [APOGEE velocities](../external/README.md#tic-199547573) exclude a stellar companion of the target at this period. The model below does not use them. Nearly all of its false-positive probability lies on neighbouring stars, which they do not test.
+
 The [field model](../../scripts/secondary/field.py) uses TRICERATOPS 1.1.0, with cached inputs substituted for its catalogue and cutout downloads. It uses a different aperture approximation from the centroid analysis. No centroid likelihood enters the model.
 
 - [Stellar catalogue](field/scene.json) from MAST on 13 December 2026. A TIC cone query centred on 240.721076256601°, 65.7837559493944° with radius 202.5 arcsec returned 52 rows. The [TIC disposition rule](https://arxiv.org/abs/2108.04778) removes duplicate TIC 1201274036 and keeps TIC 199547576 and TIC 1201274035. The same row mask applies to projected coordinates. The [field-star sample](field/199547573_gaia_background.csv) is the fixed Gaia background supplied by TRICERATOPS.

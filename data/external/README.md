@@ -23,7 +23,7 @@ SELECT * FROM gaiadr4.gaia_source WHERE source_id = 5477414712199334016
 
 Repeat for `all_source_rvs`, `all_source_flags`, `vari_classifier_result`, `vari_rotation_modulation`, `gaia_exoplanet_candidates` and `vari_planetary_transit`. The latter two returned headers only. Propagating the [DR3 position](../pix/gaia_dr3_180as.csv) with its proper motion to J2017.5 gives a 0.19 mas separation from the DR4 position. DR4 RUWE is 1.004. The SOLARLIKE label is a variability class. The classifier marks this source as used in training and there are zero valid rotation segments. We infer no new rotation period or age from this label.
 
-The [DR4 RVS table](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_all--source_catalogues/ssec_dm_all_source_rvs.html) contains a valid single-star combined RV of 20.788 ± 4.236 km/s from 31 RVS visits. The two tables report the same measurement. The outlier score is 0.45, a classifier output with no assumed probability calibration. There is no systemic RV solution. Individual velocities are very noisy (catalogue robust scatter about 99 km/s). We do not infer orbital variability, a companion mass or association membership from them. [Comparison stars](dr4_rv_scatter.csv) with similar properties show that such scatter is common: 369 of 3,946 (9%) have a robust scatter of at least 99.2 km/s. The query below returned all stars that meet its conditions on 13 December 2026, including the target.
+The [DR4 RVS table](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_all--source_catalogues/ssec_dm_all_source_rvs.html) contains a valid single-star combined RV of 20.788 ± 4.236 km/s from 31 RVS visits. The two tables report the same measurement. The outlier score is 0.45, a classifier output with no assumed probability calibration. There is no systemic RV solution. Individual velocities are very noisy (catalogue robust scatter about 99 km/s). We do not infer orbital variability or a companion mass from them. [Comparison stars](dr4_rv_scatter.csv) with similar properties show that such scatter is common: 369 of 3,946 (9%) have a robust scatter of at least 99.2 km/s. The query below returned all stars that meet its conditions on 13 December 2026, including the target.
 
 ```sql
 SELECT source_id, rv_std_dev_robust FROM gaiadr4.all_source_rvs
@@ -31,7 +31,7 @@ WHERE grvs_mag BETWEEN 12.75 AND 13.05 AND rv_template_teff = 3700 AND rv_templa
   AND rv_nb_transits BETWEEN 24 AND 40 AND radial_velocity_single IS NOT NULL
 ```
 
-Differences relative to the two astrometry-only BANYAN predictions divide the absolute residual by the quadrature sum of the quoted errors. This comparison assumes independent errors and ignores non-Gaussian outliers. The velocity did not enter our BANYAN calculations. The source has an epoch photometry flag, but ESA DataLink returned a database error and the AIP mirror was under maintenance during the checks. No Gaia epoch photometry entered the transit analysis.
+Differences relative to the two astrometry-only BANYAN predictions divide the absolute residual by the quadrature sum of the quoted errors. This comparison assumes independent errors and ignores non-Gaussian outliers. The main BANYAN probabilities use no velocity. The next section gives the values with it. The source has an epoch photometry flag, but ESA DataLink returned a database error and the AIP mirror was under maintenance during the checks. No Gaia epoch photometry entered the transit analysis.
 
 ## Independent photometry
 
@@ -71,6 +71,69 @@ The [second search peak](../search/tic375035131_peaks.json) has a period of 1.26
 | 2027-01-21 | 09:39 | −249.3 min | 32.4° | 98.5% |
 
 With nominal durations of 2.32 h and 1.49 h, the two dips could overlap on January 17. A combined dip could affect the measured depth and colour. Lunar values refer to the primary midpoint. The [offline calculation](../../scripts/external/check.py) uses the Sun–Moon angle and distances at the observatory.
+
+## SDSS-V spectra
+
+[SDSS Data Release 20](https://www.sdss.org/dr20/) contains one BOSS spectrum of TIC 375035131, taken on 10 March 2024 at Las Campanas because the star is an eROSITA source. [The catalogue values](sdss_dr20.json) come from SkyServer, queried on 13 December 2026. The SDSS template fit gives spectral type M4.0. The file [`spec-110344-60379-63050395939713401.fits`](https://data.sdss.org/sas/dr20/spectro/boss/redux/v6_2_1/spectra/daily/full/110XXX/110344/60379/) matches the SHA-1 digest published by SDSS. [The extracted range](sdss_375035131.csv) covers 6450–8300 Å at rest in vacuum, next to the median spectra of field stars and Lower Centaurus–Crux members of the same colour.
+
+### Line strengths
+
+[This script](../../scripts/external/sdss_lines.py) measures three equivalent widths in the star and in 1,041 other M3.5–M4.5 dwarfs observed with the same telescope. Positive values mean absorption. [The table](sdss_lines.csv) lists every star.
+
+- **Windows.** Hα 6557.6–6571.6 Å, Li I 6706.0–6713.4 Å and Na I 8180–8201 Å, below a straight line between two side windows. Lithium is measured in the ratio to the median field star within 0.06 mag in BP−RP, which removes the molecular bands.
+- **Groups.** BANYAN Σ with the 2018 models, Gaia DR3 astrometry and the SDSS velocity. Field stars have a field probability above 0.99 and members a group probability above 0.9. The published ages of the groups are 15 Myr for Lower Centaurus–Crux (`LCC`) and 42–60 Myr for Carina, Columba, Tucana–Horologium, IC 2602 and Platais 8 (`30-60`, which allows for the younger lithium age of Carina).
+- **Samples.** `field` is a random draw of 600 from 3,539 field stars. `field_high` adds every field star within 0.1 mag in colour and more than 0.4 mag above the dwarf sequence.
+
+| Within 0.1 mag in BP−RP | Stars | Na I (Å) | As weak as the target | Li I (Å) |
+|---|---:|---:|---:|---:|
+| TIC 375035131 | 1 | 3.15 ± 0.18 | | 0.13 ± 0.11 |
+| Random field stars | 291 | 4.19 | 8 | 0.01 |
+| Field stars less than 0.5 mag above the sequence | 248 | 4.22 | 1 | 0.00 |
+| Field stars 0.5–1 mag above the sequence | 173 | 4.15 | 3 | 0.03 |
+| Members of 30–60 Myr groups | 16 | 3.46 | 5 | 0.06 |
+| Upper Centaurus–Lupus and Upper CrA, 10–16 Myr | 17 | 2.62 | 16 | 0.19 |
+| Lower Centaurus–Crux, 15 Myr | 46 | 2.49 | 43 | 0.50 |
+
+"As weak" compares Na I after removing the trend of the field stars with colour. The field scatter of lithium is 0.15 Å, larger than the photon error. Adding 1.645 times that scatter gives the limit of 0.4 Å.
+
+Limits of this comparison:
+
+- Seven of the eight weak random field stars lie more than 1 mag above the dwarf sequence. They may be young stars that the kinematic models miss.
+- We separated ten Octans candidates (`OCT`) after seeing that most lie near the dwarf sequence and have field-like Na I (4.14 Å). Many are probably field stars.
+- A young binary would look the same. The test disfavours an old one.
+- Two other choices of the Na I windows gave 8 and 9 weak field stars. Three other M dwarfs in the same exposure have normal Na I (0.0 to +0.5 Å from the trend).
+
+To repeat the comparison, save the answers to these two [SkyServer](https://skyserver.sdss.org/dr20/) queries, select the stars, download the "lite" files named in the sample with `rsync rsync://dtn.sdss.org/dr20/` and measure them. The selection needs `banyan_sigma` and `pandas`. The offline check needs neither.
+
+```sql
+SELECT sdss_id, gaia_dr3_source_id, ra, dec, l, b, plx, e_plx, pmra, e_pmra, pmde, e_pmde, gaia_v_rad, gaia_e_v_rad,
+  g_mag, bp_mag, rp_mag, k_mag, telescope, n_visits, n_good_rvs, min_mjd, max_mjd, v_rad, e_v_rad, std_v_rad,
+  xcsao_teff, xcsao_meanrxc, snr, spectral_type, sub_type, rchi2
+FROM m_dwarf_type_boss_star
+WHERE telescope='lco25m' AND spectral_type IN ('M3.5','M4.0','M4.5') AND plx>6.5 AND e_plx<0.2 AND snr>25 AND g_mag>0
+
+SELECT v.sdss_id, v.mjd, v.fieldid, v.spec_file, v.snr FROM mwm_boss_allvisit v
+WHERE v.telescope='lco25m' AND v.sdss_id IN (SELECT sdss_id FROM m_dwarf_type_boss_star
+  WHERE telescope='lco25m' AND spectral_type IN ('M3.5','M4.0','M4.5') AND plx>6.5 AND e_plx<0.2 AND snr>25 AND g_mag>0)
+```
+
+```bash
+python scripts/external/sdss_lines.py select stars.csv visits.csv sequence.csv sample.csv
+python scripts/external/sdss_lines.py measure sample.csv spectra/ output/
+python scripts/external/fig_spectrum.py local/fig_spectrum.pdf
+```
+
+### Velocity
+
+SDSS measures 26.2 ± 3.9 km/s. [M4.0 dwarfs with Gaia DR3 velocities](sdss_rv.csv) show that this telescope reads 4.5 ± 0.3 km/s too high for such stars (355 stars, scatter 3.9 km/s). The corrected value is 21.7 ± 3.9 km/s. Its mean with Gaia DR4 is 21.3 ± 2.9 km/s. With that velocity the BANYAN Σ field probability is 0.05% for the 2026 models (0.02% without) and 36% for the 2018 models (43% without). Of 3,714 [Gaia DR3 stars](gaia_rv_25deg.csv) within 25° and between 9.5 and 12.5 mas, 407 (11%) match it as well by chance. The agreement is weak evidence for membership.
+
+### TIC 199547573
+
+The APOGEE survey observed this star on two consecutive nights in June 2019 (SDSS DR17). The velocities are −8.02 and −7.53 km/s at phases 0.23 and 0.61 of the 2.643-day signal. A second reduction gives −10.64 km/s for the first, faint spectrum. The largest difference, 3.1 km/s, limits the orbital amplitude to 1.9 km/s on a circular orbit, or about 7 Jupiter masses for the TIC mass of 0.40 solar masses. A stellar companion of the target at this period is excluded. A blended neighbour is not.
+
+### Other archives
+
+We found no spectra or images of the three stars in the ESO archive (raw and reduced data within 60 arcsec) and no Hubble or Webb data at MAST (within 30 arcsec). The same queries do return the data of known targets. The main star is not in GALAH DR3 or DR4. The Gemini archive required a login, so we did not search it.
 
 ## TIC 199547573 and future TESS sectors
 

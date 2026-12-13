@@ -66,6 +66,153 @@
     ],
     "table_ends": 134
   },
+  "SDSS": {
+    "spectral_type": "M4.0",
+    "lines_A": {
+      "ha": [
+        -5.61,
+        0.229
+      ],
+      "li": [
+        0.132,
+        0.113
+      ],
+      "na": [
+        3.146,
+        0.182
+      ],
+      "na_minus_field_trend_A": -1.04,
+      "li_upper_95_A": 0.38,
+      "weak_field_stars_above_1_mag": 7
+    },
+    "other_stars_measured": 1041,
+    "comparison": {
+      "field": {
+        "stars": 291,
+        "na_A": 4.19,
+        "na_scatter_A": 0.37,
+        "na_as_weak_as_target": 8,
+        "li_A": 0.01,
+        "li_scatter_A": 0.15,
+        "li_above_target": 51,
+        "ha_A": 0.3,
+        "height_mag": -0.1
+      },
+      "field_below_0.5_mag": {
+        "stars": 248,
+        "na_A": 4.22,
+        "na_scatter_A": 0.38,
+        "na_as_weak_as_target": 1,
+        "li_A": 0.0,
+        "li_scatter_A": 0.15,
+        "li_above_target": 44,
+        "ha_A": 0.42,
+        "height_mag": -0.17
+      },
+      "field_0.5_to_1_mag": {
+        "stars": 173,
+        "na_A": 4.15,
+        "na_scatter_A": 0.32,
+        "na_as_weak_as_target": 3,
+        "li_A": 0.03,
+        "li_scatter_A": 0.12,
+        "li_above_target": 32,
+        "ha_A": -1.95,
+        "height_mag": 0.65
+      },
+      "LCC": {
+        "stars": 46,
+        "na_A": 2.49,
+        "na_scatter_A": 0.32,
+        "na_as_weak_as_target": 43,
+        "li_A": 0.5,
+        "li_scatter_A": 0.25,
+        "li_above_target": 31,
+        "ha_A": -5.27,
+        "height_mag": 1.73
+      },
+      "UCL": {
+        "stars": 17,
+        "na_A": 2.62,
+        "na_scatter_A": 0.44,
+        "na_as_weak_as_target": 16,
+        "li_A": 0.19,
+        "li_scatter_A": 0.33,
+        "li_above_target": 9,
+        "ha_A": -5.6,
+        "height_mag": 1.8
+      },
+      "30-60": {
+        "stars": 16,
+        "na_A": 3.46,
+        "na_scatter_A": 0.3,
+        "na_as_weak_as_target": 5,
+        "li_A": 0.06,
+        "li_scatter_A": 0.11,
+        "li_above_target": 4,
+        "ha_A": -6.51,
+        "height_mag": 1.34
+      },
+      "OCT": {
+        "stars": 10,
+        "na_A": 4.14,
+        "na_scatter_A": 0.41,
+        "na_as_weak_as_target": 0,
+        "li_A": 0.07,
+        "li_scatter_A": 0.14,
+        "li_above_target": 3,
+        "ha_A": -4.77,
+        "height_mag": 0.2
+      }
+    },
+    "velocity": {
+      "offset_kms": 4.47,
+      "offset_error_kms": 0.26,
+      "offset_stars": 355,
+      "offset_scatter_kms": 3.86,
+      "sdss_kms": [
+        21.74,
+        3.94
+      ],
+      "mean_with_DR4_kms": [
+        21.3,
+        2.88
+      ],
+      "nominal_residuals": [
+        0.06,
+        1.15
+      ],
+      "field_stars": 3714,
+      "field_stars_within_error": 407,
+      "banyan_field_probability": {
+        "2018": {
+          "none": 0.42542,
+          "DR4": 0.388647,
+          "SDSS": 0.340634,
+          "mean": 0.36368
+        },
+        "2026": {
+          "none": 0.000232,
+          "DR4": 0.000718,
+          "SDSS": 0.000651,
+          "mean": 0.000505
+        }
+      }
+    },
+    "TIC_199547573": {
+      "phases": [
+        0.232,
+        0.611
+      ],
+      "velocities_kms": [
+        -8.02,
+        -7.53
+      ],
+      "largest_change_kms": 3.1,
+      "max_amplitude_kms": 1.9,
+      "max_companion_MJup": 7.0
+    }
+  },
   "NEOWISE": {
     "1.82": {
       "kept": 1166,

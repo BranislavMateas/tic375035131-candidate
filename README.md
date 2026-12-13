@@ -6,24 +6,25 @@ Manuscript v2.1 · Review draft
 
 [Read the paper](paper/main.pdf) · [Published v2.0](https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v2.0) · [Reproduce the checks](#reproducing-the-timing-checks) · [Observing windows](data/external/README.md#possible-overlap-with-the-1261-day-signal) · [Citation metadata](CITATION.cff)
 
-A search of 1,673 small stars in TESS full-frame images found a dip of about 0.1% every 3.962 days near TIC 375035131, a rapidly rotating M4 dwarf. **The signal remains a planet candidate.** An unresolved eclipsing binary with a 7.924-day period could produce similar dips. The age and multiplicity of the host also remain uncertain.
+A search of 1,673 small stars in TESS full-frame images found a dip of about 0.1% every 3.962 days near TIC 375035131, a rapidly rotating M4 dwarf. **The signal remains a planet candidate.** An unresolved eclipsing binary with a 7.924-day period could produce similar dips. The host looks young, but its exact age, group membership and multiplicity remain uncertain.
 
 [![Phase-folded TESS light curves at the 3.96-day period, with transit models and residuals](paper/figures/fig_transit.png)](paper/figures/fig_transit.pdf)
 
-*Figure 3 from the manuscript. The two-minute and full-frame measurements use overlapping TESS observations.*
+*Figure 4 from the manuscript. The two-minute and full-frame measurements use overlapping TESS observations.*
 
 ## Evidence and limitations
 
 - **Depth.** The masked two-minute light curves give 1,091 ± 125 parts per million (ppm) across 41 sectors. The [full-frame and QLP reductions](paper/main.pdf) recover a similar signal from the same telescope.
 - **Recurrence.** In nine later sectors excluded from the discovery search, the original timing gives 742 ± 155 ppm (white-noise error). The comparison depths have a scatter of 197 ppm. Filtering without a transit mask can attenuate the dip. None of 20,000 restricted comparison ephemerides matched the depth. The [retrospective test](data/oos/SUMMARY.md) measures recurrence and cannot establish the probability of a planet.
-- **Source.** [Centroids and difference images](data/pix/SUMMARY.md) favour a source close to the target. High-resolution imaging, spectroscopy and multicolour photometry can help distinguish a planet from a blended binary.
+- **Host star.** [An archival SDSS-V spectrum](data/external/README.md#sdss-v-spectra) shows an M4.0 star with Hα emission, no detectable lithium and weak Na I absorption. Only 3 of 173 field stars at the brightness of equal-mass binaries have Na I this weak, so an old binary is unlikely. Members of 30–60 Myr groups look similar. Velocities from SDSS and Gaia agree with the expected groups, but 11% of nearby stars would match by chance.
+- **Source.** [Centroids and difference images](data/pix/SUMMARY.md) favour a source close to the target. High-resolution imaging, precise velocities and multicolour photometry can help distinguish a planet from a blended binary.
 - **Follow-up.** The 1.261-day feature could overlap the main event on 17 January 2027. At Siding Spring, 13 January offers darker skies and 21 January a longer baseline. [Two March events in Chile](data/external/README.md#proposed-observing-runs) sample alternating cycles. The first goal is to localise the dip. tess-point lists no further TESS sector for this star through Sector 134.
 
 ## Additional signals
 
 The [v2.1 analysis](data/secondary/README.md) measures a recurring **1.261-day dip** near TIC 375035131. Its depth depends on the reduction. In Sectors 27–39 the QLP light curves show no dip (−243 ± 156 ppm, 3 of 11 sectors positive), while TESS-SPOC light curves from the same images give 528 ± 145 ppm. [Our own photometry](data/secondary/README.md#sectors-2739-with-our-own-apertures) agrees with QLP when both use the same frames and aperture size. The dip is clear in the small SPOC apertures and fades when the aperture takes in the brighter neighbour TIC 375035137. In the other 28 sectors all three QLP apertures show the dip at a similar depth, so noise in the added light of that season probably hides it. A third, similarly strong search peak at 14.735 days did not recur. The origin of the 1.261-day dip is open.
 
-**TIC 199547573** remains a lower-confidence 2.643-day candidate. Centroids favour the target. A separate [exploratory model](data/secondary/README.md#tic-199547573-at-2643-days) gives a mean false-positive probability of 13.37%, including 13.23% assigned to nearby stars. That exceeds the model’s 10% threshold for a likely nearby false positive. The model omits the centroids. Resolved observations could test the seven plausible neighbours. TESS has not observed this star since Sector 85, so recurrence is untested. It is listed again in Sectors 117–132, from May 2027 (provisional). The 4.352-day signal near TIC 382098683 remains unclassified.
+**TIC 199547573** remains a lower-confidence 2.643-day candidate. Centroids favour the target. A separate [exploratory model](data/secondary/README.md#tic-199547573-at-2643-days) gives a mean false-positive probability of 13.37%, including 13.23% assigned to nearby stars. That exceeds the model’s 10% threshold for a likely nearby false positive. The model omits the centroids. Resolved observations could test the seven plausible neighbours. TESS has not observed this star since Sector 85, so recurrence is untested. It is listed again in Sectors 117–132, from May 2027 (provisional). Two archival APOGEE velocities exclude a stellar companion of the target itself at this period. The 4.352-day signal near TIC 382098683 remains unclassified.
 
 ## Timing and radius under a non-grazing, single-star model
 
@@ -48,7 +49,7 @@ The [posterior samples](data/fit/post_2min_pw_bw03_all_null_ng.npz) also assume 
 | Source localization and blends | [Pixels](scripts/pix/) | [Pixel analysis](data/pix/SUMMARY.md) |
 | Alternative photometry and weaker signals | [QLP](scripts/qlp/), [timing](scripts/weakeph/) | [QLP results](data/qlp/), [weaker signals](data/weakeph/) |
 | Short-period dip and TIC 199547573 field | [Secondary checks](scripts/secondary/) | [Inputs, methods and results](data/secondary/README.md) |
-| Other surveys and observing windows | [Offline checks](scripts/external/check.py) | [Sources and methods](data/external/README.md) |
+| SDSS spectra, other surveys and observing windows | [Offline checks and line strengths](scripts/external/) | [Sources and methods](data/external/README.md) |
 
 ## Reproducing the timing checks
 
@@ -63,6 +64,7 @@ python scripts/fit/test_timing.py -v
 python scripts/fit/test_templates.py -v
 python scripts/pix/test_cutouts.py -v
 python scripts/secondary/test_check.py -v
+python scripts/external/test_sdss.py -v
 python scripts/secondary/check.py > local/secondary.json
 cmp local/secondary.json data/secondary/results.json
 python scripts/external/check.py > local/external.json
@@ -118,7 +120,7 @@ cp -R data/fit/. local/plot-data/
 TIC_FIT_OUT="$PWD/local/plot-data" TIC_FIG="$PWD/local/figures" python scripts/fit/figs.py pw_bw03
 ```
 
-This regenerates Figures 3, 4 and 7 separately from the publication files. Run `bash paper/build.sh` with pdfLaTeX, BibTeX, AASTeX 7.0.1 and Poppler installed to rebuild `paper/main.pdf` and verify a clean compilation of `local/arxiv_submission.tar.gz`.
+This regenerates Figures 4, 5 and 8 separately from the publication files. `python scripts/external/fig_spectrum.py local/figures/fig_spectrum.pdf` redraws Figure 2 from archived data. Run `bash paper/build.sh` with pdfLaTeX, BibTeX, AASTeX 7.0.1 and Poppler installed to rebuild `paper/main.pdf` and verify a clean compilation of `local/arxiv_submission.tar.gz`.
 
 ### Historical pipelines
 
@@ -137,7 +139,7 @@ Set paths to absolute directories. Create output directories and populate the re
 
 ## Other surveys and catalogue checks
 
-[Data, queries and methods](data/external/README.md) cover Gaia DR4, NEOWISE, AllWISE, SkyMapper, the PLATO footprint and Guest Observer table, January and March 2027 windows at Siding Spring and Cerro Tololo and the public catalogue cross-checks. The archived TESS ephemeris and BANYAN membership estimates are unchanged. The Gaia velocity is a consistency check with a substantial outlier score. The independent infrared photometry cannot resolve a transit of the TESS depth.
+[Data, queries and methods](data/external/README.md) cover Gaia DR4, SDSS-V spectra, NEOWISE, AllWISE, SkyMapper, the PLATO footprint and Guest Observer table, January and March 2027 windows at Siding Spring and Cerro Tololo and the public catalogue cross-checks. The archived TESS ephemeris is unchanged. The Gaia and SDSS velocities are consistency checks. The independent infrared photometry cannot resolve a transit of the TESS depth.
 
 Run `python scripts/external/check.py` with NumPy, Astropy and astropy-healpix to recompute [the comparison](data/external/results.json) offline. The ExoFOP and NASA catalogue counts are dated snapshots. Third-party archive extracts retain their original terms.
 

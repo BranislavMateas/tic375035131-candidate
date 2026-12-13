@@ -1,0 +1,102 @@
+{
+  "source": "SDSS Data Release 20 tables through SkyServer, retrieved 13 December 2026",
+  "TIC_375035131": {
+    "mwm_boss_allvisit": {
+      "sdss_id": "98318648",
+      "gaia_dr3_source_id": "5477414712199334016",
+      "telescope": "lco25m",
+      "mjd": 60379.0,
+      "fieldid": 110344.0,
+      "spec_file": "spec-110344-60379-63050395939713401.fits",
+      "exptime": 900.0,
+      "snr": 24.32251,
+      "tai_beg": 5216746338.0,
+      "tai_end": 5216747238.0,
+      "xcsao_v_rad": 26.21555,
+      "xcsao_e_v_rad": 3.929699,
+      "xcsao_rxc": 18.3674,
+      "resolution_fwhm_6710_A": 3.509
+    },
+    "m_dwarf_type_boss_star": {
+      "spectral_type": "M4.0",
+      "sub_type": 1.5,
+      "rchi2": 4.741804,
+      "snr": 36.79474
+    },
+    "boss_net_boss_visit": {
+      "teff": 3254.082,
+      "e_teff": 34.22546,
+      "logg": 4.772418,
+      "e_logg": 0.072452,
+      "bn_v_r": 27.56262,
+      "e_bn_v_r": 3.255329
+    },
+    "first_carton": "mwm_erosita_stars_boss",
+    "sha1_full_spectrum": "645c1396cf7b08b171ba9a86332216f0da36a165",
+    "banyan": {
+      "tool": "BANYAN Sigma commit 6a3ddc6 with Gaia DR3 astrometry",
+      "velocities_kms": {
+        "DR4": [
+          20.788,
+          4.236
+        ],
+        "SDSS": [
+          21.74,
+          3.94
+        ],
+        "mean": [
+          21.3,
+          2.88
+        ]
+      },
+      "field_probability": {
+        "2018": {
+          "none": 0.42542,
+          "DR4": 0.388647,
+          "SDSS": 0.340634,
+          "mean": 0.36368
+        },
+        "2026": {
+          "none": 0.000232,
+          "DR4": 0.000718,
+          "SDSS": 0.000651,
+          "mean": 0.000505
+        }
+      }
+    }
+  },
+  "TIC_199547573": {
+    "mwm_apogee_allvisit": [
+      {
+        "sdss_id": "62435151",
+        "gaia_dr3_source_id": "1642082309271554688",
+        "telescope": "apo25m",
+        "release": "dr17",
+        "obj": "2M16025309+6547018",
+        "mjd": 58653.0,
+        "date_obs": "2019-06-19T04:17:31.914000",
+        "exptime": 2502.54,
+        "snr": 25.2374,
+        "v_rad": -8.016605,
+        "e_v_rel": 0.1657402,
+        "xcorr_v_rad": -10.63738,
+        "xcorr_e_v_rel": 0.09443952
+      },
+      {
+        "sdss_id": "62435151",
+        "gaia_dr3_source_id": "1642082309271554688",
+        "telescope": "apo25m",
+        "release": "dr17",
+        "obj": "2M16025309+6547018",
+        "mjd": 58654.0,
+        "date_obs": "2019-06-20T04:27:56.763000",
+        "exptime": 2002.04,
+        "snr": 67.1153,
+        "v_rad": -7.532545,
+        "e_v_rel": 0.0536107,
+        "xcorr_v_rad": -7.532545,
+        "xcorr_e_v_rel": 0.01808353
+      }
+    ]
+  }
+}

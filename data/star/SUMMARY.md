@@ -154,6 +154,8 @@ Inputs: Gaia DR3 ra, dec, pmra, pmdec (+errors), parallax (+error); **no RV**. P
 of Gagné et al. (2026, ApJS 287, 8; arXiv:2602.15695; 7,697 hypotheses incl. FIELD); the original 2018 models
 (27 groups + field) ship in `data/as_bsigma_paper/` and were run as `custom_models`.
 
+**SDSS spectrum, 13 December 2026.** [An archival SDSS-V spectrum](../external/README.md#sdss-v-spectra) gives spectral type M4.0, Hα emission of 5.6 ± 0.2 Å, no detectable lithium and weak Na I absorption. The Na I strength matches members of 30–60 Myr groups and disfavours an old binary. For the measured luminosity [the BHAC15 tracks](14_lithium.log) keep all lithium at 15 Myr and lose 90% of it by 21.6 Myr (20.7–23.7 Myr within the luminosity error). The missing line therefore favours the 30–45 Myr solutions over the free-age value near 15 Myr.
+
 ### 4.1 Target, no RV
 | Model set | P(field) | Hypotheses > 0.1 % (P; optimal RV ± σ km/s) | Best |
 |---|---|---|---|
@@ -383,6 +385,6 @@ scipy, pandas, matplotlib.
 - CDS Strasbourg (SIMBAD, VizieR) was down; used the CfA mirrors (simbad.harvard.edu, vizier.cfa.harvard.edu).
   Pecaut & Mamajek 2013 young-star table (J/ApJS/208/9) not retrieved → no young-star colour–Teff/BC scale applied.
 - The Gaia passband version of the BHAC15 `GAIA` isochrone file is undocumented; magnetic (Feiden 2016) models not run.
-- The DR4 velocity is discussed in §4. We have no lithium measurement or independent spectroscopic classification.
+- Velocities from Gaia DR4 and SDSS agree but have errors near 4 km/s. The SDSS spectrum gives type M4.0 and a lithium limit of 0.4 Å. Higher resolution would tighten both.
 - Flare energies not computed; flare detection threshold is conservative.
 - Kaltenegger et al. 2021 catalogue row not inspected (VizieR returned an error for that query).
