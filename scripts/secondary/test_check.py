@@ -43,6 +43,19 @@ class SecondaryChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "white-noise error"):
             check.photometry()
 
+    def test_missing_ffi_depth(self):
+        self.change("sectors.csv", "ffi", "")
+        with self.assertRaisesRegex(ValueError, "FFI coverage"):
+            check.photometry()
+
+    def test_aperture_inputs(self):
+        self.change("aperture_controls.csv", "qlp_tica_2.5_bw05_short", "nan")
+        with self.assertRaisesRegex(ValueError, "Invalid control depths"):
+            check.apertures()
+        self.change("apertures.csv", "sector", "28")
+        with self.assertRaisesRegex(ValueError, "Unexpected coverage"):
+            check.apertures()
+
     def test_mislabelled_scenario_with_unchanged_total(self):
         self.change("field/motion_1.csv", "scenario", "EB")
         with self.assertRaisesRegex(ValueError, "model scenario"):

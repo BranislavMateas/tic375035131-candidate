@@ -301,7 +301,7 @@ errors were the per-sector robust scatter multiplied by the season's ratio of em
 (1.54–2.24), which is larger than the conventional time-averaging factor β = 1.26 of the out-of-transit residuals on
 1–2-h time scales (Pont et al. 2006; Winn et al. 2008). Because the shape parameters do not converge when grazing
 geometries are allowed (the chain alternates between a flat-bottomed and a V-shaped grazing family), we report the
-ephemeris and shape in Table 3 from the fit conditional on b < 1 − k (converged, > 50 autocorrelation
+ephemeris and shape in Table 4 from the fit conditional on b < 1 − k (converged, > 50 autocorrelation
 times). The FFI data were fitted for k alone with the geometry fixed at the 2-min solution as a depth consistency check.
 
 ## 9. Caveats / what could not be checked

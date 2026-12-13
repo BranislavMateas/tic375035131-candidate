@@ -226,6 +226,8 @@ setups).
 
 The adopted NFPP of 0.218 exceeds the [Giacalone et al.](https://arxiv.org/pdf/2002.00691#page=18) threshold of 0.1 for a likely nearby false positive. The young-star sensitivity runs in the paper give lower NFPPs of 0.073 and 0.061, still above the validation threshold of 0.001. No model includes a joint localization likelihood.
 
+Giacalone et al. (Section 4.1) also find the FPP alone unreliable for signals with SNR below 15. They define the SNR as the observed depth over the combined differential photometric precision (CDPP), times the square root of the number of transits. The [2-hour CDPP values](cdpp.csv) in the headers of the 41 SPOC light curves have a transit-weighted rms of 1,995 ppm. The box depth of 1,091 ppm over 225 transits then gives SNR 8.2, close to the depth over the empirical scatter (8.7). The default `estimate_cdpp` method of lightkurve 2.4.2 uses a 101-cadence filter. At two-minute cadence that window is 3.4 hours long and removes most of the noise on transit timescales. It returns 515 ppm for PDCSAP flux, which would give SNR 32. We adopt the pipeline value.
+
 ## 5. Methods summary
 
 *Centroid analysis.* For each of the 41 SPOC 2-min sectors we detrended the PDCSAP flux and the flux-weighted centroids

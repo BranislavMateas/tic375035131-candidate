@@ -1,0 +1,16 @@
+{
+  "tool": "BANYAN Sigma commit 6a3ddc6 (0.1.dev60) with the 2026 MOCAdb models",
+  "input": "DR4 position, proper motion and parallax in gaia_source.csv, no radial velocity",
+  "date": "2026-12-13",
+  "total_young": 0.99976429,
+  "field": 0.00023571,
+  "hypotheses": {
+    "CPL8": 0.6051,
+    "FCCN": 0.19016,
+    "CAR": 0.09627,
+    "GRSCOS2": 0.0638,
+    "AUSC": 0.03773,
+    "FORH": 0.0045,
+    "COL": 0.00192
+  }
+}

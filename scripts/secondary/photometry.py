@@ -1,4 +1,4 @@
-"""Measure the 1.261-day dip in TIC 375035131 from raw SPOC and cached QLP files."""
+"""Measure the 1.261-day dip in TIC 375035131 from raw SPOC, TESS-SPOC FFI and cached QLP files."""
 
 import argparse
 import csv
@@ -88,16 +88,22 @@ def main():
     if set(spoc) != SECTORS:
         raise ValueError("Expected all 41 SPOC sectors")
     qlp = load_qlp(args.qlp)
+    ffi = fit.load_ffi()
+    if set(ffi) != {s for s in SECTORS if s < 87}:
+        raise ValueError("Expected the 32 TESS-SPOC FFI sectors used for the paper")
     ephem = get_eph("ffionly")
     series = {s: (t, f, fit.make_mask(t, ephem, [0.0])) for s, (t, f, _) in spoc.items()}
     with (args.output / "sectors.csv").open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(
-            ["sector", "masked", "masked_white", "spoc", "spoc_white", "qlp", "qlp_white"]
+            ["sector", "masked", "masked_white", "spoc", "spoc_white", "qlp", "qlp_white",
+             "ffi", "ffi_white"]
         )
         for s, args_s in sorted(series.items()):
             pair = (*matched(*args_s[:2]), *matched(*qlp[s])) if s in qlp else ("",) * 4
-            writer.writerow([s, *masked(*args_s, 0), *pair])
+            # TESS-SPOC light curves from the same images as QLP, averaged to 10 min or longer.
+            image = matched(*ffi[s][:2]) if s in qlp and s in ffi else ("",) * 2
+            writer.writerow([s, *masked(*args_s, 0), *pair, *image])
     if args.controls:
         with (args.output / "control_depths.csv").open("w", newline="") as stream:
             writer = csv.writer(stream, lineterminator="\n")

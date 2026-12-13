@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import chi2 as chi_square
 
 DATA = Path(__file__).resolve().parents[2] / "data/secondary"
 
@@ -50,6 +51,8 @@ def photometry():
             bool(r[k]) != paired for k in ("spoc", "qlp", "spoc_white", "qlp_white")
         ):
             raise ValueError(f"Unexpected comparison coverage in sector {r['sector']}")
+        if any(bool(r[k]) != (paired and int(r["sector"]) < 87) for k in ("ffi", "ffi_white")):
+            raise ValueError(f"Unexpected FFI coverage in sector {r['sector']}")
     result["season_depths_ppm"] = {
         f"S{lo}-{hi}": round(
             combine([r for r in sectors if lo <= int(r["sector"]) <= hi], "masked")[0],
@@ -69,11 +72,22 @@ def photometry():
     result["shared_seasons"] = {}
     for lo, hi in [(1, 13), (27, 39), (62, 69), (87, 98)]:
         shared = [r for r in sectors if lo <= int(r["sector"]) <= hi and r["qlp"]]
+        keys = [k for k in ("spoc", "ffi", "qlp") if shared[0][k]]
         result["shared_seasons"][f"S{lo}-{hi}"] = {
             "shared_sectors": len(shared),
-            "spoc_depth_white_ppm": np.round(combine(shared, "spoc"), 3).tolist(),
-            "qlp_depth_white_ppm": np.round(combine(shared, "qlp"), 3).tolist(),
+            **{k + "_depth_white_ppm": np.round(combine(shared, k), 3).tolist() for k in keys},
+            "positive_sectors": {k: sum(float(r[k]) > 0 for r in shared) for k in keys},
         }
+    early = [r for r in sectors if r["ffi"]]
+    result["ffi_S1-69_depth_white_ppm"] = np.round(combine(early, "ffi"), 3).tolist()
+    result["S1-69_scatter_over_white"] = {}
+    for key in ("spoc", "ffi", "qlp"):
+        mean = combine(early, key)[0]
+        excess = sum(((float(r[key]) - mean) / float(r[key + "_white"])) ** 2 for r in early)
+        result["S1-69_scatter_over_white"][key] = round(np.sqrt(excess / (len(early) - 1)), 3)
+    rest = [r for r in sectors if r["qlp"] and not 27 <= int(r["sector"]) <= 39]
+    a, b = combine(rest, "spoc"), combine(rest, "qlp")
+    result["gap_outside_S27-39_white_ppm"] = np.round([a[0] - b[0], np.hypot(a[1], b[1])], 3).tolist()
     for group in ("all", "early", "late"):
         subset = [
             r
@@ -166,7 +180,12 @@ def shift_checks(name, target, others, trial_ppm):
         return chi2(pred * scale[..., None])
 
     fixed = rescaled_chi2(dip)
+    values = chi2(pred)
     result = {
+        "zero_shift_chi2": round(chi2(np.zeros_like(obs)), 3),
+        "upper_tail_p": {
+            str(ids[i]): float(f"{chi_square.sf(values[i], obs.size):.3g}") for i in idx if eps[i] <= 1
+        },
         "local_depth_white_ppm": np.round(
             [measured * 1e6, 1e6 / np.sqrt(w.sum())], 3
         ).tolist(),
@@ -274,6 +293,61 @@ def field():
     }
 
 
+def apertures():
+    """Sectors 27-39 in all reductions, with the same statistic at 160 shifted phases."""
+    rows, controls = read("apertures.csv"), read("aperture_controls.csv")
+    np.testing.assert_allclose([float(r["phase"]) for r in controls], np.linspace(0.12, 0.88, 160))
+    series = list(dict.fromkeys((r["method"], r["images"], r["radius_px"], r["filter"]) for r in rows))
+    expected = {27, *range(29, 38), 39}
+    result, depth, null = {}, {}, {}
+    for key in series:
+        subset = [r for r in rows if (r["method"], r["images"], r["radius_px"], r["filter"]) == key]
+        if len(subset) != 11 or {int(r["sector"]) for r in subset} != expected:
+            raise ValueError(f"Unexpected coverage for {key}")
+        entry = {}
+        if key[0] != "simple":  # noisier than the difference images, kept in the CSV only
+            result.setdefault(key[3], {})[" ".join(key[:3])] = entry
+        for signal in ("short", "main"):
+            d, e = combine(subset, signal)
+            c = np.array([float(r["_".join((*key, signal))]) for r in controls])
+            if not np.isfinite(c).all():
+                raise ValueError(f"Invalid control depths for {key}")
+            depth[(*key, signal)], null[(*key, signal)] = d, c
+            entry[signal] = dict(
+                depth_white_ppm=np.round([d, e], 1).tolist(),
+                positive_sectors=sum(float(r[signal]) > 0 for r in subset),
+                control_mean_std_ppm=np.round([c.mean(), c.std()], 1).tolist(),
+                controls_at_least_as_deep=int((c >= d).sum()),
+            )
+    # Differences between reductions, compared with the same differences at the control phases.
+    qlp, spoc, own = ("qlp", "tica", "2.5"), ("spoc2min", "spoc", "0.0"), ("difference", "tica", "2.5")
+    pairs = [(spoc, qlp), (("tess-spoc", "spoc", "0.0"), qlp), (("qlp", "tica", "1.75"), qlp),
+             (("difference", "tica", "1.0"), qlp), (("difference", "tica", "1.75"), qlp), (own, qlp), (own, spoc)]
+    gaps = {}
+    for kind in ("bw05", "pw_bw03"):
+        for left, right in pairs:
+            a, b = (*left, kind, "short"), (*right, kind, "short")
+            gap, spread = depth[a] - depth[b], null[a] - null[b]
+            gaps.setdefault(kind, {})[f"{' '.join(left)} - {' '.join(right)}"] = dict(
+                gap_ppm=round(gap, 1),
+                control_mean_std_ppm=np.round([spread.mean(), spread.std()], 1).tolist(),
+                standardized=round((gap - spread.mean()) / spread.std(), 2),
+                controls_at_least_as_far=int((abs(spread - spread.mean()) >= abs(gap - spread.mean())).sum()),
+            )
+    return {"depths": result, "differences": gaps}
+
+
+def primary_snr():
+    """SNR of the 3.96-d signal as defined by Giacalone et al. (2021, Eq. 17)."""
+    rows = read("../pix/cdpp.csv")
+    count = np.array([int(r["transits"]) for r in rows])
+    cdpp = np.sqrt(np.average(np.array([float(r["cdpp2_0_ppm"]) for r in rows]) ** 2, weights=count))
+    signif = json.loads((DATA.parent / "fit/signif_2min_pw_bw03_ffionly_v2.json").read_text())
+    depth, white, _ = signif["main"]["all"]
+    return dict(transits=int(count.sum()), rms_cdpp2_0_ppm=round(cdpp, 1),
+                snr=round(1e6 * depth / cdpp * np.sqrt(count.sum()), 2), depth_over_white=round(depth / white, 2))
+
+
 if __name__ == "__main__":
     short = photometry()
     print(
@@ -283,8 +357,10 @@ if __name__ == "__main__":
                 "short_centroids": centroids(
                     "prf375.csv", short["all"]["qlp_depth_white_ppm"][0]
                 ),
-                "tic199547573_centroids": centroids("prf199.csv"),
+                "short_S27-39": apertures(),
+                "tic199547573_centroids": centroids("prf199.csv", 503.359),
                 "tic199547573_model": field(),
+                "primary_snr": primary_snr(),
             },
             indent=2,
             allow_nan=False,

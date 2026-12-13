@@ -1,0 +1,55 @@
+{
+  "gaiadr4.dr3_neighbourhood": [
+    {
+      "source_id": 1642082309271554688,
+      "dr3_source_id": 1642082309271554688,
+      "angular_distance": 0.023545139,
+      "magnitude_difference": 0.025111198,
+      "probable_match": true
+    }
+  ],
+  "gaiadr4.gaia_source": [
+    {
+      "source_id": 1642082309271554688,
+      "ref_epoch": 2017.5,
+      "ra": 240.71924377646323,
+      "dec": 65.78211821737268,
+      "parallax": 11.213938865232015,
+      "parallax_error": 0.00947689,
+      "pmra": -154.62456534139145,
+      "pmra_error": 0.0062450785,
+      "pmdec": -336.9240984138182,
+      "pmdec_error": 0.006235185,
+      "ruwe": 1.0979067,
+      "astrometric_matched_transits": 72,
+      "phot_g_mean_mag": 14.142099,
+      "bp_rp": 2.10841,
+      "radial_velocity": -7.0544844,
+      "radial_velocity_error": 0.9753169,
+      "phot_variable_best_class": "SOLARLIKE"
+    }
+  ],
+  "gaiadr4.all_source_flags": [
+    {
+      "source_id": 1642082309271554688,
+      "sea_env_flag": 0,
+      "non_single_star": 0
+    }
+  ],
+  "gaiadr4.all_source_rvs": [
+    {
+      "source_id": 1642082309271554688,
+      "radial_velocity_single_is_valid": true,
+      "radial_velocity_single": -7.0544844,
+      "radial_velocity_single_error": 0.9753169,
+      "rv_nb_transits": 52,
+      "rv_single_outlier_probability": 0.23,
+      "rv_template_teff": 3700.0,
+      "grvs_mag": 12.600531,
+      "rv_nb_stat_transits_robust": 48,
+      "rv_std_dev_robust": 12.675168,
+      "rv_uwe_robust": 1.6044445,
+      "rv_mean_of_errors_robust": 7.3385224
+    }
+  ]
+}

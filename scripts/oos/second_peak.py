@@ -25,7 +25,7 @@ from wotan import flatten
 DDIR, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 PEAKS = json.loads((Path(__file__).resolve().parents[2] / 'data/search/tic375035131_peaks.json').read_text())['peaks']
 SECTORS = [87, 89, 90, 93, 94, 95, 96, 97, 98]
-PMAIN, TMAIN = 3.9620626, 2560.94480      # Table 3 of the paper
+PMAIN, TMAIN = 3.9620626, 2560.94480      # Table 4 of the paper
 PROT = 0.928
 
 

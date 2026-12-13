@@ -25,6 +25,27 @@ iers.conf.auto_download = False
 iers.conf.auto_max_age = None
 
 
+def other_star():
+    """Gaia DR4 context for TIC 199547573 and predicted TESS coverage of both stars."""
+    d = json.loads((EXT / "dr4_199547573.json").read_text())
+    source, = d["gaiadr4.gaia_source"]
+    flags, = d["gaiadr4.all_source_flags"]
+    rv, = d["gaiadr4.all_source_rvs"]
+    if {r["source_id"] for r in (source, flags, rv)} != {1642082309271554688}:
+        raise ValueError("Unexpected Gaia source for TIC 199547573")
+    if source["radial_velocity"] != rv["radial_velocity_single"]:
+        raise ValueError("Inconsistent Gaia velocities")
+    motion = np.hypot(source["pmra"], source["pmdec"])
+    plan = json.loads((EXT / "tess_point.json").read_text())
+    future = {k: [s for s in v if s > 98] for k, v in plan["targets"].items()}
+    return {"TIC_199547573": dict(
+                rv_kms=round(source["radial_velocity"], 2), rv_error_kms=round(source["radial_velocity_error"], 2),
+                rv_transits=rv["rv_nb_transits"], ruwe=round(source["ruwe"], 3), sea_env_flag=flags["sea_env_flag"],
+                tangential_kms=round(4.74047 * motion / source["parallax"], 1),
+                last_past_sector=max(s for s in plan["targets"]["199547573"] if s <= 98)),
+            "future_TESS_sectors": {**future, "table_ends": plan["last_sector_in_table"]}}
+
+
 def read(name):
     with (EXT / (name + ".csv")).open() as f:
         return list(csv.DictReader(f))
@@ -157,8 +178,26 @@ def catalogs():
     tce = read("tce")
     assert all(r["ticid"] == "375035131" for r in tce)
     ratios = np.array([1, 2, 3, 4, 5, 1/2, 1/3, 1/4, 1/5, 3/2, 2/3])
-    matches = (abs(column(tce, "tce_period")[:, None] / (P * ratios) - 1) < 0.01).any(axis=1)
-    return {"Gaia_DR4": gaia_check, "TCE": {"total": len(tce), "matching": int(matches.sum())},
+
+    def matches(period):
+        return int((abs(column(tce, "tce_period")[:, None] / (period * ratios) - 1) < 0.01).any(axis=1).sum())
+
+    weak = json.loads((DATA / "search/tic375035131_peaks.json").read_text())["peaks"][1]["P"]
+    # The catalogue score equals one minus the field probability, above any single group.
+    young = json.loads((EXT / "banyan_dr4.json").read_text())
+    if abs(young["total_young"] - group["banyan_best_group_prob"]) > 1e-5:
+        raise ValueError("BANYAN replay disagrees with the Gaia catalogue")
+    if not np.isclose(young["total_young"] + young["field"], 1, atol=2e-8):
+        raise ValueError("BANYAN probabilities do not sum to one")
+    gaia_check["banyan_replay"] = {"total_young": young["total_young"], "CPL8": young["hypotheses"]["CPL8"]}
+    scatter = read("dr4_rv_scatter")
+    own, = (float(r["rv_std_dev_robust"]) for r in scatter if r["source_id"] == SOURCE)
+    assert own == float(rv["rv_std_dev_robust"]) and len({r["source_id"] for r in scatter}) == len(scatter)
+    above = int((column(scatter, "rv_std_dev_robust") >= own).sum())
+    gaia_check["rv_scatter"] = dict(kms=round(own, 3), comparison_stars=len(scatter), at_least=above,
+                                    fraction=round(above / len(scatter), 4))
+    return {"Gaia_DR4": gaia_check,
+            "TCE": {"total": len(tce), "matching": matches(P), "matching_1.261d": matches(weak)},
             "Gaia_candidate_rows": len(read("gaia_exoplanet_candidates")),
             "Gaia_transit_rows": len(read("vari_planetary_transit"))}
 
@@ -232,6 +271,10 @@ def follow_up(post):
     binary = json.loads((DATA / "fit/alt_models.json").read_text())["binary"]["equal_binary"]
     ctio = EarthLocation.from_geodetic(-70.8065, -30.169, 2207)
     weak = json.loads((DATA / "search/tic375035131_peaks.json").read_text())["peaks"][1]
+    # Resampled clock of the weaker dip (scripts/secondary/clock.py), relative to the BLS timing.
+    clock = read("../secondary/clock")
+    drift, shift = column(clock, "period_offset_us") / 6e7, column(clock, "shift_min")
+    reference = weak["t0"] + round((2900 - weak["t0"]) / weak["P"]) * weak["P"]
     result = []
     for name, site, epoch, start, minutes in [
         ("Siding Spring", SSO, 469, "2027-01-13 12:30", 300),
@@ -260,6 +303,8 @@ def follow_up(post):
             binary_before_ingress_min=round(float((binary_mid - grid[0]).to_value(u.min) - half_eclipse), 1),
             binary_after_egress_min=round(float((grid[-1] - binary_mid).to_value(u.min) - half_eclipse), 1),
             weak_minus_main_min=round(float((weak_mid - mid).to_value(u.min)), 1),
+            weak_offset_min_p2_16_84_98=np.percentile(
+                shift + round((center - 2457000 - reference) / weak["P"]) * drift, [2.5, 16, 84, 97.5]).round(1).tolist(),
             offset_min_p16_50_84=np.percentile(offsets, [16, 50, 84]).round(1).tolist()))
     return result
 
@@ -267,6 +312,6 @@ def follow_up(post):
 if __name__ == "__main__":
     with np.load(DATA / "fit/post_2min_pw_bw03_all_null_ng.npz") as z:
         post = {k: z[k] for k in ("P", "T0", "T14_h")}
-    results = {**catalogs(), **archives(post), "PLATO": plato(), "Siding_Spring": windows(post),
+    results = {**catalogs(), **other_star(), **archives(post), "PLATO": plato(), "Siding_Spring": windows(post),
                "proposed_runs": follow_up(post)}
     print(json.dumps(results, indent=2, allow_nan=False))

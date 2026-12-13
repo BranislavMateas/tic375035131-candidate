@@ -16,14 +16,56 @@
     "nominal_residuals": [
       0.162,
       0.911
-    ]
+    ],
+    "banyan_replay": {
+      "total_young": 0.99976429,
+      "CPL8": 0.6051
+    },
+    "rv_scatter": {
+      "kms": 99.247,
+      "comparison_stars": 3946,
+      "at_least": 369,
+      "fraction": 0.0935
+    }
   },
   "TCE": {
     "total": 25,
-    "matching": 0
+    "matching": 0,
+    "matching_1.261d": 0
   },
   "Gaia_candidate_rows": 0,
   "Gaia_transit_rows": 0,
+  "TIC_199547573": {
+    "rv_kms": -7.05,
+    "rv_error_kms": 0.98,
+    "rv_transits": 52,
+    "ruwe": 1.098,
+    "sea_env_flag": 0,
+    "tangential_kms": 156.7,
+    "last_past_sector": 85
+  },
+  "future_TESS_sectors": {
+    "375035131": [],
+    "199547573": [
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132
+    ],
+    "table_ends": 134
+  },
   "NEOWISE": {
     "1.82": {
       "kept": 1166,
@@ -176,6 +218,12 @@
       "binary_before_ingress_min": 64.2,
       "binary_after_egress_min": 15.8,
       "weak_minus_main_min": 264.9,
+      "weak_offset_min_p2_16_84_98": [
+        -27.4,
+        -10.7,
+        2.0,
+        7.7
+      ],
       "offset_min_p16_50_84": [
         -6.5,
         -0.0,
@@ -197,6 +245,12 @@
       "binary_before_ingress_min": 56.9,
       "binary_after_egress_min": 83.1,
       "weak_minus_main_min": -249.3,
+      "weak_offset_min_p2_16_84_98": [
+        -27.4,
+        -10.7,
+        2.0,
+        7.7
+      ],
       "offset_min_p16_50_84": [
         -6.5,
         -0.0,
@@ -218,6 +272,12 @@
       "binary_before_ingress_min": 58.7,
       "binary_after_egress_min": 21.3,
       "weak_minus_main_min": 554.7,
+      "weak_offset_min_p2_16_84_98": [
+        -27.9,
+        -11.0,
+        2.0,
+        8.0
+      ],
       "offset_min_p16_50_84": [
         -6.6,
         -0.0,
@@ -239,6 +299,12 @@
       "binary_before_ingress_min": 14.1,
       "binary_after_egress_min": 65.9,
       "weak_minus_main_min": 297.6,
+      "weak_offset_min_p2_16_84_98": [
+        -28.0,
+        -11.0,
+        2.0,
+        8.0
+      ],
       "offset_min_p16_50_84": [
         -6.6,
         -0.0,
