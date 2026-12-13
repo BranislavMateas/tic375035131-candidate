@@ -95,6 +95,7 @@
         "li_A": 0.01,
         "li_scatter_A": 0.15,
         "li_above_target": 51,
+        "li_and_na_like_target": 233,
         "ha_A": 0.3,
         "height_mag": -0.1
       },
@@ -106,6 +107,7 @@
         "li_A": 0.0,
         "li_scatter_A": 0.15,
         "li_above_target": 44,
+        "li_and_na_like_target": 203,
         "ha_A": 0.42,
         "height_mag": -0.17
       },
@@ -117,6 +119,7 @@
         "li_A": 0.03,
         "li_scatter_A": 0.12,
         "li_above_target": 32,
+        "li_and_na_like_target": 138,
         "ha_A": -1.95,
         "height_mag": 0.65
       },
@@ -128,6 +131,7 @@
         "li_A": 0.02,
         "li_scatter_A": 0.11,
         "li_above_target": 13,
+        "li_and_na_like_target": 41,
         "ha_A": -5.67,
         "height_mag": 1.19
       },
@@ -139,6 +143,7 @@
         "li_A": 0.5,
         "li_scatter_A": 0.25,
         "li_above_target": 31,
+        "li_and_na_like_target": 3,
         "ha_A": -5.27,
         "height_mag": 1.73
       },
@@ -150,6 +155,7 @@
         "li_A": 0.19,
         "li_scatter_A": 0.33,
         "li_above_target": 9,
+        "li_and_na_like_target": 1,
         "ha_A": -5.6,
         "height_mag": 1.8
       },
@@ -161,6 +167,7 @@
         "li_A": 0.06,
         "li_scatter_A": 0.12,
         "li_above_target": 7,
+        "li_and_na_like_target": 16,
         "ha_A": -6.32,
         "height_mag": 1.26
       },
@@ -172,6 +179,7 @@
         "li_A": 0.06,
         "li_scatter_A": 0.1,
         "li_above_target": 5,
+        "li_and_na_like_target": 11,
         "ha_A": -6.53,
         "height_mag": 1.33
       },
@@ -183,6 +191,7 @@
         "li_A": 0.06,
         "li_scatter_A": 0.11,
         "li_above_target": 4,
+        "li_and_na_like_target": 9,
         "ha_A": -6.51,
         "height_mag": 1.34
       }

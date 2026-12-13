@@ -239,6 +239,7 @@ def sdss(gaia):
         return dict(stars=int(mask.sum()), na_A=round(float(np.median(na[mask])), 2), na_scatter_A=round(robust(rest[mask]), 2),
                     na_as_weak_as_target=int((mask & weak).sum()), li_A=round(float(np.median(li[mask])), 2),
                     li_scatter_A=round(robust(li[mask]), 2), li_above_target=int((mask & (li > float(star["li"]))).sum()),
+                    li_and_na_like_target=int((mask & ~weak & (li <= float(star["li"]))).sum()),
                     ha_A=round(float(np.median(ha[mask])), 2), height_mag=round(float(np.median(height[mask])), 2))
 
     both = field | (kind == "field_high")

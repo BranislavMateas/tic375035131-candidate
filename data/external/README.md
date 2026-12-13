@@ -102,8 +102,10 @@ Limits of this comparison:
 
 - Seven of the eight weak random field stars lie more than 1 mag above the dwarf sequence. They may be young stars that the kinematic models miss.
 - Seven of the 26 members of 30–60 Myr groups lie near the dwarf sequence and have field-like Na I. Six of them are Octans candidates. They are probably field stars, but we keep them, because we grouped the stars by published age before measuring them. Without Octans the median is 3.46 Å (16 stars).
+- Lithium alone does not exclude 15 Myr. Of the 46 Lower Centaurus–Crux stars, 15 have lithium as weak as the target. Only 3 of them also have Na I as strong. An age above about 20 Myr therefore rests on Na I and on the evolution models.
 - A young binary would look the same. The test disfavours an old one.
 - Low metallicity also weakens Na I, but metal-poor dwarfs lie below the sequence, not above it. A flare would have to add a third of the star's light at 8190 Å to dilute a normal line this much.
+- The absolute Hα scale depends on the continuum. A Gaussian fit gives 5.9 ± 0.4 Å for the target. For 301 stars in common, the [SDSS activity catalogue](https://data.sdss.org/sas/dr20/vac/mwm/m-dwarf/boss_spectral_activity/) follows 0.34 times our value minus 0.78 Å with a scatter of 0.12 Å. The LineForest values in SkyServer are about 1.25 times ours (170 stars). The target has no value in either.
 - Two other choices of the Na I windows gave 8 and 9 weak field stars. Three other M dwarfs in the same exposure have normal Na I (0.0 to +0.5 Å from the trend).
 
 To repeat the comparison, save the answers to these two [SkyServer](https://skyserver.sdss.org/dr20/) queries, select the stars, download the "lite" files named in the sample with `rsync rsync://dtn.sdss.org/dr20/` and measure them. The selection needs `banyan_sigma` and `pandas`. The offline check needs neither.
