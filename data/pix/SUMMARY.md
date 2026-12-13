@@ -228,6 +228,16 @@ The adopted NFPP of 0.218 exceeds the [Giacalone et al.](https://arxiv.org/pdf/2
 
 Giacalone et al. (Section 4.1) also find the FPP alone unreliable for signals with SNR below 15. They define the SNR as the observed depth over the combined differential photometric precision (CDPP), times the square root of the number of transits. The [2-hour CDPP values](cdpp.csv) in the headers of the 41 SPOC light curves have a transit-weighted rms of 1,995 ppm. The box depth of 1,091 ppm over 225 transits then gives SNR 8.2, close to the depth over the empirical scatter (8.7). The default `estimate_cdpp` method of lightkurve 2.4.2 uses a 101-cadence filter. At two-minute cadence that window is 3.4 hours long and removes most of the noise on transit timescales. It returns 515 ppm for PDCSAP flux, which would give SNR 32. We adopt the pipeline value.
 
+**Gaia DR4 sensitivity test (v2.1).** The `run_gaia_*` files repeat the 15 young-star and TIC runs with [an approximate contrast curve](tric/gaia_dr4_contrast.csv). The curve is a monotonic, conservative envelope of the 50% recovery curve for G = 13.5–15.5 in [Harrison et al.](https://arxiv.org/abs/2612.03779) (Figure 2, read by eye, capped at 4 mag). It describes the average DR4 source, uses G magnitudes as TESS magnitudes and is not a measurement of this star. Five seeds with one million draws give:
+
+| Star | FPP without / with the curve | NFPP without / with | Conditional FPP without / with |
+|---|---:|---:|---:|
+| TIC parameters | 47.7 ± 1.2 / 49.6 ± 1.5% | 45.3 ± 1.0 / 48.8 ± 1.5% | 4.4 ± 0.5 / 1.4 ± 0.2% |
+| Young, 0.275 solar masses | 7.5 ± 0.2 / 8.2 ± 0.2% | 7.3 ± 0.2 / 8.1 ± 0.2% | 0.15 ± 0.01 / 0.05% |
+| Young, 0.18 solar masses | 6.2 ± 0.1 / 6.8 ± 0.1% | 6.1 ± 0.1 / 6.8 ± 0.1% | 0.10 ± 0.01 / 0.04% |
+
+The curve removes unresolved companions at the target position. The raw probabilities do not improve, because the nearby stars dominate them. Run `python scripts/pix/tric_young.py 1e6 0.001084 1.81 data/pix/tric/gaia_dr4_contrast.csv` with the inputs listed in the README. This test does not validate the candidate.
+
 ## 5. Methods summary
 
 *Centroid analysis.* For each of the 41 SPOC 2-min sectors we detrended the PDCSAP flux and the flux-weighted centroids
