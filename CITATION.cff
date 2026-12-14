@@ -8,6 +8,7 @@ authors:
     affiliation: "Masaryk University"
     orcid: "https://orcid.org/0009-0007-4713-3811"
 version: "1.0"
+doi: "10.5281/zenodo.25176943"
 date-released: 2026-12-14
 repository-code: "https://github.com/BranislavMateas/tic375035131-candidate"
 url: "https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v1.0"
