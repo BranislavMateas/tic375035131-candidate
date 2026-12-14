@@ -208,6 +208,29 @@ def robust(x):
     return 1.4826 * float(np.median(np.abs(x - np.median(x))))
 
 
+def companion_limit(times, change, period, epoch, mass, eccentricity, angles):
+    """Largest companion in Jupiter masses that hides a velocity change between two times. None means that a star of equal mass fits.
+
+    The eclipse is at the epoch. ANGLES are the allowed arguments of periastron of the star in degrees.
+    """
+    worst = 0
+    for angle in np.radians(angles):
+        # True anomaly at mid-eclipse, then Kepler's equation for both visits.
+        half = np.arctan(np.sqrt((1 - eccentricity) / (1 + eccentricity)) * np.tan((np.pi / 2 - angle) / 2))
+        mean = 2 * half - eccentricity * np.sin(2 * half) + 2 * np.pi * (times - epoch) / period
+        anomaly = mean.copy()
+        for _ in range(100):
+            anomaly -= (anomaly - eccentricity * np.sin(anomaly) - mean) / (1 - eccentricity * np.cos(anomaly))
+        true = 2 * np.arctan2(np.sqrt(1 + eccentricity) * np.sin(anomaly / 2), np.sqrt(1 - eccentricity) * np.cos(anomaly / 2))
+        swing = abs(np.diff(np.cos(angle + true))[0])
+        companion = 0.01
+        for _ in range(200):
+            companion = min(change / max(swing, 1e-9) * np.sqrt(1 - eccentricity**2) / 212.9
+                            * period ** (1 / 3) * (mass + companion) ** (2 / 3), 10)
+        worst = max(worst, companion * 1047.57)
+    return round(float(worst), 1) if worst < mass * 1047.57 else None
+
+
 def sdss(gaia):
     """Archival SDSS DR20 spectra: line strengths, calibrated velocity and an orbit limit for TIC 199547573."""
     facts = json.loads((EXT / "sdss_dr20.json").read_text())
@@ -218,10 +241,10 @@ def sdss(gaia):
         raise ValueError("Unexpected stars in the SDSS table")
     # Repeat the measurement of the target with its archived spectrum.
     table = read("sdss_375035131")
-    wave, flux, error, template = (column(table, k) for k in ("rest_vacuum_A", "flux", "error", "field_median"))
+    wave, flux, template = (column(table, k) for k in ("rest_vacuum_A", "flux", "field_median"))
     for name in LINES:
         scale = template if name == "li" else 1
-        if abs(equivalent_width(wave, flux / scale, error / scale, name)[0] - float(star[name])) > 0.002:
+        if abs(equivalent_width(wave, flux / scale, name) - float(star[name])) > 0.002:
             raise ValueError(f"Cannot reproduce {name}")
     kind, member_of = (np.array([r[k] for r in rows]) for k in ("sample", "group"))
     colour, height, ha, li, na = (column(rows, k) for k in ("bp_rp", "height_mag", "ha", "li", "na"))
@@ -232,12 +255,14 @@ def sdss(gaia):
     for _ in range(6):
         rest = na - np.polyval(np.polyfit(colour[use], na[use], 1), colour)
         use = field & (abs(rest) < 3 * robust(rest[field]))
-    weak = rest <= rest[kind == "target"][0]
+    own_rest, own_error = rest[kind == "target"][0], float(star["na_err"])
+    weak = rest <= own_rest
 
     def group(mask):
         mask = mask & near
         return dict(stars=int(mask.sum()), na_A=round(float(np.median(na[mask])), 2), na_scatter_A=round(robust(rest[mask]), 2),
-                    na_as_weak_as_target=int((mask & weak).sum()), li_A=round(float(np.median(li[mask])), 2),
+                    na_as_weak_as_target=int((mask & weak).sum()),
+                    na_as_weak_within_error=[int((mask & (rest <= own_rest + k * own_error)).sum()) for k in (-1, 1)], li_A=round(float(np.median(li[mask])), 2),
                     li_scatter_A=round(robust(li[mask]), 2), li_above_target=int((mask & (li > float(star["li"]))).sum()),
                     li_and_na_like_target=int((mask & ~weak & (li <= float(star["li"]))).sum()),
                     ha_A=round(float(np.median(ha[mask])), 2), height_mag=round(float(np.median(height[mask])), 2))
@@ -250,8 +275,9 @@ def sdss(gaia):
               "30-60_above_0.5_mag": group((kind == "30-60") & (height > 0.5)),
               "30-60_without_Octans": group((kind == "30-60") & (member_of != "OCT"))}
     lines = {k: [float(star[k]), float(star[k + "_err"])] for k in LINES}
-    lines["na_minus_field_trend_A"] = round(float(rest[kind == "target"][0]), 2)
-    lines["li_upper_95_A"] = round(lines["li"][0] + 1.645 * groups["field"]["li_scatter_A"], 2)
+    lines["na_minus_field_trend_A"] = round(float(own_rest), 2)
+    # One-sided Gaussian limit with the larger of the propagated error and the scatter of the field stars.
+    lines["li_upper_95_A"] = round(lines["li"][0] + 1.645 * max(lines["li"][1], groups["field"]["li_scatter_A"]), 2)
     lines["weak_field_stars_above_1_mag"] = int((field & near & weak & (height > 1)).sum())
     # Velocity zero point from M4.0 dwarfs observed with the same telescope.
     same = [r for r in read("sdss_rv") if r["spectral_type"] == "M4.0"]
@@ -273,23 +299,25 @@ def sdss(gaia):
                     field_stars=len(nearby),
                     field_stars_within_error=int((abs(nearby - mean) < mean_error).sum()),
                     banyan_field_probability=own["banyan"]["field_probability"])
-    # Two APOGEE visits of TIC 199547573 limit a companion at 2.643 days and at twice that (circular orbit, TIC mass).
+    # Two APOGEE visits limit a companion of TIC 199547573 (TIC mass). The first one is flagged RV_SUSPECT (bit 20).
     epoch, mass = 2459813.5540, 0.397
+    place, sky = EarthLocation.from_geodetic(-105.8203, 32.7803, 2788), SkyCoord(240.7194, 65.78226, unit="deg")
+    middle = Time([r["date_obs"] for r in visits], scale="utc", location=place) + [r["exptime"] / 2 for r in visits] * u.s
+    times = (middle.tdb + middle.light_travel_time(sky)).jd
     rvs = np.array([[r["v_rad"], r["xcorr_v_rad"]] for r in visits])
     largest, limits = float(abs(rvs[0] - rvs[1][:, None]).max()), []
-    for period in (2.643446, 5.286892):
-        cycle = (np.array([Time(r["date_obs"]).jd + r["exptime"] / 172800 for r in visits]) - epoch) / period % 1
-        amplitude = largest / float(abs(np.diff(np.sin(2 * np.pi * cycle)))[0])
-        companion = 0.01
-        for _ in range(50):
-            companion = amplitude / 212.9 * period ** (1 / 3) * (mass + companion) ** (2 / 3)
-        limits.append(dict(period_d=period, phases=cycle.round(3).tolist(), max_amplitude_kms=round(amplitude, 2),
-                           max_companion_MJup=round(companion * 1047.57, 1)))
+    # Equal spacing of the dips at twice the period requires periastron at 90 or 270 degrees.
+    for period, angles in ((2.643446, range(0, 360, 5)), (5.286892, (90, 270))):
+        limits.append(dict(period_d=period, phases=((times - epoch) / period % 1).round(3).tolist(),
+                           max_companion_MJup={str(x): companion_limit(times, largest, period, epoch, mass, x, angles)
+                                               for x in (0, 0.05, 0.1, 0.15)}))
     return {"SDSS": dict(
         spectral_type=own["m_dwarf_type_boss_star"]["spectral_type"], lines_A=lines,
-        other_stars_measured=len(read("sdss_lines")) - 1, comparison=groups, velocity=velocity,
-        TIC_199547573=dict(velocities_kms=rvs[:, 0].round(2).tolist(), largest_change_kms=round(largest, 2),
-                           line_components=[int(r["n_components"]) for r in visits], limits=limits))}
+        other_stars_selected=len(read("sdss_lines")) - 1, other_stars_with_all_lines=len(rows) - 1,
+        comparison=groups, velocity=velocity,
+        TIC_199547573=dict(velocities_kms=rvs.round(2).tolist(), largest_change_kms=round(largest, 2),
+                           line_components=[int(r["n_components"]) for r in visits],
+                           rv_suspect=[bool(r["spectrum_flags"] >> 20 & 1) for r in visits], limits=limits))}
 
 
 def plato():

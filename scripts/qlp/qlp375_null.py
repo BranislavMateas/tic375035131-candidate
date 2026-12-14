@@ -45,10 +45,9 @@ def measure(off):
     res={}
     for lab,mk in (('all',np.ones_like(inn)),('S1-39',s<=39),('S56-69',(s>=56)&(s<=69)),('S87-98',s>=87)):
         mm=inn&mk; res[lab]=(float(-np.sum(f[mm]*w[mm])/np.sum(w[mm])),float(1/np.sqrt(np.sum(w[mm]))))
-    if off==0:
-        ep=np.round((t-tc)/P).astype(int)
-        for lab,mk in (('odd',ep%2==1),('even',ep%2==0)):
-            mm=inn&mk; res[lab]=(float(-np.sum(f[mm]*w[mm])/np.sum(w[mm])),float(1/np.sqrt(np.sum(w[mm]))))
+    ep=np.round((t-tc)/P).astype(int)
+    for lab,mk in (('odd',ep%2==1),('even',ep%2==0)):
+        mm=inn&mk; res[lab]=(float(-np.sum(f[mm]*w[mm])/np.sum(w[mm])),float(1/np.sqrt(np.sum(w[mm]))))
     return off,res
 offs=np.linspace(0.06,0.94,300); offs=offs[np.abs(offs-0.5)>0.05]
 with Pool(nproc) as p: R=dict(p.map(measure,[0.0]+list(offs)))
@@ -58,3 +57,7 @@ for lab in ('all','S1-39','S56-69','S87-98'):
     d,e=obs[lab]; nul=np.array([R[o][lab][0] for o in offs])
     print(f'{lab}: depth {d*1e6:.0f} +- {e*1e6:.0f} ppm (white {d/e:.1f}σ); re-detrended null n={len(nul)} mean {nul.mean()*1e6:.0f} std {nul.std()*1e6:.0f} max {nul.max()*1e6:.0f} ppm -> {d/nul.std():.1f}σ_emp (no mean subtraction), {(d-nul.mean())/nul.std():.1f}σ_emp (mean-subtracted), p=(k+1)/(n+1)={(np.sum(nul>=d)+1)/(len(nul)+1):.4f}; depth +- emp err: {d*1e6:.0f} +- {nul.std()*1e6:.0f}')
 for lab in ('odd','even'): print(lab, f'{obs[lab][0]*1e6:.0f} +- {obs[lab][1]*1e6:.0f} (white)')
+# The odd minus even depth at every shifted phase calibrates the observed contrast.
+d=lambda r: (r['odd'][0]-r['even'][0])*1e6
+o=d(obs); nul=np.array([d(R[x]) for x in offs])
+print(f'odd - even: {o:.0f} +- {np.hypot(obs["odd"][1],obs["even"][1])*1e6:.0f} ppm (white); re-detrended null n={len(nul)} mean {nul.mean():.0f} std {nul.std():.0f} ppm -> {(o-nul.mean())/nul.std():.2f}σ_emp (mean-subtracted); {np.sum(abs(nul-nul.mean())>=abs(o-nul.mean()))} of {len(nul)} as far from the mean')

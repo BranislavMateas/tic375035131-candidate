@@ -53,7 +53,7 @@ ax.axhline(0, color="0.8", lw=0.6, zorder=0)
 ax.axvline(0.753, color="0.45", lw=0.7, ls="--", zorder=0)
 ax.text(0.70, -2.05, "Equal-mass\nbinaries", ha="right", va="center", fontsize=6.5, color="0.3")
 for names, c, marker, size, text in (
-        (("field", "field_high"), FIELD, "o", 3, "Field"), (("LCC", "UCL"), YOUNG, "o", 11, "Sco–Cen, 15 Myr"),
+        (("field", "field_high"), FIELD, "o", 3, "Field"), (("LCC", "UCL"), YOUNG, "o", 11, "Sco–Cen"),
         (("30-60",), GROUPS, "s", 11, "30–60 Myr groups")):
     k = near & np.isin(kind, names)
     ax.scatter(height[k], rest[k], s=size, c=c, marker=marker, linewidths=0.3, edgecolors="w" if size > 3 else "none",
@@ -64,5 +64,5 @@ ax.set(xlim=(-1.1, 2.6), ylim=(-2.55, 1.7), xlabel="Height above the dwarf seque
        ylabel=r"Na$\,$I $-$ field trend (Å)")
 ax.yaxis.labelpad = 2
 fig.legend(*ax.get_legend_handles_labels(), loc="center", bbox_to_anchor=(0.545, 0.592), ncol=4, fontsize=6.1, frameon=False,
-           handletextpad=0.4, handlelength=1, columnspacing=0.9, markerscale=0.7)
+           handletextpad=0.4, handlelength=1, columnspacing=1, markerscale=0.7)
 fig.savefig(sys.argv[1], metadata={"CreationDate": None})

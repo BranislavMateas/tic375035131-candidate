@@ -66,12 +66,12 @@ Our rows use the TICA images. The SPOC calibration changes them by at most 59 pp
 
 - **SPOC and QLP disagree.** The gap is 692 ppm on identical frames, 4.3 times the control scatter. None of the 160 controls is as far from its mean.
 - **QLP and our photometry agree at equal radius.** Ours minus QLP is 109, 195 and 278 ppm at 1.75, 2.5 and 3.0 px, or 0.8, 1.0 and 0.6 times the control scatter. On each reduction's own cadences the 2.5 px gap was 466 ppm (2.5 times), so the choice of cadences explains part of the original disagreement.
-- **The depth depends on the aperture.** SPOC exceeds our 2.5 px depth by 497 ppm (2.3 times, 2 of 160 controls as far) and our 1.0 px depth by 290 ppm (1.3 times).
-- **The added light is mainly that of TIC 375035137.** It is slightly brighter in the test windows, at 0.8 times its control scatter. The joint fit, which separates the two stars, is too noisy to settle the depth on the target.
+- **Smaller apertures tend to give larger depths, but the evidence is mixed.** In QLP the 1.75 px depth exceeds the 2.5 px depth by 264 ppm, 2.3 times the control scatter (4 of 160 controls as far). In our light curves the 1.0 px depth exceeds the 2.5 px depth by 207 ppm, only 0.9 times the scatter (57 of 160). With the `bw05` filter that step is 2.1 times the scatter (6 of 160). SPOC exceeds our 2.5 px depth by 497 ppm (2.3 times, 2 of 160) and our 1.0 px depth by 290 ppm (1.3 times).
+- **The added light is mainly that of TIC 375035137.** It is slightly brighter in the test windows, at 0.8 times its control scatter. The joint fit, which separates the two stars, is too noisy to settle the 1.261-day depth on the target. At 3.962 days it places the dip on the target (3.6 times the control scatter) and not on TIC 375035137 (0.3 times).
 
-The disagreement therefore does not come from the 10-minute cadence, the image calibration or the QLP processing. It appears when the aperture takes in the neighbour.
+The 10-minute cadence and the image calibration do not explain the disagreement. The aperture, noise from the neighbour and the QLP processing could each contribute. These data do not identify the cause.
 
-[The three QLP apertures in all 39 sectors](qlp_apertures.csv) show that this is specific to one season. In the other 28 sectors the small, standard and large apertures give 397 ± 61, 434 ± 86 and 527 ± 115 ppm (`pw_bw03`, white errors). Small minus large is −130 ± 112 ppm there, against 523 ± 123 ppm in Sectors 27–39 (paired sector jackknife). The dip is therefore not confined to small apertures in general. Noise in the added light of Sectors 27–39 probably hides it. We cannot prove this. The `bw05` filter gives the same order of depths with larger scatter.
+[The three QLP apertures in all 39 sectors](qlp_apertures.csv) show that this is specific to one season. In the other 28 sectors the small, standard and large apertures give 397 ± 61, 434 ± 86 and 527 ± 115 ppm (`pw_bw03`, white errors). Small minus large is −130 ± 112 ppm there, against 523 ± 123 ppm in Sectors 27–39 (paired sector jackknife). The dip is therefore not confined to small apertures in general. The `bw05` filter gives the same order of depths with larger scatter.
 
 We also tried to regress the simple apertures on the SPOC image motion and sky level. That raised the control scatter and was dropped. The apertures, filters and season were chosen after the disagreement was known.
 
@@ -99,7 +99,7 @@ Rebuild using the original SPOC files and a separate Python 3.12 environment wit
 
 ## TIC 199547573 at 2.643 days
 
-Two [APOGEE velocities](../external/README.md#tic-199547573) exclude a stellar companion of the target at this period and at twice the period. The model below does not use them. Nearly all of its false-positive probability lies on neighbouring stars, which they do not test.
+Two [APOGEE velocities](../external/README.md#tic-199547573) disfavour an eclipsing binary star with a circular orbit on the target. One velocity is flagged as suspect, and at twice the period a small eccentricity removes the limit. The model below does not use them. Nearly all of its false-positive probability lies on neighbouring stars, which they do not test.
 
 The [field model](../../scripts/secondary/field.py) uses TRICERATOPS 1.1.0, with cached inputs substituted for its catalogue and cutout downloads. It uses a different aperture approximation from the centroid analysis. No centroid likelihood enters the model.
 

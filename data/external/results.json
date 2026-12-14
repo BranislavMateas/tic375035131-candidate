@@ -71,27 +71,32 @@
     "lines_A": {
       "ha": [
         -5.61,
-        0.229
+        0.315
       ],
       "li": [
         0.132,
-        0.113
+        0.159
       ],
       "na": [
         3.146,
-        0.182
+        0.258
       ],
       "na_minus_field_trend_A": -1.04,
-      "li_upper_95_A": 0.38,
+      "li_upper_95_A": 0.39,
       "weak_field_stars_above_1_mag": 7
     },
-    "other_stars_measured": 1041,
+    "other_stars_selected": 1041,
+    "other_stars_with_all_lines": 1011,
     "comparison": {
       "field": {
         "stars": 291,
         "na_A": 4.19,
         "na_scatter_A": 0.37,
         "na_as_weak_as_target": 8,
+        "na_as_weak_within_error": [
+          5,
+          19
+        ],
         "li_A": 0.01,
         "li_scatter_A": 0.15,
         "li_above_target": 51,
@@ -104,6 +109,10 @@
         "na_A": 4.22,
         "na_scatter_A": 0.38,
         "na_as_weak_as_target": 1,
+        "na_as_weak_within_error": [
+          0,
+          11
+        ],
         "li_A": 0.0,
         "li_scatter_A": 0.15,
         "li_above_target": 44,
@@ -116,6 +125,10 @@
         "na_A": 4.15,
         "na_scatter_A": 0.32,
         "na_as_weak_as_target": 3,
+        "na_as_weak_within_error": [
+          0,
+          13
+        ],
         "li_A": 0.03,
         "li_scatter_A": 0.12,
         "li_above_target": 32,
@@ -128,6 +141,10 @@
         "na_A": 3.82,
         "na_scatter_A": 0.73,
         "na_as_weak_as_target": 7,
+        "na_as_weak_within_error": [
+          4,
+          15
+        ],
         "li_A": 0.02,
         "li_scatter_A": 0.11,
         "li_above_target": 13,
@@ -140,6 +157,10 @@
         "na_A": 2.49,
         "na_scatter_A": 0.32,
         "na_as_weak_as_target": 43,
+        "na_as_weak_within_error": [
+          37,
+          45
+        ],
         "li_A": 0.5,
         "li_scatter_A": 0.25,
         "li_above_target": 31,
@@ -152,6 +173,10 @@
         "na_A": 2.62,
         "na_scatter_A": 0.44,
         "na_as_weak_as_target": 16,
+        "na_as_weak_within_error": [
+          10,
+          16
+        ],
         "li_A": 0.19,
         "li_scatter_A": 0.33,
         "li_above_target": 9,
@@ -164,6 +189,10 @@
         "na_A": 3.49,
         "na_scatter_A": 0.57,
         "na_as_weak_as_target": 5,
+        "na_as_weak_within_error": [
+          0,
+          9
+        ],
         "li_A": 0.06,
         "li_scatter_A": 0.12,
         "li_above_target": 7,
@@ -176,6 +205,10 @@
         "na_A": 3.38,
         "na_scatter_A": 0.38,
         "na_as_weak_as_target": 5,
+        "na_as_weak_within_error": [
+          0,
+          9
+        ],
         "li_A": 0.06,
         "li_scatter_A": 0.1,
         "li_above_target": 5,
@@ -188,6 +221,10 @@
         "na_A": 3.46,
         "na_scatter_A": 0.3,
         "na_as_weak_as_target": 5,
+        "na_as_weak_within_error": [
+          0,
+          6
+        ],
         "li_A": 0.06,
         "li_scatter_A": 0.11,
         "li_above_target": 4,
@@ -232,23 +269,37 @@
     },
     "TIC_199547573": {
       "velocities_kms": [
-        -8.02,
-        -7.53
+        [
+          -8.02,
+          -10.64
+        ],
+        [
+          -7.53,
+          -7.53
+        ]
       ],
       "largest_change_kms": 3.1,
       "line_components": [
         1,
         1
       ],
+      "rv_suspect": [
+        true,
+        false
+      ],
       "limits": [
         {
           "period_d": 2.643446,
           "phases": [
             0.232,
-            0.611
+            0.612
           ],
-          "max_amplitude_kms": 1.9,
-          "max_companion_MJup": 7.0
+          "max_companion_MJup": {
+            "0": 7.0,
+            "0.05": 7.8,
+            "0.1": 9.0,
+            "0.15": 10.8
+          }
         },
         {
           "period_d": 5.286892,
@@ -256,8 +307,12 @@
             0.616,
             0.806
           ],
-          "max_amplitude_kms": 11.32,
-          "max_companion_MJup": 57.1
+          "max_companion_MJup": {
+            "0": 57.3,
+            "0.05": 86.9,
+            "0.1": 193.0,
+            "0.15": null
+          }
         }
       ]
     }

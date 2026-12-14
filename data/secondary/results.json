@@ -1469,9 +1469,16 @@
   },
   "centroid_weighted_nfpp": {
     "TIC_375035131": {
-      "least_delta_chi2": 44.85,
+      "least_delta_chi2": {
+        "375035134": 46.91,
+        "375035130": 44.85,
+        "375035137": 65.54,
+        "737169488": 93.65,
+        "375035144": 86.99
+      },
       "runs": 46,
-      "nfpp_below": 1.83e-10
+      "nfpp_below": 1.83e-10,
+      "error_factor_for_nfpp_0p1_percent": 1.8
     },
     "TIC_199547573": {
       "delta_chi2": {

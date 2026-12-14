@@ -5,6 +5,7 @@ python sdss_lines.py measure SAMPLE.csv SPECTRA OUTPUT
 
 STARS and VISITS are the answers to the two queries in data/external/README.md. SEQUENCE is the Pecaut &
 Mamajek dwarf sequence (columns Bp-Rp and M_G). SPECTRA holds the single-visit "lite" files listed in SAMPLE.
+The archived data/external/sdss_lines.csv also works as SAMPLE. It fixes the random draw of the field stars.
 """
 
 import sys
@@ -24,14 +25,16 @@ GROUPS = {"LCC": "LCC", "UCL": "UCL", "UCRA": "UCL", "ABDMG": "100-200", "CARN":
           **dict.fromkeys(("CAR", "COL", "THA", "IC2602", "PL8", "OCT"), "30-60")}
 
 
-def equivalent_width(wave, flux, error, name):
-    """Absorption strength in Angstrom (and its error) below a straight line between the side windows."""
+def equivalent_width(wave, flux, name):
+    """Absorption strength in Angstrom below a straight line between two side windows. One spectrum per row."""
     (low, high), sides = LINES[name]
-    parts = [(wave > a) & (wave < b) & np.isfinite(flux) for a, b in sides]
+    flux = np.atleast_2d(flux)
+    parts = [(wave > a) & (wave < b) & np.isfinite(flux[0]) for a, b in sides]
     line = (wave > low) & (wave < high)
-    level = np.interp(wave[line], [wave[k].mean() for k in parts], [np.median(flux[k]) for k in parts])
-    step = np.gradient(wave)[line]
-    return ((1 - flux[line] / level) * step).sum(), np.sqrt(((error[line] / level * step) ** 2).sum())
+    (blue, red), (first, last) = (wave[k].mean() for k in parts), (np.median(flux[:, k], axis=1)[:, None] for k in parts)
+    level = first + (last - first) * (wave[line] - blue) / (red - blue)
+    width = ((1 - flux[:, line] / level) * np.gradient(wave)[line]).sum(axis=1)
+    return width if len(width) > 1 else float(width[0])
 
 
 def select(stars, visits, sequence, output):
@@ -76,21 +79,37 @@ def select(stars, visits, sequence, output):
 
 
 def load(path, velocity):
+    """Flux and error on GRID, and a function that returns noisy copies of the spectrum."""
     from astropy.io import fits
 
     d = fits.getdata(path, 1)
     wave, keep = 10 ** d["LOGLAM"].astype(float) / (1 + velocity / LIGHT), d["IVAR"] > 0
-    flux = np.interp(GRID, wave[keep], d["FLUX"][keep].astype(float))
-    flux[np.interp(GRID, wave, keep.astype(float)) < 0.99] = np.nan
-    return flux, np.interp(GRID, wave[keep], 1 / np.sqrt(d["IVAR"][keep].astype(float)))
+    gap = np.interp(GRID, wave, keep.astype(float)) < 0.99
+    wave, flux, error = wave[keep], d["FLUX"][keep].astype(float), 1 / np.sqrt(d["IVAR"][keep].astype(float))
+    right = np.clip(np.searchsorted(wave, GRID), 1, len(wave) - 1)
+    share = (GRID - wave[right - 1]) / (wave[right] - wave[right - 1])
+
+    def resample(pixels):
+        out = pixels[..., right - 1] * (1 - share) + pixels[..., right] * share
+        out[..., gap] = np.nan
+        return out
+
+    def copies(number, seed):
+        # Independent pixel noise passes through the resampling and the two continuum medians.
+        noise = np.random.default_rng(seed).standard_normal((number, len(flux)), dtype=np.float32)
+        return resample(flux + error * noise)
+
+    return resample(flux), np.interp(GRID, wave, error), copies
 
 
 def measure(sample, folder, output):
     """Measure all stars. Lithium uses the ratio to the median field star of the same colour."""
     import pandas as pd
 
+    Path(output).mkdir(parents=True, exist_ok=True)
     s = pd.read_csv(sample)
-    flux, error = map(np.array, zip(*(load(Path(folder) / r.spec_file, r.rv_kms) for r in s.itertuples())))
+    flux, error, copies = zip(*(load(Path(folder) / r.spec_file, r.rv_kms) for r in s.itertuples()))
+    flux, error = np.array(flux), np.array(error)
     region = (GRID > 6685) & (GRID < 6717)
     level = np.nanmedian(flux[:, region], axis=1)[:, None]
     flux, error = flux / level, error / level
@@ -99,10 +118,10 @@ def measure(sample, folder, output):
         use = field & (np.abs(colour - colour[k]) < 0.06)
         use[k] = False
         template = np.nanmedian(flux[use], axis=0)
-        row = []
+        row, noisy = [], copies[k](20000 if s["sample"][k] == "target" else 400, int(s.sdss_id[k]))
         for name in LINES:
             scale = template if name == "li" else 1
-            row += equivalent_width(GRID, flux[k] / scale, error[k] / scale, name)
+            row += equivalent_width(GRID, flux[k] / scale, name), equivalent_width(GRID, noisy / scale, name).std()
         rows.append(row)
         if s["sample"][k] == "target":
             young = (s["sample"] == "LCC").to_numpy() & (np.abs(colour - colour[k]) < 0.1)

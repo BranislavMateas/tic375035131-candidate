@@ -81,7 +81,8 @@
         "e_v_rel": 0.1657402,
         "xcorr_v_rad": -10.63738,
         "xcorr_e_v_rel": 0.09443952,
-        "n_components": 1.0
+        "n_components": 1.0,
+        "spectrum_flags": 1048576
       },
       {
         "sdss_id": "62435151",
@@ -97,7 +98,8 @@
         "e_v_rel": 0.0536107,
         "xcorr_v_rad": -7.532545,
         "xcorr_e_v_rel": 0.01808353,
-        "n_components": 1.0
+        "n_components": 1.0,
+        "spectrum_flags": 0
       }
     ]
   }

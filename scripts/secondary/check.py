@@ -379,14 +379,21 @@ def primary_snr():
 
 def weighted_by_centroids():
     """Multiply each TRICERATOPS neighbour probability by its centroid likelihood exp(-chi2 difference / 2)."""
-    # TIC 375035131. Use the smallest difference of any neighbour in any centroid model for all of them.
+    # TIC 375035131. Each neighbour that can produce the dip gets its smallest difference in any centroid model.
     models = read(ARCHIVE / "pix/centroid_sensitivity.csv")
-    names = [k for k in models[0] if k.endswith(" dchi2")]
-    least = min(float(r[k]) for r in models for k in names)
-    runs = [json.loads(p.read_text()) for p in sorted((ARCHIVE / "pix/tric").glob("run_*.json"))]
-    nfpp = [r["NFPP"] for r in runs]
-    nfpp += [float(r["NFPP"]) for r in read(ARCHIVE / "pix/tric/runs_summary.csv")]
-    bound = max(n * np.exp(-least / 2) / (1 - n + n * np.exp(-least / 2)) for n in nfpp)
+    least = {k.split()[1]: min(float(r[k]) for r in models) for k in models[0] if k.endswith(" dchi2")}
+    weight = {k: np.exp(-v / 2) for k, v in least.items()}
+    shares = {"N134": weight["375035134"], "N130": weight["375035130"], "N137": weight["375035137"],
+              "Nother": max(weight["737169488"], weight["375035144"])}
+    runs = [(float(r["NFPP"]), sum(float(r[k]) * w for k, w in shares.items()))
+            for r in read(ARCHIVE / "pix/tric/runs_summary.csv")]
+    # The later runs store only the sum over all neighbours. The largest weight then gives an upper limit.
+    nfpp = [json.loads(p.read_text())["NFPP"] for p in sorted((ARCHIVE / "pix/tric").glob("run_*.json"))]
+    runs += [(n, n * max(weight.values())) for n in nfpp]
+    bound = max(near / (1 - n + near) for n, near in runs)
+    # Errors larger by a factor f divide every difference by f^2. Find f for an NFPP of 0.1% in the worst run.
+    worst = max(n for n, _ in runs)
+    factor = np.sqrt(min(least.values()) / (2 * np.log(worst / (1 - worst) / 0.001)))
     # TIC 199547573. Weight each star by its own difference under three assumptions about the depth.
     scene = json.loads((DATA / "field/scene.json").read_text())
     gaia = {r["ID"]: str(r["GAIA"]) for r in scene if r["disposition"] != "DUPLICATE"}
@@ -403,7 +410,8 @@ def weighted_by_centroids():
             trials.append((1 - sum(own[k] for k in ("TP", "PTP", "DTP")) / total, near / total))
         fpp, share = np.mean(trials, axis=0)
         other[label] = dict(fpp=round(fpp, 6), nfpp=float(f"{share:.3g}"))
-    return {"TIC_375035131": dict(least_delta_chi2=round(least, 2), runs=len(nfpp), nfpp_below=float(f"{bound:.3g}")),
+    return {"TIC_375035131": dict(least_delta_chi2={k: round(v, 2) for k, v in least.items()}, runs=len(runs),
+                                  nfpp_below=float(f"{bound:.3g}"), error_factor_for_nfpp_0p1_percent=round(float(factor), 2)),
             "TIC_199547573": other}
 
 

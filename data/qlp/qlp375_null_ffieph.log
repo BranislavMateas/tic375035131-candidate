@@ -5,3 +5,4 @@ S56-69: depth 1228 +- 265 ppm (white 4.6σ); re-detrended null n=266 mean -31 st
 S87-98: depth 1212 +- 204 ppm (white 5.9σ); re-detrended null n=266 mean -84 std 318 max 606 ppm -> 3.8σ_emp (no mean subtraction), 4.1σ_emp (mean-subtracted), p=(k+1)/(n+1)=0.0037; depth +- emp err: 1212 +- 318
 odd 919 +- 157 (white)
 even 1413 +- 165 (white)
+odd - even: -493 +- 228 ppm (white); re-detrended null n=266 mean -9 std 478 ppm -> -1.01σ_emp (mean-subtracted); 91 of 266 as far from the mean

@@ -185,12 +185,16 @@ if __name__ == '__main__':
     fp = f'{OUT}/post_2min_{method}_all_null_ng.npz'   # conditional (b < 1 - k) posterior: the converged one
     pz = np.load(fp if os.path.exists(fp) else f'{OUT}/post_2min_{method}_all_null.npz')
     X = np.vstack([pz['k'], pz['b'], pz['rho'], pz['q1'], pz['q2']]).T
-    fig = corner.corner(X, labels=[r'$k=R_p/R_\star$', r'$b$', r'$\rho_\star$ [g cm$^{-3}$]', r'$q_1$', r'$q_2$'],
-                        quantiles=[0.16, 0.5, 0.84], show_titles=False, bins=40, smooth=1.0,
-                        label_kwargs=dict(fontsize=8), hist_kwargs=dict(lw=0.8), color=C_DATA,
+    # Drawn at its printed size, so that the labels stay legible in one column.
+    plt.rcParams['lines.linewidth'] = 0.7
+    fig = corner.corner(X, labels=[r'$R_p/R_\star$', r'$b$', r'$\rho_\star$ [g cm$^{-3}$]', r'$q_1$', r'$q_2$'],
+                        quantiles=[0.16, 0.5, 0.84], show_titles=False, bins=40, smooth=1.0, max_n_ticks=3,
+                        labelpad=0.22, label_kwargs=dict(fontsize=7.5), hist_kwargs=dict(lw=0.8),
+                        contour_kwargs=dict(linewidths=0.6), data_kwargs=dict(ms=1.2), color=C_DATA,
                         range=[(np.percentile(X[:, 0], 0.2), np.percentile(X[:, 0], 99.8)), (0, 1.0),
                                (0, np.percentile(X[:, 2], 99.5)), (0, 1), (0, 0.4)])
-    fig.set_size_inches(3.4 * 1.6, 3.4 * 1.6)
-    for a_ in fig.axes: a_.tick_params(labelsize=6.5)
+    fig.set_size_inches(3.4, 3.4)
+    fig.subplots_adjust(left=0.135, bottom=0.135, right=0.99, top=0.99)
+    for a_ in fig.axes: a_.tick_params(labelsize=6)
     fig.savefig(f'{FIG}/fig_corner.pdf'); plt.close(fig)
     print('figures written')

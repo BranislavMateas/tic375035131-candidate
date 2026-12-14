@@ -98,7 +98,7 @@ primary all sectors: odd 1107 ± 106 (white), even 1075 ± 105 → odd − even 
 S87–98: −175 ± 758 ppm (−0.2σ); S1–69: +97 ± 287 (0.3σ). bw05: −262 ± 388 (−0.6σ). **gp: +769 ± 363 (2.6σ, p = 0.003)**.
 The three detrendings disagree on odd/even by more than their quoted errors (odd and even transits sample rotation
 phases ≈ 0.54 cycles apart because 2P ≈ 8.54 P_rot), so the odd/even test is limited by detrending systematics; the
-primary detrending shows no odd/even difference, the GP shows a 2.6σ one. Report both.
+primary detrending shows no odd/even difference, the GP shows a 2.6σ one. Report both. QLP gives −493 ± 228 ppm with white errors. The same contrast at its 266 shifted phases scatters by 478 ppm ([log](../qlp/qlp375_null_ffieph.log)), so it is an ordinary fluctuation (−1.0σ).
 
 **Secondary eclipse** (circular orbit, box of the same duration at φ = 0.5): 16 ± 74 ppm (white), ±134 ppm with the null
 scaling → no detection; 2σ upper limit ≈ 290 ppm. Max over 0.45 ≤ φ ≤ 0.55: 246 ppm (φ = 0.548).
@@ -126,7 +126,7 @@ integrated over the 30-min (S1–13) / 10-min (S27–69) exposures; errors infla
 the transit shape was fixed from the batman fit to the 2-min **S1–69** data (`fit_2min_pw_bw03_S1-69_null.json`).
 That posterior is bimodal (see §4 caveat), so two templates were used: (a) its highest-scoring stored grazing sample (a
 V-shaped solution: k = 0.162, b = 1.11, T14 = 3.33 h, depth 1446 ppm) and (b) its best non-grazing sample (k = 0.0326,
-b = 0.63, T14 = 2.32 h, depth 1135 ppm); the two stored samples differ by 0.27 in log posterior. The separately optimized non-grazing mode leads by 0.59. The historical filename suffix `_map` identifies the highest-scoring stored draw, which happens to be grazing in this chain. Figure 4b selects each geometry explicitly.
+b = 0.63, T14 = 2.32 h, depth 1135 ppm); the two stored samples differ by 0.27 in log posterior. The separately optimized non-grazing mode leads by 0.59. The historical filename suffix `_map` identifies the highest-scoring stored draw, which happens to be grazing in this chain. Figure 5b selects each geometry explicitly.
 
 | test (S87–98) | template (a) grazing | template (b) non-grazing |
 |---|---|---|
