@@ -7,13 +7,11 @@ authors:
     given-names: "Branislav"
     affiliation: "Masaryk University"
     orcid: "https://orcid.org/0009-0007-4713-3811"
-version: "2.1"
+version: "1.0"
 date-released: 2026-12-14
 repository-code: "https://github.com/BranislavMateas/tic375035131-candidate"
-url: "https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v2.1"
-license:
-  - MIT
-  - CC-BY-4.0
+url: "https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v1.0"
+license: MIT
 keywords:
   - TESS
   - transits

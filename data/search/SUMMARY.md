@@ -251,7 +251,7 @@ Rp ≈ 1.27 ± 0.13 R⊕ for 350 ± 40 ppm (no LD correction).
 
 The period uncertainties and durations in this table come from the original analysis.
 
-The [v2.1 source tests](../secondary/README.md) update this initial assessment. The TIC 199547573 centroid model favours the target, but a separate photometry and imaging calculation gives substantial probability to nearby stars. The original brightness screen above ignored aperture losses. Seven of the eight neighbours remain plausible under the median throughput test. This is a lower-confidence candidate. TIC 382098683 remains unclassified given the unexplained difference-image feature and weak recurrence.
+The [updated source tests](../secondary/README.md) update this initial assessment. The TIC 199547573 centroid model favours the target, but a separate photometry and imaging calculation gives substantial probability to nearby stars. The original brightness screen above ignored aperture losses. Seven of the eight neighbours remain plausible under the median throughput test. This is a lower-confidence candidate. TIC 382098683 remains unclassified given the unexplained difference-image feature and weak recurrence.
 
 ## 4. Prior-knowledge re-check (2026-12-10)
 

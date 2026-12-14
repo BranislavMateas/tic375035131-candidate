@@ -1,4 +1,4 @@
-# Additional TESS signals in v2.1
+# Additional TESS signals
 
 The [offline calculation](../../scripts/secondary/check.py) reads the archived sector depths, comparison windows, centroid fits and model probabilities. Run from the repository root with the [main dependencies](../../requirements.txt).
 
