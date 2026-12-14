@@ -9,6 +9,7 @@
    planet is fitted with the same code for comparison, with limb darkening fixed for both.
 
 usage: alt_models.py <output.json>      (needs lc_2min_pw_bw03_ffionly.npz, signif_2min_pw_bw03_ffionly.json)
+       alt_models.py --binary-checks <output.json>   (fixed timing or fixed pair light fractions only)
 """
 import sys
 from common import *
@@ -76,7 +77,7 @@ def blocked(z, p, u1, u2):
     return (np.arccos(np.clip(c, -1, 1)) * I).sum(1) / (np.pi * I.sum())
 
 
-def binary(Pb0=None):
+def binary(checks_only=False):
     t, r, sig, P0, T0ref = load_subset('all')
     u1, u2, _ = claret_prior(); w = 1 / sig ** 2
     n = np.round((t - T0ref) / P0)
@@ -97,11 +98,16 @@ def binary(Pb0=None):
 
     aR_of = lambda rho, Porb, nstar: (G_CGS * nstar * rho * (Porb * 86400) ** 2 / (3 * np.pi)) ** (1 / 3)
 
-    def chi_eb(x, full=False):
+    def chi_eb(x, full=False, fraction=None):
         dP, dT, b, lr = x; rho = 10 ** lr
         if not (0 <= b < 2 and 0.5 < rho < 50 and abs(dP) < 1e-4 and abs(dT) < 0.02): return 1e30
         s = shape(aR_of(rho, 2 * (P0 + dP), 2), b, 1.0, 2 * (P0 + dP)) / 2              # share of the pair's light
-        c, A, f0 = linear(np.interp(np.abs(t - T0ref - dT - n * (P0 + dP)), tg, s), True)
+        m = np.interp(np.abs(t - T0ref - dT - n * (P0 + dP)), tg, s)
+        if fraction is None:
+            c, A, f0 = linear(m, True)
+        else:
+            c, _, f0 = linear(fraction * m, False)
+            A = fraction
         return dict(chi2=c, light_fraction=A, f0=f0, b=b, rho=rho, P_bin=2 * (P0 + dP), T0=T0ref + dT,
                     mid_depth_ppm=1e6 * A * s[0], duration_h=48 * tg[s > 0].max()) if full else c
 
@@ -122,6 +128,24 @@ def binary(Pb0=None):
 
     const = np.sum(w * (r - np.sum(w * r) / np.sum(w)) ** 2)
     dT0 = [3e-5, 3.5e-3]
+    if checks_only:
+        # Does the long eclipse require the earlier midpoint of the free binary fit?
+        free = json.loads((ROOT / "data/fit/alt_models.json").read_text())["binary"]["equal_binary"]
+        nominal = [3.9620626 - P0, 2560.94480 - T0ref, free["b"], np.log10(free["rho"])]
+        checks = {"table4_timing": chi_eb(nominal, full=True)}
+        # Illustrative slices through the degeneracy between dilution and grazing geometry.
+        # Include the lower density boundary as a starting point for each fraction.
+        for fraction, impact in ((0.1, 1.8), (1.0, 1.95)):
+            def at_fraction(x, full=False):
+                if not 2 <= 10 ** x[3] <= 12:
+                    return 1e30
+                return chi_eb(x, full, fraction)
+
+            checks[f"fraction_{fraction}"] = best(at_fraction, [
+                dT0 + [impact, np.log10(rho)] for rho in (2., 2.6, 5.6)
+            ])
+        return checks
+
     out = dict(chi2_constant=const, n_points=int(len(t)),
                planet_nongrazing=best(chi_pl, [dT0 + [b, lr, 0.033] for b in (0.1, 0.5, 0.8) for lr in (0.0, 0.4)]),
                equal_binary=best(chi_eb, [dT0 + [b, lr] for b in (0.2, 0.6, 1.0, 1.4) for lr in (0.4, 0.75, 1.2)]))
@@ -132,6 +156,9 @@ def binary(Pb0=None):
 
 
 if __name__ == '__main__':
+    if sys.argv[1] == '--binary-checks':
+        save_json(binary(checks_only=True), sys.argv[2])
+        sys.exit()
     res = dict(binary=binary(), grazing_all=grazing('all'), **{'grazing_S1-69': grazing('S1-69')})
     for k in ('grazing_all', 'grazing_S1-69'): print(k, 'delta lnp', res[k]['delta_lnp_nongrazing_minus_grazing'])
     save_json(res, sys.argv[1])

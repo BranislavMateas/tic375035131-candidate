@@ -92,7 +92,7 @@ print(f'\nSectors with P within 5% of median: {good.sum()}/{len(df)}')
 print(f'P_rot median {np.median(Pw[good]):.5f} d; mean {Pw[good].mean():.5f}; std {Pw[good].std(ddof=1):.5f}; '
       f'weighted mean {np.average(Pw[good], weights=1/df.sigP_hwhm[good]**2):.5f}')
 for lab, sel in [('2018-19 (S1-13)', df.sector <= 13), ('2020-21 (S27-39)', (df.sector >= 27) & (df.sector <= 39)),
-                 ('2023 (S62-69)', (df.sector >= 62) & (df.sector <= 69)), ('2025 (S87-98)', df.sector >= 87)]:
+                 ('2023 (S62-69)', (df.sector >= 62) & (df.sector <= 69)), ('2024-26 (S87-98)', df.sector >= 87)]:
     s = df[sel & good]; Ps = np.where(s.half_flag, 2*s.P_rot, s.P_rot)
     print(f'{lab}: N={len(s)} P_med={np.median(Ps):.5f} P_std={np.std(Ps, ddof=1):.5f} A1 med={s.semi_amp_1harm.median()*100:.2f}% '
           f'range {s.semi_amp_1harm.min()*100:.2f}-{s.semi_amp_1harm.max()*100:.2f}% half-ptp med={s.half_ptp_model.median()*100:.2f}%')

@@ -14,12 +14,12 @@ Ephemeris used throughout (unless stated): P = 3.962060 d, T0 = 2291.52385 BTJD,
 | TIC 375035130 (19.5″) as source | predicted (+5.8, −3.8) mas; χ² = 165.4/82 (p = 1.4e−7, 5.3σ); Δχ² = +88.5 |
 | TIC 375035137 (45.5″) as source | predicted (+4.2, +3.6) mas; χ² = 179.9/82 (p = 2.7e−9, 5.9σ); Δχ² = +103.0 |
 | All other Gaia DR3 sources < 90″ (22) | Δχ² ≥ 84 (absolute ≥ 5.0σ); 20 of 22 also cannot produce the depth even if 100 % eclipsed |
-| Robustness range (PSF model, depth ±25 %, model systematics) | Δχ² ≥ 44.8 for every named neighbour in every variant (absolute 3.0–10.8σ) |
+| Sensitivity to profile, depth and model uncertainty | Minimum Δχ² of 44.8 across eight initial tests, 28.5 and 27.6 in two combined tests |
 | Source location from centroids (free point source) | best (+1.0″, 0.0″); 99.73 % region within 6.3″ of the target |
 | Stacked FFI difference image (32 sectors, S1–S69) | peak SNR 7.4 at (+2″, −2″) (4″ bins); SNR-weighted centroid (+3.4 ± 2.1″, +0.3 ± 1.8″) |
 | Joint PRF fit of per-sector difference images | source at (+0.75 ± 1.68″, +0.75 ± 1.70″), 1.1″ from target; Δχ²(target) = 0.43 |
 | Difference-image exclusion of neighbours (2 dof) | 375035134: Δχ² = 59.5 (7.4σ); 375035130: 63.1 (7.6σ); 375035137: 85.3 (9.0σ) |
-| TRICERATOPS FPP / NFPP (adopted setup, 10 seeds, N = 10⁶) | FPP = 0.25 ± 0.03, NFPP = 0.22 ± 0.02; **setup-dependent**: 0.08–0.27 / 0.07–0.24 over all 16 runs |
+| TRICERATOPS FPP / NFPP (white errors, 10 seeds, N = 10⁶) | FPP = 0.25 ± 0.03, NFPP = 0.22 ± 0.02; **setup-dependent**: 0.08–0.27 / 0.07–0.24 over all 16 runs |
 | TRICERATOPS FPP conditional on excluding all nearby-star scenarios | 0.036 ± 0.010 (adopted); 0.019–0.052 over all runs; dominated by STP (planet around an unresolved bound companion) |
 
 **Correction of an earlier claim.** The earlier CTOI note stated that the 18″ neighbour would produce a ~16 mas shift
@@ -49,7 +49,7 @@ PRF scene prediction to 0.04 px rms). Full 2×2 covariance propagated. Inverse-c
 - Empirical check: the weighted mean at 169 phase offsets has std 0.88 (RA) and 0.93 mas (Dec), i.e. the adopted errors
   may be ~4–7 % too small; inflating them accordingly lowers all Δχ² below by ≤ 13 %.
 - Median single-sector 1σ: 5.6 mas (RA), 6.0 mas (Dec).
-- Distance of the mean from zero: χ² = 5.2 (2 dof, p = 0.07); from the target prediction: 0.7σ.
+- Distance of the mean from zero: χ² = 5.4 (2 dof, p = 0.07); from the target prediction: 0.7σ.
 
 **Depth used for predictions.** In-window PDCSAP depth with the same estimator (all 41 sectors):
 **1145 ± 86 ppm** (white error). NB: the 41 per-sector in-window depths scatter with χ² = 138 for 40 dof about this mean,
@@ -84,11 +84,8 @@ two fully specified hypotheses; the absolute p-value is the conservative stand-a
 - PRF baseline 89.6 / 88.5 / 103.0; depth ×0.75: 59.9 / 52.8 / 67.6; ×1.25: 124 / 133 / 145;
 - + 0.07 px per-sector model systematic in (c_j,ap − c_ap): 84.6 / 83.8 / 97.6; depth ×0.75 and that systematic: 57.9 / 51.2 / 65.5;
 - Gaussian PSF (pixel-integrated) σ = 0.6 / 0.7 / 0.8 px: 107 / 94 / 226; 73 / 66 / 189; 47 / 45 / 152.
-- The two fainter stars that could also produce the dip, TIC 737169488 (38″) and TIC 375035144 (62″), give 179 / 143 for the baseline and at least 93.7 / 87.0 in all variants.
-- Most pessimistic case (Gaussian σ = 0.8 px): absolute 3.1σ / 3.0σ / 8.1σ. But a σ = 0.8 px Gaussian reproduces the observed
-  out-of-transit centroids worse (0.07 px rms) than the PRF (0.04 px) or σ = 0.6 px (0.04 px).
-→ **Robust statement: each named neighbour is disfavoured relative to the target by Δχ² ≥ 44.8 in all variants (≥ 84 for the
-baseline); the stand-alone rejection is ≥ 5σ for the baseline and ≥ 3σ in the most pessimistic variant.**
+- The two fainter feasible stars, TIC 737169488 (38″) and TIC 375035144 (62″), give 179 / 143 for the baseline and minima of 93.7 / 87.0 across the eight initial tests.
+- The broad Gaussian (σ = 0.8 px) fits the out-of-transit centroids less well than the PRF (0.069 versus 0.036 px rms). Combining this Gaussian with 75% depth gives Δχ² = 33.0 / 28.5 / 98.0. Adding the 0.07 px uncertainty gives 32.0 / 27.6 / 94.9. TIC 375035130 has the smallest absolute rejection in both tests (2.10σ and 1.89σ, compared with at least 3.02σ across the first eight). The target fits better in every test.
 
 **Source location** (`centroid_locmap.py`): a point source at arbitrary sky offset (no brightness constraint), same data:
 χ²_min = 76.4 at (+1.0″, 0.0″); Δχ² at the target = 0.50; 68.3 / 95.4 / 99.73 % regions lie within **3.5″ / 5.0″ / 6.3″** of
@@ -123,41 +120,27 @@ which alone produced a spurious SNR ≈ 5 feature at (−55″, −80″) in the
 sums to −2.0σ). Nothing else exceeds the rule. All numbers below are for the masked stack; the unmasked values are given
 where they differ.
 
-**Results.**
-- Peak SNR **7.4** at (+2″, −2″) (bin centre, 4″ bins; 3″ from the target). Map value in the target bin 344 ppm of target
+**Results** (with Gaia DR3 proper motion propagated from J2016.0 to each sector mid-epoch: each sector's stacked map and the free sky offset in the joint PRF fit co-move with the target's proper motion, while each named neighbour is propagated with its own proper motion):
+- Peak SNR **7.3** at (+2″, −2″) (bin centre, 4″ bins; 3″ from the target). Map value in the target bin 347 ppm of target
   flux (SNR 6.4; the central pixel holds ~34 % of the PRF, so this corresponds to a ~1000 ppm total dip).
-- SNR-weighted centroid (bins with SNR > 0 within 42″ = 2 px of the peak): **(+3.4″, +0.3″) ± (2.1″, 1.8″)** (bootstrap over
-  sectors, 500 resamples, fixed region), offset 3.4″ ≈ 1.7σ from the target. This is a crude statistic (positive noise
+- SNR-weighted centroid (bins with SNR > 0 within 42″ = 2 px of the peak): **(+3.3″, +0.2″) ± (2.1″, 1.8″)** (bootstrap over
+  sectors, 500 resamples, fixed region), offset 3.3″ ≈ 1.7σ from the target. This is a crude statistic (positive noise
   in the region pulls it); prefer the PRF fit below.
 - Bootstrap of the peak location: within 6″ of the target in 81 % of resamples, within 20″ in 94 % (unmasked: 54 % / 61 %,
-  because of the S29 artefact). Highest SNR more than 30″ from the target: 4.3 (at (+30″, −26″)); most negative −3.4.
-- **Joint PRF fit** (single point source, free sky position + amplitude, all 32 sectors × 121 pixels, per-pixel null noise,
-  errors scaled by χ²_red = 1.126): position **(+0.75″, +0.75″), σ = (1.68″, 1.70″), corr 0.19** → 1.1″ from the target;
-  Δχ²(target position) = 0.43; amplitude 1285 ± 134 ppm of the target flux (on-target interpretation = depth; cf. 1145 ±
-  86 ppm in-window PDCSAP depth). Signal vs no-signal Δχ² = 103.7.
-  Source fixed at a neighbour's position (amplitude free; Δχ² relative to the best fit, 2 dof): TIC 375035134 Δχ² = 59.5
-  (7.4σ), TIC 375035130 Δχ² = 63.1 (7.6σ), TIC 375035137 Δχ² = 85.3 (9.0σ). (The best-fit amplitudes at those positions,
-  708 / 498 / 426 ppm of the target flux, are just what a misplaced PRF can absorb of the on-target signal; they are not
-  the eclipse depths those stars would need.) Unmasked stack: 52.0 / 55.4 / 74.1, same best position.
+  because of the S29 artefact). Highest SNR more than 30″ from the target: 4.3 (at (+30″, −26″)); most negative −3.5.
+- **Joint PRF fit** (single point source, free sky position relative to the target's epoch position + amplitude, all 32 sectors × 121 pixels, per-pixel null noise,
+  errors scaled by χ²_red = 1.126): position **(+0.75″, +0.50″), σ = (1.69″, 1.70″), corr 0.20** → 0.90″ from the target;
+  Δχ²(target position) = 0.33; amplitude 1285 ± 134 ppm of the target flux (on-target interpretation = depth; cf. 1145 ±
+  86 ppm in-window PDCSAP depth). Signal vs no-signal Δχ² = 103.6.
+  Source fixed at a neighbour's epoch-propagated position (amplitude free; Δχ² relative to the best fit, 2 dof): TIC 375035134 Δχ² = 59.5
+  (7.4σ), TIC 375035130 Δχ² = 63.0 (7.6σ), TIC 375035137 Δχ² = 85.2 (9.0σ). (The best-fit amplitudes at those positions,
+  706 / 497 / 426 ppm of the target flux, are just what a misplaced PRF can absorb of the on-target signal; they are not
+  the eclipse depths those stars would need.) Without proper-motion propagation (fixed J2016.0 coordinates) the best position was (+0.75″, +0.75″) and the three neighbour Δχ² were 59.5 / 63.1 / 85.3 (unmasked stack: 52.0 / 55.4 / 74.1).
 - Caveat: PRF model errors are not propagated into the difference-image fit beyond the χ²_red scaling.
 
 ## 3. Figures
 
-- `paper/figures/fig_centroid.pdf` (single column; PNG preview `analysis/out/pix/fig_centroid.png`).
-  Caption draft: *In-transit minus out-of-transit flux-weighted centroid shift of TIC 375035131 in the sky frame, from 41
-  TESS 2-min sectors. Grey dots: individual sectors (median 1σ ≈ 5.6 mas in RA, 6.0 mas in Dec). Black cross and ellipses:
-  weighted mean with 1, 2 and 3σ regions (Δχ² = 2.30, 6.18, 11.83). Coloured markers: mean shifts predicted with the TESS
-  PRF scene model if the observed transit occurred on the target or on one of the three nearest TIC neighbours; grey
-  crosses: the same for the other Gaia DR3 sources within 90″ (most could not produce the depth even if fully eclipsed).
-  East is to the left.*
-- `paper/figures/fig_diffimg.pdf` (two panels, full width; PNG `analysis/out/pix/fig_diffimg_clip6.png`).
-  Caption draft: *Stacked sky-frame difference image of TIC 375035131 from 32 TESS FFI sectors (S1–S69). (a) Mean
-  out-of-transit minus in-transit flux in 4″ bins, in units of the target's total flux; each 21″ pixel is spread over the
-  bins it covers in each sector. (b) Signal-to-noise ratio of (a) (per-pixel noise from phase-shifted null windows;
-  neighbouring bins are strongly correlated). Circles: Gaia DR3 sources, sized by brightness; the target and the three
-  nearest TIC neighbours are labelled. Ellipses in (b): 1σ and 3σ position of the transit source from a joint PRF fit to
-  the per-sector difference images. The square shows one TESS pixel; north is up, east is left. One outlying edge pixel
-  in one sector was masked (see text).*
+The [centroid shifts](../../paper/figures/fig_centroid.pdf) compare the 41 two-minute sectors with predictions for different hosts. The [stacked difference image](../../paper/figures/fig_diffimg.pdf) uses 32 FFI sectors. North is up and east is left.
 
 ## 4. TRICERATOPS
 
@@ -225,11 +208,15 @@ setups).
 - MC scatter at N = 10⁶ is large (see table) because the marginal likelihoods are dominated by few high-likelihood draws;
   quote ranges, not single values. FPP < 0.015 / NFPP < 10⁻³ ("validated") is not reached in any run.
 
-The adopted NFPP of 0.218 exceeds the [Giacalone et al.](https://arxiv.org/pdf/2002.00691#page=18) threshold of 0.1 for a likely nearby false positive. The young-star sensitivity runs in the paper give lower NFPPs of 0.073 and 0.061, still above the validation threshold of 0.001. No model includes a joint localization likelihood.
+The white-error NFPP of 0.218 exceeds the [Giacalone et al.](https://arxiv.org/pdf/2002.00691#page=18) threshold of 0.1 for a likely nearby false positive. The young-star sensitivity runs in the paper give lower NFPPs of 0.073 and 0.061, still above the validation threshold of 0.001. No model includes a joint localization likelihood.
 
 Giacalone et al. (Section 4.1) also find the FPP alone unreliable for signals with SNR below 15. They define the SNR as the observed depth over the combined differential photometric precision (CDPP), times the square root of the number of transits. The [2-hour CDPP values](cdpp.csv) in the headers of the 41 SPOC light curves have a transit-weighted rms of 1,995 ppm. The box depth of 1,091 ppm over 225 transits then gives SNR 8.2, close to the depth over the empirical scatter (8.7). The default `estimate_cdpp` method of lightkurve 2.4.2 (68 cadences, last column) uses a 101-cadence filter. At two-minute cadence that window is 3.4 hours long and removes most of the noise on transit timescales. It returns 515 ppm for PDCSAP flux, which would give SNR 32. These are estimates with different noise conventions. Giacalone et al. use lightkurve values and the depth before the correction for crowding, so their limit of 15 does not transfer exactly to either number. The count of 225 uses the timing of Table 4. The FFI timing of Table 2 puts two more events inside the box (227). No cadence lacks a simple-aperture flux.
 
-**Centroid weighting (v2.1).** TRICERATOPS does not use the centroid measurements. The [offline check](../../scripts/secondary/check.py) multiplies each neighbour's probability by exp(−Δχ²/2). TRICERATOPS assigns an eclipse of at most 100% to [five neighbours](tric/stars.csv), and the [centroid models](centroid_sensitivity.csv) cover all of them. Each gets its smallest Δχ² in any of the eight models (46.9, 44.8, 65.5, 93.7 and 87.0). In the 16 runs that store the share of each star, the NFPP falls to about 10⁻¹¹ at most. For the 30 runs that store only the sum, the smallest Δχ² gives an upper limit of 2 × 10⁻¹⁰. The weighted FPP therefore equals the conditional FPP. This step assumes that the calibrated centroid errors are Gaussian. Larger errors weaken it: the NFPP stays below 0.1% in every run as long as they are underestimated by less than a factor of 1.8. With young-star parameters both values would then meet the limits of Giacalone et al. We do not claim validation, because those errors are nominal and the field-star binary priors do not fit this star.
+**Centroid weighting (v2.1).** The [offline check](../../scripts/secondary/check.py) bounds the reweighted NFPP. For each of the [five feasible stars](tric/stars.csv) we take the smallest Δχ² across the eight initial [centroid tests](centroid_sensitivity.csv). The minima (46.9, 44.8, 65.5, 93.7 and 87.0) need not come from the same model. Under Gaussian errors each yields a likelihood ratio exp(−Δχ²/2) relative to the target.
+
+The [16 earlier runs](tric/runs_summary.csv) store three individual shares plus a pool of two (Nother). We apply the larger ratio to the pool. The 30 later JSON summaries provide only total NFPP, so the largest ratio applies to the whole total. With raw NFPP n and weighted neighbour sum u the normalized bound is u/(1 − n + u). The largest value across the 46 runs is 1.83 × 10⁻¹⁰ in the eight initial tests. The weighted and conditional FPP agree at the quoted precision.
+
+A common error multiplier f divides Δχ² by f². The maximum bound reaches 0.1% at f = 1.801 in the initial tests. The broad Gaussian at 75% depth gives a bound of 6.44 × 10⁻⁷ at nominal errors and a crossing at 1.437. With the additional 0.07 px uncertainty these become 9.96 × 10⁻⁷ and 1.414. Crossing a bound does not establish that the actual NFPP exceeds the threshold. This sensitivity calculation reuses the measured depth and assumes Gaussian errors without jointly modelling photometry and position.
 
 **Gaia DR4 sensitivity test (v2.1).** The `run_gaia_*` files repeat the 15 young-star and TIC runs with [an approximate contrast curve](tric/gaia_dr4_contrast.csv). The curve is a monotonic envelope of the [digitised 50% recovery curve](../external/gaia_sensitivity.csv) for G = 13.5–15.5 in [Harrison et al.](https://arxiv.org/abs/2612.03779), rounded and capped at 4 mag. It describes the average DR4 source, uses G magnitudes as TESS magnitudes and is not a measurement of this star. Five seeds with one million draws give:
 
@@ -284,4 +271,4 @@ The [Gaia DR3 query](../../scripts/pix/gaia_query.py) returned [95 sources](gaia
 - Bryson, S. T., et al. 2013, PASP 125, 889 — centroid/difference-image source identification (Kepler).
 - Hippke, M., et al. 2019, AJ 158, 143 — wotan.
 - TESS PRF models: MAST `missions/tess/models/prf_fitsfiles` (start_s0001, start_s0004); `TESS_PRF` Python package
-  (K. J. Bell; PyPI `tess-prf` 0.1.3) — check for an ASCL/Zenodo entry before citing; do not invent one.
+  (K. J. Bell; PyPI `tess-prf` 0.1.3).

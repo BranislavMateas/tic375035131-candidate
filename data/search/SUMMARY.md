@@ -21,15 +21,14 @@ These notes record the discovery analysis on 10 December 2026 with NumPy 1.26, w
    variability gives a *brightening* at phase 0.5 and passes; 7 such signals reached visual inspection.
 6. The old "known TCE" flag in `candidates.py` accepts *any* integer period ratio within 1% (e.g. ratio 174), which
    produces chance matches. Below I use a strict rule (ratio k or 1/k, k = 1..5, within 0.2%).
-7. Difference image of TIC 382098683: the off-target feature is **67″ to the N–NW** (ΔRA = −15″, ΔDec = +65″), not
-   "65″ S" as written in `VYSLEDKY.md` (checked against `logs/sky382.txt` and `logs/sky_382.png`).
+7. The difference image of TIC 382098683 shows an off-target feature **67″ to the N–NW** (ΔRA = −15″, ΔDec = +65″).
 8. TIC 199547573 SPOC 2-min depth: the old value 582 ± 91 ppm (`logs/tm199.txt`, lightkurve default bitmask,
    unmasked detrending) does not reproduce exactly; now 625 ± 69 ppm (unmasked) / 701 ± 78 ppm (transit-masked),
    QUALITY == 0, symmetric 5-MAD clip. Errors are the std of the empirical null.
 
-## 1. Search method (from the code, `scripts/search/search.py` = byte-identical copy of `$R/code/search.py`,
-sha256 2d505637…; selection: `sel.py`, `tic.py`, `fetch2.py` (copies in `catalogs/old_session/`); vetting: `vet.py`, `candidates.py`,
-`singles.py`, `vet_single.py`)
+## 1. Search method
+
+The [search code](../../scripts/search/search.py) and [vetting scripts](../../scripts/search/) implement the following steps.
 
 **Sample selection** (counts re-derived here: `$O/allstars.pkl` → `catalogs/old_session/allstars_n30.csv.gz`, `data/tic_sel.csv`):
 
@@ -132,7 +131,7 @@ shows three humps per period and strongly varying per-year depth.
 
 ## 2. Validation on TOI-700 (TIC 150428135) — `scripts/search/toi700.py`, `out/search/toi700.json/.log`
 
-Input: `data/lc_ffi/TOI700_150428135.npz` (29 TESS-SPOC FFI sectors, S1–S69), TIC v8 R* = 0.4195, M* = 0.4133
+Input: `data/lc_ffi/TOI700_150428135.npz` (29 TESS-SPOC FFI sectors, S1–S69), [TIC v8 grid inputs](toi700.json) R* = 0.419457, M* = 0.413261
 (MAST; TOI-700 is a known host so it is not in `tic_sel.csv`). Window 0.50 d, 204,661 trial periods, 70 s.
 Literature periods: Gilbert et al. 2023 (and Gilbert et al. 2020, Rodriguez et al. 2020), from the NASA Exoplanet
 Archive `ps` table (`toi700_nea_ps.csv`).
@@ -250,7 +249,7 @@ Rp ≈ 1.27 ± 0.13 R⊕ for 350 ± 40 ppm (no LD correction).
 | 199547573 | 2.643437 ± 0.000054 | 2393.2467 | 700 ± 80 (2-min) | 1.4 ± 0.2 | 1.17 ± 0.08 | FFI 11.0, SPOC 2-min 9.0, QLP 7.4; split test (ephemeris from S14–55, tested on S56–85): FFI 5.0, QLP 5.2 | only QLP S19 outside the search, weak difference image (3.2σ at target), 7 of 8 neighbours within 60″ feasible under the aperture model |
 | 382098683 | 4.351693 ± 0.00009 | 2251.6987 | 350 ± 40 | 2.1 ± 0.3 | 1.27 ± 0.13 | FFI 10.6, QLP 7.7; **out-of-sample QLP S87–98: 3.8–4.0** (S1–39-only ephemeris: 1.8, timing-diluted) | out-of-sample < 5σ; RUWE 1.28; no 2-min data; unexplained SNR-7 difference-image feature 67″ N–NW; shallow (350 ppm) on a K5 star |
 
-(P uncertainties and T14 are from the original analysis (`VYSLEDKY.md`, `logs/ref382.txt`); not re-derived here.)
+The period uncertainties and durations in this table come from the original analysis.
 
 The [v2.1 source tests](../secondary/README.md) update this initial assessment. The TIC 199547573 centroid model favours the target, but a separate photometry and imaging calculation gives substantial probability to nearby stars. The original brightness screen above ignored aperture losses. Seven of the eight neighbours remain plausible under the median throughput test. This is a lower-confidence candidate. TIC 382098683 remains unclassified given the unexplained difference-image feature and weak recurrence.
 
@@ -260,7 +259,7 @@ The [v2.1 source tests](../secondary/README.md) update this initial assessment. 
 |---|---|---|---|
 | ExoFOP TOI table | https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv → `catalogs/exofop_toi_2026-12-10.csv` (8,183 rows, max TOI 7942.01, last alert 2026-12-04, last update 2026-12-09) | 2026-12-10 08:27 UTC | not present / not present / not present. Nearest TOI on the sky: 33′ (TOI-1222), 33′ (TOI-5601), 13′ (TOI-199) |
 | ExoFOP CTOI table | https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv → `catalogs/exofop_ctoi_2026-12-10.csv` (5,139 rows) | 2026-12-10 | not present (×3). Nearest CTOI 66′ / 31′ / 106′ |
-| SPOC 2-min TCEs | all `*_dvr-tcestats.csv` on https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html (s0001–s0109 single-sector + all multi-sector runs up to s0001–s0096, s0014–s0086); our table `data/tce2min.csv.gz` has exactly this file list (page saved as `catalogs/mast_tce_bulk_page.html`) | 2026-12-10 | 375035131: 25 TCEs, none at P, P/k or kP (k ≤ 5) or 3/2, 2/3 within 1% (they are rotation harmonics 0.464/0.928/1.856 d and single-event/long-period artefacts); notably no TCE in the s0001–s0092/s0001–s0096 runs. 199547573: no TCE at all. 382098683: no 2-min data. No TCE on any TIC within 150″ of any of the three (`tce_check.txt`) |
+| SPOC 2-min TCEs | all `*_dvr-tcestats.csv` on https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html (s0001–s0109 single-sector + all multi-sector runs up to s0001–s0096, s0014–s0086); our table `data/tce2min.csv.gz` has exactly this file list (page saved as `catalogs/mast_tce_bulk_page.html`) | 2026-12-10 | 375035131: 25 TCEs, none at P, P/k or kP (k ≤ 5) or 3/2, 2/3 within 1% (they are rotation harmonics 0.464/0.928/1.856 d and single-event/long-period artefacts); no entry in s0001–s0092 and three [rotation peaks](../external/tce.csv) at 0.928184, 0.928158 and 0.928149 d in s0001–s0096. 199547573: no TCE at all. 382098683: no 2-min data. No TCE on any TIC within 150″ of any of the three (`tce_check.txt`) |
 | TESS-SPOC FFI TCEs | DV download scripts https://archive.stsci.edu/hlsps/tess-spoc/download_scripts/ (S36–S86 + S56–S69; no newer DV scripts) → TIC list (115,201 TICs) copied to `catalogs/old_session/spoc_ffi_tce_tics.txt` | 2026-12-10 (index re-fetched) | 375035131: no; 199547573: no; 382098683: yes, S39 TCE at 15.04 d — unrelated (see 3b). No FFI DV before S36 exists |
 | NASA Exoplanet Archive | used only for the host exclusion (2026-12-09) and TOI-700 periods | — | — |
 

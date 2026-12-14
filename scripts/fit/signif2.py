@@ -1,9 +1,9 @@
 """v2: null runs no longer mask phase 0.5 together with the null
 windows, and null offsets are kept >= 0.12 in phase from the transit, so masks never collide (in v1 null windows
 near phase 0.0/0.5 left short unmasked islands between masks, inflating the null scatter).
-Detection significance with an empirical null that treats null windows exactly like the transit window:
-for every null phase offset the detrending is redone with that window masked (trend interpolated/predicted
-through it), so in-transit and null depths are measured identically.
+The calibration is approximate. Detrend with phases 0 and 0.5 masked for the main measurement,
+then with phase 0 and up to four trial windows per control group. Scan phases 0.12-0.88
+and exclude the central 0.10 around phase 0.5 from the null statistics.
 usage: signif2.py <2min|ffi> <method> <eph: search|ffionly> <n_offsets> [tag]
 """
 import sys, time
@@ -81,7 +81,7 @@ if __name__ == '__main__':
     # ---- null + phase scan
     grid = np.linspace(0.12, 0.88, noff)
     ng = int(np.ceil(len(grid) / 4))
-    groups = [grid[i::ng] for i in range(ng)]                 # 4 offsets per run, ~0.22 apart in phase
+    groups = [grid[i::ng] for i in range(ng)]                 # spacing ~0.1903 for 600 trials
     t1 = time.time()
     import multiprocessing as mp   # spawn: fork after numba/wotan use in the parent deadlocked the workers
     with mp.get_context('spawn').Pool(6, initializer=init, initargs=(ds, method, ephname, gpfile)) as pool:
@@ -107,7 +107,7 @@ if __name__ == '__main__':
                         null_max_ppm=float(np.max(nd) * 1e6), null_min_ppm=float(np.min(nd) * 1e6),
                         p_value=float((np.sum(nd >= d0) + 1) / (len(nd) + 1)),
                         p_value_indep_floor=float(1 / (neff + 1)))
-        # eccentric-orbit secondary scan over all phases 0.06-0.94 (eclipse = positive depth)
+        # eccentric-orbit secondary scan over phases 0.12-0.88 (eclipse = positive depth)
         sc = dd[np.isfinite(dd)]; so = offs[np.isfinite(dd)]
         nulls[k]['scan_max_depth_ppm'] = float(np.max(sc) * 1e6); nulls[k]['scan_max_phase'] = float(so[np.argmax(sc)])
         nulls[k]['scan_max_sigma_emp'] = float((np.max(sc) - np.mean(nd)) / np.std(nd))

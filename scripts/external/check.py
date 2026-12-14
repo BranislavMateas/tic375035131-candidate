@@ -27,6 +27,34 @@ iers.conf.auto_download = False
 iers.conf.auto_max_age = None
 
 
+def epoch_velocities(tic, source_id, rv):
+    """Distinguish the DR4 scatter sample from the stricter single-visit validity flags."""
+    rows = read(f"dr4_epochs_{tic}")
+    if {r["source_id"] for r in rows} != {str(source_id)} or len(set(r["transit_id"] for r in rows)) != len(rows):
+        raise ValueError("Unexpected Gaia source or duplicate visit")
+    values = [r for r in rows if r["radial_velocity"]]
+    kept = [r for r in values if int(r["outlier_status"]) == 0]
+    valid = [r for r in values if r["rv_validity_flag"] == "True"]
+    if len(values) != int(rv["rv_nb_transits"]) or len(kept) != int(rv["rv_nb_stat_transits_robust"]):
+        raise ValueError("Gaia visit counts disagree with catalogue")
+    np.testing.assert_allclose(np.std(column(kept, "radial_velocity"), ddof=1), float(rv["rv_std_dev_robust"]), rtol=1e-6)
+    result = dict(rows=len(rows), measured=len(values), scatter_sample=len(kept), valid=len(valid))
+    if tic == 199547573:
+        # Already barycentric. Convert TCB to the TDB scale of the photometric ephemeris.
+        t = Time(2455197.5 + column(valid, "obs_time_rv"), format="jd", scale="tcb").tdb.jd
+        v, err = (column(valid, k) for k in ("radial_velocity", "radial_velocity_error"))
+        for label, period in (("P", 2.643446), ("2P", 5.286892)):
+            # Circular orbit, free intercept, signed amplitude to allow either eclipse parity.
+            basis = -np.sin(2 * np.pi * (t - 2459813.5540) / period)
+            x = np.column_stack((np.ones_like(t), basis)) / err[:, None]
+            coef = np.linalg.lstsq(x, v / err, rcond=None)[0]
+            scale = np.sum((v / err - x @ coef) ** 2) / (len(t) - 2)
+            se = np.sqrt(np.linalg.inv(x.T @ x)[1, 1] * scale)
+            result[label] = dict(signed_amplitude_kms=round(float(coef[1]), 3),
+                                 scaled_error_kms=round(float(se), 3), reduced_chi2=round(float(scale), 2))
+    return result
+
+
 def other_star():
     """Gaia DR4 context for TIC 199547573 and predicted TESS coverage of both stars."""
     d = json.loads((EXT / "dr4_199547573.json").read_text())
@@ -43,6 +71,7 @@ def other_star():
     return {"TIC_199547573": dict(
                 rv_kms=round(source["radial_velocity"], 2), rv_error_kms=round(source["radial_velocity_error"], 2),
                 rv_transits=rv["rv_nb_transits"], ruwe=round(source["ruwe"], 3), sea_env_flag=flags["sea_env_flag"],
+                epochs=epoch_velocities(199547573, source["source_id"], rv),
                 tangential_kms=round(4.74047 * motion / source["parallax"], 1),
                 last_past_sector=max(s for s in plan["targets"]["199547573"] if s <= 98)),
             "future_TESS_sectors": {**future, "table_ends": plan["last_sector_in_table"]}}
@@ -185,7 +214,7 @@ def catalogs():
         return int((abs(column(tce, "tce_period")[:, None] / (period * ratios) - 1) < 0.01).any(axis=1).sum())
 
     weak = json.loads((DATA / "search/tic375035131_peaks.json").read_text())["peaks"][1]["P"]
-    # The catalogue score equals one minus the field probability, above any single group.
+    # Numerical comparison only. The catalogue label and the replay differ in interpretation.
     young = json.loads((EXT / "banyan_dr4.json").read_text())
     if abs(young["total_young"] - group["banyan_best_group_prob"]) > 1e-5:
         raise ValueError("BANYAN replay disagrees with the Gaia catalogue")
@@ -193,6 +222,7 @@ def catalogs():
         raise ValueError("BANYAN probabilities do not sum to one")
     gaia_check["banyan_replay"] = {"total_young": young["total_young"], "CPL8": young["hypotheses"]["CPL8"]}
     scatter = read("dr4_rv_scatter")
+    gaia_check["epochs"] = epoch_velocities(375035131, SOURCE, rv)
     own, = (float(r["rv_std_dev_robust"]) for r in scatter if r["source_id"] == SOURCE)
     assert own == float(rv["rv_std_dev_robust"]) and len({r["source_id"] for r in scatter}) == len(scatter)
     above = int((column(scatter, "rv_std_dev_robust") >= own).sum())
@@ -216,7 +246,8 @@ def companion_limit(times, change, period, epoch, mass, eccentricity, angles):
     worst = 0
     for angle in np.radians(angles):
         # True anomaly at mid-eclipse, then Kepler's equation for both visits.
-        half = np.arctan(np.sqrt((1 - eccentricity) / (1 + eccentricity)) * np.tan((np.pi / 2 - angle) / 2))
+        half = np.arctan2(np.sqrt(1 - eccentricity) * np.sin((np.pi / 2 - angle) / 2),
+                          np.sqrt(1 + eccentricity) * np.cos((np.pi / 2 - angle) / 2))
         mean = 2 * half - eccentricity * np.sin(2 * half) + 2 * np.pi * (times - epoch) / period
         anomaly = mean.copy()
         for _ in range(100):
@@ -242,6 +273,9 @@ def sdss(gaia):
     # Repeat the measurement of the target with its archived spectrum.
     table = read("sdss_375035131")
     wave, flux, template = (column(table, k) for k in ("rest_vacuum_A", "flux", "field_median"))
+    error = column(table, "error")
+    if not np.array_equal(np.isnan(flux), np.isnan(error)) or not np.all(error[np.isfinite(flux)] > 0):
+        raise ValueError("Invalid spectrum errors or inconsistent gaps")
     for name in LINES:
         scale = template if name == "li" else 1
         if abs(equivalent_width(wave, flux / scale, name) - float(star[name])) > 0.002:
@@ -417,6 +451,9 @@ def follow_up(post):
             max_moon_deg=round(float(get_body("moon", grid, site).transform_to(frame).alt.deg.max()), 2),
             before_ingress_min=round(float((mid - grid[0]).to_value(u.min) - DURATION * 30), 1),
             after_egress_min=round(float((grid[-1] - mid).to_value(u.min) - DURATION * 30), 1),
+            # Isolate the effect of a longer eclipse without assuming a shift in the midpoint.
+            long_at_nominal_before_ingress_min=round(float((mid - grid[0]).to_value(u.min) - half_eclipse), 1),
+            long_at_nominal_after_egress_min=round(float((grid[-1] - mid).to_value(u.min) - half_eclipse), 1),
             binary_mid_utc=binary_mid.iso,
             binary_before_ingress_min=round(float((binary_mid - grid[0]).to_value(u.min) - half_eclipse), 1),
             binary_after_egress_min=round(float((grid[-1] - binary_mid).to_value(u.min) - half_eclipse), 1),

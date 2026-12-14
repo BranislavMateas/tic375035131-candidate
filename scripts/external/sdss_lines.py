@@ -20,7 +20,7 @@ GRID = 10 ** np.arange(np.log10(6450), np.log10(8300), 1e-4)
 LINES = {"ha": ((6557.6, 6571.6), ((6530, 6553), (6576, 6596))),
          "li": ((6706.0, 6713.4), ((6694, 6705), (6713.5, 6716.5))),
          "na": ((8180, 8201), ((8160, 8176), (8205, 8220)))}
-# Published ages in Myr (Gagne et al. 2018, Table 3).
+# Published ages in Myr (Gagne et al. 2018, Table 1).
 GROUPS = {"LCC": "LCC", "UCL": "UCL", "UCRA": "UCL", "ABDMG": "100-200", "CARN": "100-200",
           **dict.fromkeys(("CAR", "COL", "THA", "IC2602", "PL8", "OCT"), "30-60")}
 
@@ -96,10 +96,15 @@ def load(path, velocity):
 
     def copies(number, seed):
         # Independent pixel noise passes through the resampling and the two continuum medians.
-        noise = np.random.default_rng(seed).standard_normal((number, len(flux)), dtype=np.float32)
-        return resample(flux + error * noise)
+        rng = np.random.default_rng(seed)
+        for start in range(0, number, 400):
+            noise = rng.standard_normal((min(number - start, 400), len(flux)), dtype=np.float32)
+            yield resample(flux + error * noise)
 
-    return resample(flux), np.interp(GRID, wave, error), copies
+    # Marginal errors only. Adjacent grid points may share a native pixel.
+    sigma = np.hypot((1 - share) * error[right - 1], share * error[right])
+    sigma[gap] = np.nan
+    return resample(flux), sigma, copies
 
 
 def measure(sample, folder, output):
@@ -118,10 +123,14 @@ def measure(sample, folder, output):
         use = field & (np.abs(colour - colour[k]) < 0.06)
         use[k] = False
         template = np.nanmedian(flux[use], axis=0)
-        row, noisy = [], copies[k](20000 if s["sample"][k] == "target" else 400, int(s.sdss_id[k]))
+        row, widths = [], {name: [] for name in LINES}
+        for noisy in copies[k](20000 if s["sample"][k] == "target" else 400, int(s.sdss_id[k])):
+            for name in LINES:
+                scale = template if name == "li" else 1
+                widths[name].append(equivalent_width(GRID, noisy / scale, name))
         for name in LINES:
             scale = template if name == "li" else 1
-            row += equivalent_width(GRID, flux[k] / scale, name), equivalent_width(GRID, noisy / scale, name).std()
+            row += equivalent_width(GRID, flux[k] / scale, name), np.concatenate(widths[name]).std()
         rows.append(row)
         if s["sample"][k] == "target":
             young = (s["sample"] == "LCC").to_numpy() & (np.abs(colour - colour[k]) < 0.1)

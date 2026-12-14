@@ -75,6 +75,8 @@ for fn in sorted(glob.glob(TPF+'/*_tp.fits')):
 B=4.0; Rm=100.0; nb=int(2*Rm/B); NSUB=11
 def sector_maps(S):
     ny,nx=S['shape']; Y,X=np.mgrid[0:ny,0:nx]; w=S['w']
+    dt=S['year']-2016.0
+    tra=tg.ra+np.nan_to_num(tg.pmra)*dt/3.6e6/cosd; tde=tg.dec+np.nan_to_num(tg.pmdec)*dt/3.6e6
     sw=np.zeros((nb,nb)); swv=np.zeros((nb,nb)); sw2=np.zeros((nb,nb))
     v=S['D'].ravel(); wt=1/S['sig'].ravel()**2; v=np.where(np.isfinite(S['sig'].ravel()),v,0.0)
     subs=(np.arange(NSUB)+0.5)/NSUB-0.5
@@ -82,7 +84,7 @@ def sector_maps(S):
     for sx in subs:
         for sy in subs:
             a,d=w.all_pix2world(X.ravel()+sx,Y.ravel()+sy,0)
-            ux=((a-tg.ra)*cosd*3600+Rm)/B; uy=((d-tg.dec)*3600+Rm)/B
+            ux=((a-tra)*cosd*3600+Rm)/B; uy=((d-tde)*3600+Rm)/B
             k=(ux>=0)&(ux<nb)&(uy>=0)&(uy<nb)
             np.add.at(cnt,(uy[k].astype(int),ux[k].astype(int),np.where(k)[0]),1.0/NSUB**2)
     # phi = fraction of pixel p falling in bin; weighted mean with weights phi*w
@@ -115,12 +117,18 @@ print(f'Map value at target bin {Mn[r0<4].mean()*1e6:.0f} ppm (SNR {Z[r0<4].mean
 # ---------- joint PRF fit of the per-sector difference images ----------
 gpos=np.arange(-90,90.01,1.5); CH=np.full((len(gpos),len(gpos)),np.nan); AMP=np.full_like(CH,np.nan)
 dvec=[np.where(np.isfinite(S['sig'].ravel()),S['D'].ravel(),0.0) for S in SEC]; ivar=[1/S['sig'].ravel()**2 for S in SEC]
-def model_at(xa,ya):
-    ra=tg.ra+xa/3600/cosd; de=tg.dec+ya/3600
+def model_source(ra0,de0,pmra=0.0,pmdec=0.0):
+    pmra=float(np.nan_to_num(pmra)); pmdec=float(np.nan_to_num(pmdec))
+    cd=np.cos(np.radians(de0))
     out=[]
     for S in SEC:
+        dt=S['year']-2016.0
+        ra=ra0+pmra*dt/3.6e6/cd; de=de0+pmdec*dt/3.6e6
         px,py=S['w'].all_world2pix(ra,de,0); out.append(S['prf'].locate(float(px),float(py),stampsize=S['shape']).ravel())
     return out
+def model_at(xa,ya):
+    # Free sky offset relative to the target, co-moving with the target's Gaia DR3 proper motion.
+    return model_source(tg.ra+xa/3600/cosd,tg.dec+ya/3600,tg.pmra,tg.pmdec)
 def chi_amp(mods):
     num=sum(np.sum(m*d*iv) for m,d,iv in zip(mods,dvec,ivar)); den=sum(np.sum(m*m*iv) for m,iv in zip(mods,ivar))
     a=num/den if den>0 else 0.0
@@ -155,7 +163,7 @@ named={'TIC 375035134':5477414677839595776,'TIC 375035130':5477414673543374976,'
 res_named={}
 for nm,sid in named.items():
     g=G[G.source_id==sid].iloc[0]; xa=(g.ra-tg.ra)*cosd*3600; ya=(g.dec-tg.dec)*3600
-    c,a,ea=chi_amp(model_at(xa,ya))
+    c,a,ea=chi_amp(model_source(g.ra,g.dec,g.pmra,g.pmdec))
     from scipy import stats
     dc=(c-cmin)/sc; res_named[nm]=dict(dchi2=dc,amp=a,eamp=ea*np.sqrt(sc),sigma=stats.norm.isf(stats.chi2.sf(dc,2)/2))
     print(f'  source = {nm} ({xa:+.1f}",{ya:+.1f}"): dchi2={dc:.1f} (2 dof -> {res_named[nm]["sigma"]:.1f} sigma), implied amplitude {a*1e6:.0f} ppm of target flux '

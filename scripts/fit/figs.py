@@ -106,6 +106,8 @@ if __name__ == '__main__':
     # v2 nulls (lead author, after the interim review: no mask collisions)
     sg = json.load(open(f'{OUT}/signif_2min_{method}_ffionly_v2.json'))
     sgf = json.load(open(f'{OUT}/signif_ffi_{method}_ffionly_v2.json'))
+    nz = np.load(f'{OUT}/null_2min_{method}_ffionly_v2.npz')
+    nmask = nz['isnull']
     oos = json.load(open(f'{OUT}/oos_{method}_map.json')); oos_ng = json.load(open(f'{OUT}/oos_{method}_nongrazing.json'))
     groups = ['S1-13', 'S27-39', 'S62-69', 'S87-98']
     fig = plt.figure(figsize=(7.1, 2.55))
@@ -134,7 +136,7 @@ if __name__ == '__main__':
     from matplotlib.lines import Line2D
     hl = [Line2D([], [], marker='o', ls='', color=C_DATA, ms=4), Line2D([], [], marker='D', ls='', color=C_OOS, ms=4),
           Line2D([], [], marker='s', ls='', mfc='white', color=C_GREY, ms=3.2)]
-    ax.legend(hl, ['2-min', '2-min, S87-98', 'FFI (same transits)'], loc='lower left', bbox_to_anchor=(0, 0.075), frameon=False,
+    ax.legend(hl, ['2-min', '2-min, S87-98', 'FFI (overlapping transits)'], loc='lower left', bbox_to_anchor=(0, 0.075), frameon=False,
               fontsize=6.3, handletextpad=0.3, borderaxespad=0.2)
     ax.text(0.03, 0.93, '(a)', transform=ax.transAxes, fontsize=8.5, fontweight='bold')
     # (b) S87-98 folded at the fitted FFI ephemeris, predicted model (shape from 2-min S1-69, no free parameters)
@@ -163,12 +165,18 @@ if __name__ == '__main__':
     mn = sg['main']; nl = sg['null']
     for key, lab in (('all', 'all sectors'), ('all_odd', 'odd'), ('all_even', 'even'), ('all_ph05', r'$\phi=0.5$')):
         labs.append(lab); vals.append(mn[key][0] * 1e6)
-        fac = nl['all']['null_std_over_white'] if key in ('all', 'all_ph05') else nl['all']['odd_even_null_std_ppm'] / nl['all']['odd_even_white_err_ppm']
-        errs.append(mn[key][1] * 1e6 * fac); cols.append(C_DATA)
+        if key in ('all_odd', 'all_even'):
+            errs.append(float(np.std(nz[key][nmask]) * 1e6))
+        else:
+            errs.append(mn[key][1] * 1e6 * nl['all']['null_std_over_white'])
+        cols.append(C_DATA)
     for key, lab in (('S87-98', 'S87-98'), ('S87-98_odd', 'odd'), ('S87-98_even', 'even'), ('S87-98_ph05', r'$\phi=0.5$')):
         labs.append(lab); vals.append(mn[key][0] * 1e6)
-        fac = nl['S87-98']['null_std_over_white'] if key in ('S87-98', 'S87-98_ph05') else nl['S87-98']['odd_even_null_std_ppm'] / nl['S87-98']['odd_even_white_err_ppm']
-        errs.append(mn[key][1] * 1e6 * fac); cols.append(C_OOS)
+        if key in ('S87-98_odd', 'S87-98_even'):
+            errs.append(float(np.std(nz[key][nmask]) * 1e6))
+        else:
+            errs.append(mn[key][1] * 1e6 * nl['S87-98']['null_std_over_white'])
+        cols.append(C_OOS)
     yy = np.arange(len(labs))[::-1].astype(float); yy[4:] -= 0.0; yy[:4] += 0.6
     for yi, v, er, cl in zip(yy, vals, errs, cols):
         ax.errorbar(v, yi, xerr=er, fmt='o', ms=3, color=cl, elinewidth=0.8, capsize=1.2)

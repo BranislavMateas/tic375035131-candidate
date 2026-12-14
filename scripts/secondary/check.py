@@ -181,7 +181,10 @@ def shift_checks(name, target, others, trial_ppm):
         scale = d / (1 - d) * (1 - apparent) / apparent
         return chi2(pred * scale[..., None])
 
-    fixed = rescaled_chi2(dip)
+    def intrinsic_deltas(scale):
+        fixed = rescaled_chi2(scale * dip)
+        return {str(ids[i]): round(fixed[i] - fixed[idx[0]], 3) for i in idx[1:] if eps[i] <= 1}
+
     values = chi2(pred)
     result = {
         "zero_shift_chi2": round(chi2(np.zeros_like(obs)), 3),
@@ -191,18 +194,17 @@ def shift_checks(name, target, others, trial_ppm):
         "local_depth_white_ppm": np.round(
             [measured * 1e6, 1e6 / np.sqrt(w.sum())], 3
         ).tolist(),
-        "fixed_intrinsic_delta_chi2": {
-            str(ids[i]): round(fixed[i] - fixed[idx[0]], 3)
-            for i in idx[1:]
-            if eps[i] <= 1
-        },
+        "fixed_intrinsic_delta_chi2": intrinsic_deltas(1),
     }
 
+    if name == "prf199.csv":
+        # Scale the photometric fit for each host, retaining its sector-dependent throughput.
+        result["shallow_intrinsic_delta_chi2"] = intrinsic_deltas(0.75)
     if trial_ppm is not None:
         trial = rescaled_chi2(trial_ppm * 1e-6 * crowd)
         result["sensitivity_depth_ppm"] = trial_ppm
         result["sensitivity_delta_chi2"] = {
-            str(ids[i]): round(trial[i] - trial[idx[0]], 3) for i in idx[1:]
+            str(ids[i]): round(trial[i] - trial[idx[0]], 3) for i in idx[1:] if eps[i] <= 1
         }
     return result
 
@@ -342,8 +344,12 @@ def qlp_apertures():
     if len(rows) != 39 or len({r["sector"] for r in rows}) != 39:
         raise ValueError("Unexpected QLP aperture coverage")
     result = {}
-    for label, inside in (("S27-39", True), ("other_28_sectors", False)):
-        subset = [r for r in rows if (27 <= int(r["sector"]) <= 39) == inside]
+    season = [r for r in rows if 27 <= int(r["sector"]) <= 39]
+    rest = [r for r in rows if r not in season]
+    circular = [r for r in rest if "square" not in r["standard_aperture"]]
+    if (len(season), len(rest), len(circular)) != (11, 28, 24):
+        raise ValueError("Unexpected QLP aperture coverage by shape")
+    for label, subset in (("S27-39", season), ("other_28_sectors", rest), ("other_circular", circular)):
         entry = result[label] = {"sectors": len(subset)}
         for kind in ("bw05", "pw_bw03"):
             values = {a: combine(subset, f"{a}_{kind}") for a in ("small", "standard", "large")}
@@ -365,7 +371,7 @@ COMMON_FRAMES = [(SPOC, "qlp tica 2.5"), (IMAGE, "qlp tica 2.5"), *EQUAL_RADIUS,
 
 
 def primary_snr():
-    """SNR of the 3.96-d signal as defined by Giacalone et al. (2021, Eq. 17)."""
+    """SNR proxies using a crowding-corrected depth, unlike Giacalone et al. (2021, Eq. 17)."""
     rows = read(ARCHIVE / "pix/cdpp.csv")
     count = np.array([int(r["transits"]) for r in rows])
     signif = json.loads((ARCHIVE / "fit/signif_2min_pw_bw03_ffionly_v2.json").read_text())
@@ -377,29 +383,46 @@ def primary_snr():
     return result
 
 
-def weighted_by_centroids():
-    """Multiply each TRICERATOPS neighbour probability by its centroid likelihood exp(-chi2 difference / 2)."""
-    # TIC 375035131. Each neighbour that can produce the dip gets its smallest difference in any centroid model.
-    models = read(ARCHIVE / "pix/centroid_sensitivity.csv")
+def primary_bound(models, grouped, totals):
+    """Bound the reweighted NFPP using the largest likelihood ratio available to each pool."""
     least = {k.split()[1]: min(float(r[k]) for r in models) for k in models[0] if k.endswith(" dchi2")}
     weight = {k: np.exp(-v / 2) for k, v in least.items()}
     shares = {"N134": weight["375035134"], "N130": weight["375035130"], "N137": weight["375035137"],
               "Nother": max(weight["737169488"], weight["375035144"])}
-    runs = [(float(r["NFPP"]), sum(float(r[k]) * w for k, w in shares.items()))
-            for r in read(ARCHIVE / "pix/tric/runs_summary.csv")]
-    # The later runs store only the sum over all neighbours. The largest weight then gives an upper limit.
-    nfpp = [json.loads(p.read_text())["NFPP"] for p in sorted((ARCHIVE / "pix/tric").glob("run_*.json"))]
-    runs += [(n, n * max(weight.values())) for n in nfpp]
+    runs = [(float(r["NFPP"]), sum(float(r[k]) * w for k, w in shares.items())) for r in grouped]
+    runs += [(n, n * max(weight.values())) for n in totals]
     bound = max(near / (1 - n + near) for n, near in runs)
-    # Errors larger by a factor f divide every difference by f^2. Find f for an NFPP of 0.1% in the worst run.
-    worst = max(n for n, _ in runs)
-    factor = np.sqrt(min(least.values()) / (2 * np.log(worst / (1 - worst) / 0.001)))
-    # TIC 199547573. Weight each star by its own difference under three assumptions about the depth.
+    # The largest raw NFPP is a total-only run. Its bound is largest at any common
+    # error multiplier f. At a normalized NFPP of 0.001 the odds are 1:999.
+    worst = max(totals)
+    if any(n > worst for n, _ in runs):
+        raise ValueError("The maximum NFPP is no longer a total-only run")
+    factor = np.sqrt(min(least.values()) / (2 * np.log(999 * worst / (1 - worst))))
+    return dict(least_delta_chi2={k: round(v, 2) for k, v in least.items()},
+                nfpp_upper_bound=bound, error_factor_for_nfpp_0p1_percent=round(float(factor), 3))
+
+
+def weighted_by_centroids():
+    """Conservative bounds for TIC 375035131 and individual weights for TIC 199547573."""
+    models = read(ARCHIVE / "pix/centroid_sensitivity.csv")
+    combined = [r for r in models if r["case"].startswith("Gaussian") and "depth" in r["case"]]
+    standard = [r for r in models if r not in combined]
+    grouped = read(ARCHIVE / "pix/tric/runs_summary.csv")
+    totals = [json.loads(p.read_text())["NFPP"] for p in sorted((ARCHIVE / "pix/tric").glob("run_*.json"))]
+    if (len(standard), len(combined), len(grouped), len(totals)) != (8, 2, 16, 30):
+        raise ValueError("Incomplete centroid tests or TRICERATOPS runs")
+    for r in grouped:
+        np.testing.assert_allclose(sum(float(r[k]) for k in ("N134", "N130", "N137", "Nother")), float(r["NFPP"]))
+    primary = dict(grouped_runs=len(grouped), total_only_runs=len(totals),
+                   eight_models=primary_bound(standard, grouped, totals),
+                   combined={r["case"]: primary_bound([r], grouped, totals) for r in combined})
+
+    # TIC 199547573. Map all seven neighbours by source ID and normalize separately for each seed.
     scene = json.loads((DATA / "field/scene.json").read_text())
     gaia = {r["ID"]: str(r["GAIA"]) for r in scene if r["disposition"] != "DUPLICATE"}
     fit = centroids("prf199.csv", 503.359)
     other = {}
-    for label in ("delta_chi2", "fixed_intrinsic_delta_chi2", "sensitivity_delta_chi2"):
+    for label in ("delta_chi2", "fixed_intrinsic_delta_chi2", "sensitivity_delta_chi2", "shallow_intrinsic_delta_chi2"):
         trials = []
         for seed in range(1, 4):
             rows = read(f"field/motion_{seed}.csv")
@@ -410,9 +433,7 @@ def weighted_by_centroids():
             trials.append((1 - sum(own[k] for k in ("TP", "PTP", "DTP")) / total, near / total))
         fpp, share = np.mean(trials, axis=0)
         other[label] = dict(fpp=round(fpp, 6), nfpp=float(f"{share:.3g}"))
-    return {"TIC_375035131": dict(least_delta_chi2={k: round(v, 2) for k, v in least.items()}, runs=len(runs),
-                                  nfpp_below=float(f"{bound:.3g}"), error_factor_for_nfpp_0p1_percent=round(float(factor), 2)),
-            "TIC_199547573": other}
+    return {"TIC_375035131": primary, "TIC_199547573": other}
 
 
 if __name__ == "__main__":

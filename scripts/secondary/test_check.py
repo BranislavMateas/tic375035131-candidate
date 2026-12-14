@@ -63,8 +63,23 @@ class SecondaryChecks(unittest.TestCase):
 
     def test_centroid_weighting(self):
         result = check.weighted_by_centroids()
-        self.assertLess(result["TIC_375035131"]["nfpp_below"], 1e-9)
-        self.assertLess(result["TIC_199547573"]["sensitivity_delta_chi2"]["nfpp"], 1e-4)
+        main = result["TIC_375035131"]
+        self.assertEqual((main["grouped_runs"], main["total_only_runs"]), (16, 30))
+        self.assertAlmostEqual(main["eight_models"]["nfpp_upper_bound"], 1.832e-10, delta=1e-13)
+        cases = sorted(main["combined"].values(), key=lambda case: case["nfpp_upper_bound"])
+        self.assertEqual([case["error_factor_for_nfpp_0p1_percent"] for case in cases], [1.437, 1.414])
+        self.assertLess(cases[-1]["nfpp_upper_bound"], 1e-6)
+        other = result["TIC_199547573"]
+        self.assertEqual(other["sensitivity_delta_chi2"]["nfpp"], 4.44e-5)
+        self.assertEqual(other["shallow_intrinsic_delta_chi2"]["nfpp"], 1.20e-4)
+
+    def test_shallow_depth_models(self):
+        fit = check.centroids("prf199.csv", 503.359)
+        for key in ("fixed_intrinsic_delta_chi2", "sensitivity_delta_chi2", "shallow_intrinsic_delta_chi2"):
+            self.assertEqual(set(fit[key]), set(fit["delta_chi2"]))
+        self.assertEqual(min(fit["fixed_intrinsic_delta_chi2"].values()), 20.059)
+        self.assertEqual(min(fit["sensitivity_delta_chi2"].values()), 13.401)
+        self.assertEqual(min(fit["shallow_intrinsic_delta_chi2"].values()), 7.948)
 
     def test_mislabelled_scenario_with_unchanged_total(self):
         self.change("field/motion_1.csv", "scenario", "EB")

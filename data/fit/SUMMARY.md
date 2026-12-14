@@ -96,8 +96,9 @@ gp 1023 ± 74 ppm, null std 171 (2.32×) → 6.3 σ_emp. In S87–98: bw05 2.0 �
 **Odd/even** (box depths; errors = null std of (odd − even) computed at the 600 null phases):
 primary all sectors: odd 1107 ± 106 (white), even 1075 ± 105 → odd − even = +32 ± 270 ppm (0.1σ, p = 0.87);
 S87–98: −175 ± 758 ppm (−0.2σ); S1–69: +97 ± 287 (0.3σ). bw05: −262 ± 388 (−0.6σ). **gp: +769 ± 363 (2.6σ, p = 0.003)**.
-The three detrendings disagree on odd/even by more than their quoted errors (odd and even transits sample rotation
-phases ≈ 0.54 cycles apart because 2P ≈ 8.54 P_rot), so the odd/even test is limited by detrending systematics; the
+The three detrendings disagree on odd/even by more than their quoted errors (consecutive transits advance by 0.269 rotation
+cycles since P ≈ 4.269 P_rot, and two-transit same-parity steps advance by 0.538 cycles since 2P ≈ 8.538 P_rot, while in
+Sectors 94–97 the dominant half-period harmonic advances by 0.538 cycles per transit), so the odd/even test is limited by detrending systematics; the
 primary detrending shows no odd/even difference, the GP shows a 2.6σ one. Report both. QLP gives −493 ± 228 ppm with white errors. The same contrast at its 266 shifted phases scatters by 478 ppm ([log](../qlp/qlp375_null_ffieph.log)), so it is an ordinary fluctuation (−1.0σ).
 
 **Secondary eclipse** (circular orbit, box of the same duration at φ = 0.5): 16 ± 74 ppm (white), ±134 ppm with the null
@@ -355,6 +356,10 @@ All long calculations were repeated in a clean copy (Python 3.12, NumPy 1.26.4, 
 | TRICERATOPS | archived seeds reproduce to 0.0005 in FPP and 0.0007 in conditional FPP. Five new seeds give FPP 0.259 ± 0.021, NFPP 0.228 ± 0.021, conditional FPP 0.040 ± 0.009 |
 
 [alt_models.py](../../scripts/fit/alt_models.py) replaces the one-off `grazing_check.log` ([results](alt_models.json)). From 12 starts per branch, the non-grazing optimum exceeds the grazing one by Δln posterior = 2.6 (all sectors; 2.57–2.61 between library versions) and 0.59 (Sectors 1–69); the older log gives 2.54 and 0.43. The best grazing solution has k = 0.044, b = 0.958 and T14 = 2.88 h. Grazing samples from both long chains span k = 0.06–0.24, b = 1.0–1.2 (16–84 %). The same script fits a diluted equal-component eclipsing binary at 2P: χ² is 4.6 higher than for the non-grazing planet with the same number of free parameters (4.7 with the stellar density fixed at 5.6 g/cm³).
+
+The free fit gives a 3.67 h eclipse with a pair contributing 0.33% of the light. The [binary sensitivity checks](binary_checks.json) use the same unbinned data, limb darkening and uncertainties. At the Table 4 timing, keeping the free binary's impact parameter and component density and refitting only the baseline and dilution costs Δχ² = 1.19 relative to the free binary. The earlier 2027 extrapolation of that fit is therefore a poor basis for shortening a run. See the [planning margins](../external/README.md#proposed-observing-runs).
+
+With the light fraction fixed at 10% or 100% and the component density restricted to 2–12 g/cm³, reoptimizing timing, impact parameter, density and baseline gives Δχ² = 12.39 or 34.10 relative to the non-grazing planet. Both solutions reach the lower density boundary. These two examples apply to circular, identical components and do not set a general limit on blend brightness. Reproduce them with `python scripts/fit/alt_models.py --binary-checks local/binary_checks.json` from the repository root using the default fit inputs.
 
 **Second rerun, 13 December 2026.** In the pinned Python 3.13 environment, the four calibrations of Table 2 with 522 comparison windows (`pw_bw03`, `pw_bw05`, `bw05` and FFI) agree with the archive to a relative precision of 10⁻¹¹, the GP row with 600 windows agrees to 10⁻¹⁴, and the QLP log with 266 windows is identical. The FFI timing replay and the discovery search of TIC 375035131 are identical. The searches of TIC 199547573 and TIC 382098683 return the same first peaks. The comparison of alternative models repeats every quoted value. Its grazing test gives Δln posterior = 2.57 against 2.61 in the archive, because the optimum is flat. The survey of 1,673 stars and the long chains were not repeated that day.
 

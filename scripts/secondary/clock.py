@@ -2,8 +2,8 @@
 
 Usage: TIC_RAW=... python clock.py OUTPUT.csv [--margin MINUTES]
 
-Each of the 41 two-minute light curves is detrended once with both dips masked at the
-original BLS timing. A trapezoid of fixed duration and free depth is then fitted on a
+Each of the 41 two-minute light curves is detrended once, masking the primary at its fitted
+FFI timing and the short dip at its BLS timing. We fit a fixed-duration, free-depth trapezoid on a
 grid of period and midpoint. Sectors are drawn with replacement. The mask is centred on
 the BLS timing and bounds the shift that can be measured, so the spread is indicative.
 """

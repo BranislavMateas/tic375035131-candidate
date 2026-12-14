@@ -48,9 +48,12 @@ def modelcov(sig_px,dscale=1.0):
     # add per-sector isotropic model systematic sig_px (pixels) in c_j,ap - c_ap -> mas
     return np.array([c+(sc['J']@np.eye(2)@sc['J'].T)*(sc['Dsap']*dscale*sig_px*1e3)**2 for c,sc in zip(cov_f,scn)])
 rows=[]
-for lab,psf,ds,sp in [('PRF (baseline)','prf',1,0),('PRF, depth x0.75','prf',0.75,0),('PRF, depth x1.25','prf',1.25,0),
-                      ('PRF + 0.07 px model syst.','prf',1,0.07),('PRF, depth x0.75 + 0.07 px syst.','prf',0.75,0.07),
-                      ('Gaussian sigma=0.6 px',0.6,1,0),('Gaussian sigma=0.7 px',0.7,1,0),('Gaussian sigma=0.8 px',0.8,1,0)]:
+standard = [('PRF (baseline)','prf',1,0),('PRF, depth x0.75','prf',0.75,0),('PRF, depth x1.25','prf',1.25,0),
+            ('PRF + 0.07 px model syst.','prf',1,0.07),('PRF, depth x0.75 + 0.07 px syst.','prf',0.75,0.07),
+            ('Gaussian sigma=0.6 px',0.6,1,0),('Gaussian sigma=0.7 px',0.7,1,0),('Gaussian sigma=0.8 px',0.8,1,0)]
+combined = [('Gaussian sigma=0.8 px, depth x0.75',0.8,0.75,0),
+            ('Gaussian sigma=0.8 px, depth x0.75 + 0.07 px syst.',0.8,0.75,0.07)]
+for lab,psf,ds,sp in standard + combined:
     pr,dp=preds(psf,ds); cv=modelcov(sp,ds) if sp>0 else cov_f
     c0=chi2(pr[TID],cv); n=2*len(obs)
     dm=preds.caps-np.c_[S.mom_med_x,S.mom_med_y]

@@ -15,7 +15,7 @@ neighbour   flux of TIC 375035137 from the same joint fit
 
 Every series gets the filter, masks and box of photometry.matched (bw05, shared sectors)
 and, with the same masks and box, the rotation pre-whitening and 0.3-d filter of the main
-analysis (pw_bw03). The files ending in _common repeat this on identical frames.
+analysis (pw_bw03). The files ending in _common repeat this in matched 10-minute bins.
 """
 
 import argparse
@@ -168,7 +168,7 @@ def qlp_seasons(folder):
 
 
 def restrict(curves):
-    """Put every series on the frames that QLP, TESS-SPOC and our photometry all accept."""
+    """Match within three minutes of QLP and require at least three two-minute samples per bin."""
     t = curves["qlp", "tica", 2.5][0]
     nearest = {}
     use = np.ones(len(t), bool)

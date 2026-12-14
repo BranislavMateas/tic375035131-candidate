@@ -16,7 +16,7 @@ The [QLP reduction](../qlp/qlp375_null_ffieph.log) uses the fitted timing and sh
 
 ## Second BLS peak at 1.261 d
 
-The discovery search returned [two more peaks](../search/tic375035131_peaks.json) after the 3.96-d transits were masked: 1.261172 d (SDE 9.27, SNR 7.70) and 14.734808 d (SDE 8.86, SNR 7.59). Both are below the survey thresholds (SDE ≥ 10, SNR ≥ 9). [This script](../../scripts/oos/second_peak.py) measures them at their original BLS period, epoch and duration in the same nine sectors. The detrending masks no transit, and cadences within 0.07 d of the 3.96-d transits are then dropped. [Full results](second_peak.json).
+The discovery search returned [two more peaks](../search/tic375035131_peaks.json) after the 3.96-d transits were masked: 1.261172 d (SDE 9.27, SNR 7.70) and 14.734808 d (SDE 8.86, SNR 7.59). Both are below the survey thresholds (SDE ≥ 10, SNR ≥ 9). [This script](../../scripts/oos/second_peak.py) measures them at their original BLS period, epoch and duration in the same nine sectors. The detrending masks no transit, and cadences within 0.07 d of the 3.96-d transits predicted by the all-sector two-minute fit (Table 4) are then dropped. The discovery-timing test of the primary above does not use this veto. [Full results](second_peak.json).
 
 | Detrending | 1.261 d: depth ± white error (ppm) | Control mean / std (ppm) | Depth ≥ observed | 14.735 d: depth ± white error (ppm) | Depth ≥ observed |
 |---|---:|---:|---:|---:|---:|

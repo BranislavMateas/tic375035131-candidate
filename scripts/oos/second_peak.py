@@ -4,7 +4,7 @@ The Sectors 1-69 FFI search returned further peaks after masking the 3.96-d sign
 (data/search/tic375035131_peaks.json). This script measures each one at its original BLS
 period, epoch and duration in the nine later SPOC two-minute sectors. The detrending is that
 of oos_random_ephem.py and masks no transit. Cadences within 0.07 d of the 3.96-d transits
-are dropped after detrending, so the main signal cannot contribute.
+predicted by the all-sector fit (Table 4) are dropped after detrending.
 The main-signal depth is also repeated without the 1.261-d windows (+-0.04 d).
 
 Controls: 20,000 random ephemerides on the same residuals, uniform phase, trial periods within

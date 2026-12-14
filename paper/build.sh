@@ -35,7 +35,7 @@ grep -oE '\\(includegraphics(\[[^]]*\])?|plotone|plottwo)\{[^}]+\}' main.tex |
     sed -E 's/.*\{([^}]+)\}/\1/' | sort -u |
     while read -r figure; do cp "$figure" "$work/src/$figure"; done
 
-tar czf "$work/submission.tar.gz" -C "$work/src" aastex701.cls figures main.bbl main.tex
+tar --owner=0 --group=0 --numeric-owner -czf "$work/submission.tar.gz" -C "$work/src" aastex701.cls figures main.bbl main.tex
 tar xzf "$work/submission.tar.gz" -C "$work/test"
 (
     cd "$work/test"

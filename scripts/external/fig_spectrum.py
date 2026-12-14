@@ -17,8 +17,8 @@ FIELD, YOUNG, GROUPS, STAR = "0.62", "#e08a00", "#2171b5", "#d62728"
 plt.rcParams.update({"font.size": 7.5, "font.family": "serif", "mathtext.fontset": "dejavuserif", "axes.linewidth": 0.6,
                      "xtick.direction": "in", "ytick.direction": "in", "xtick.top": True, "ytick.right": True,
                      "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5, "ytick.major.size": 2.5})
-fig = plt.figure(figsize=(3.4, 3.25))
-grid = fig.add_gridspec(2, 1, height_ratios=(1, 1.7), hspace=0.45, left=0.13, right=0.985, top=0.945, bottom=0.108)
+fig = plt.figure(figsize=(3.4, 3.35))
+grid = fig.add_gridspec(2, 1, height_ratios=(1, 1.7), hspace=0.58, left=0.13, right=0.985, top=0.945, bottom=0.105)
 top = grid[0].subgridspec(1, 3, wspace=0.33)
 
 table = read("sdss_375035131")
@@ -38,6 +38,8 @@ for k, (name, label, low, high, ticks, limits) in enumerate((
     ax.tick_params(labelsize=6.2, pad=2)
     if not k:
         ax.set_ylabel("Relative flux", labelpad=2)
+    elif k == 1:
+        ax.set_xlabel("Rest vacuum wavelength (Å)", fontsize=7.0, labelpad=2)
 
 rows = [r for r in read("sdss_lines") if all(r[k] for k in LINES)]
 kind = np.array([r["sample"] for r in rows])
@@ -63,6 +65,6 @@ ax.errorbar(height[own], rest[own], error[own], fmt="*", ms=11, mfc=STAR, mec="k
 ax.set(xlim=(-1.1, 2.6), ylim=(-2.55, 1.7), xlabel="Height above the dwarf sequence (mag)",
        ylabel=r"Na$\,$I $-$ field trend (Å)")
 ax.yaxis.labelpad = 2
-fig.legend(*ax.get_legend_handles_labels(), loc="center", bbox_to_anchor=(0.545, 0.592), ncol=4, fontsize=6.1, frameon=False,
+fig.legend(*ax.get_legend_handles_labels(), loc="center", bbox_to_anchor=(0.545, 0.562), ncol=4, fontsize=6.1, frameon=False,
            handletextpad=0.4, handlelength=1, columnspacing=1, markerscale=0.7)
 fig.savefig(sys.argv[1], metadata={"CreationDate": None})
