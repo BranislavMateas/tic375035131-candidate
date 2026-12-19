@@ -89,7 +89,7 @@ if __name__ == '__main__':
     ax2.plot(xs, mod30, color=C_MOD, lw=0.9, ls='--', zorder=4, label='same model, 30-min exp.')
     ax2.axhline(0, color='0.4', lw=0.5, ls=':')
     ax2.set_xlim(*XL)
-    ax2.text(0.105, 0.925, 'TESS-SPOC FFI, S1-69', transform=ax2.transAxes, fontsize=7.5)
+    ax2.text(0.105, 0.925, 'TESS-SPOC FFI, S1–69', transform=ax2.transAxes, fontsize=7.5)
     ax2.legend(loc='lower right', frameon=False, handlelength=1.8)
     plt.setp(ax2.get_xticklabels(), visible=False); plt.setp(ax2.get_yticklabels(), visible=False)
     # FFI residuals vs. the exposure-matched model
@@ -122,7 +122,7 @@ if __name__ == '__main__':
         col = C_OOS if g == 'S87-98' else C_DATA
         ax.errorbar(yrs[g], v['depth_ppm'], v['null_std_ppm'], fmt='o' if g != 'S87-98' else 'D', ms=4, color=col,
                     elinewidth=0.9, capsize=1.5, zorder=3)
-        ax.text(yrs[g] + (0.12 if g != 'S87-98' else -0.15), v['depth_ppm'] + v['null_std_ppm'] + 70, g, ha='center', fontsize=6.5, color=col)
+        ax.text(yrs[g] + (0.12 if g != 'S87-98' else -0.15), v['depth_ppm'] + v['null_std_ppm'] + (190 if g == 'S1-13' else 70), g.replace('-', '–'), ha='center', fontsize=6.5, color=col)
         if g in sgf['null']:
             vf = sgf['null'][g]
             ax.errorbar(yrs[g] + 0.25, vf['depth_ppm'], vf['null_std_ppm'], fmt='s', ms=3.2, mfc='white', color=C_GREY,
@@ -136,7 +136,7 @@ if __name__ == '__main__':
     from matplotlib.lines import Line2D
     hl = [Line2D([], [], marker='o', ls='', color=C_DATA, ms=4), Line2D([], [], marker='D', ls='', color=C_OOS, ms=4),
           Line2D([], [], marker='s', ls='', mfc='white', color=C_GREY, ms=3.2)]
-    ax.legend(hl, ['2-min', '2-min, S87-98', 'FFI (overlapping transits)'], loc='lower left', bbox_to_anchor=(0, 0.075), frameon=False,
+    ax.legend(hl, ['2-min', '2-min, S87–98', 'FFI (overlapping transits)'], loc='lower left', bbox_to_anchor=(0, 0.075), frameon=False,
               fontsize=6.3, handletextpad=0.3, borderaxespad=0.2)
     ax.text(0.03, 0.93, '(a)', transform=ax.transAxes, fontsize=8.5, fontweight='bold')
     # (b) S87-98 folded at the fitted FFI ephemeris, predicted model (shape from 2-min S1-69, no free parameters)
@@ -149,13 +149,13 @@ if __name__ == '__main__':
     xo = dd[ww] * 24; yo = r[m][ww] * 1e6; wo = 1 / e[m][ww] ** 2
     edges20 = np.arange(-6.5, 6.5001, 1 / 3)
     c, mm, eb, n = binned(xo, yo, wo, edges20)
-    ax.errorbar(c, mm, eb, fmt='D', ms=2.6, color=C_OOS, elinewidth=0.7, capsize=0, label='S87-98, 20-min bins')
-    ax.plot(tg * 24, m0 * 1e6, color=C_MOD, lw=1.1, label='prediction, S1-69 grazing')
-    ax.plot(tg2 * 24, m02 * 1e6, color=C_MOD, lw=0.9, ls='--', label='prediction, S1-69 non-grazing')
+    ax.errorbar(c, mm, eb, fmt='D', ms=2.6, color=C_OOS, elinewidth=0.7, capsize=0, label='S87–98, 20-min bins')
+    ax.plot(tg * 24, m0 * 1e6, color=C_MOD, lw=1.1, label='prediction, S1–69 grazing')
+    ax.plot(tg2 * 24, m02 * 1e6, color=C_MOD, lw=0.9, ls='--', label='prediction, S1–69 non-grazing')
     sp = oos['pred_sigma_min']
     ax.axvspan(-sp[1] / 60, sp[1] / 60, color=C_MOD, alpha=0.12, lw=0)
     ax.axhline(0, color='0.4', lw=0.5, ls=':')
-    ax.set_xlim(-6.5, 6.5); ax.set_ylim(-2800, 1500)
+    ax.set_xlim(-6.5, 6.5); ax.set_ylim(-3700, 1500)
     ax.set_xlabel('Time from predicted mid-transit [h]'); ax.set_ylabel('Relative flux [ppm]')
     ax.legend(loc='lower right', frameon=False, fontsize=6.3, handlelength=1.5)
     ax.text(0.03, 0.93, '(b)', transform=ax.transAxes, fontsize=8.5, fontweight='bold')
@@ -170,7 +170,7 @@ if __name__ == '__main__':
         else:
             errs.append(mn[key][1] * 1e6 * nl['all']['null_std_over_white'])
         cols.append(C_DATA)
-    for key, lab in (('S87-98', 'S87-98'), ('S87-98_odd', 'odd'), ('S87-98_even', 'even'), ('S87-98_ph05', r'$\phi=0.5$')):
+    for key, lab in (('S87-98', 'S87–98'), ('S87-98_odd', 'odd'), ('S87-98_even', 'even'), ('S87-98_ph05', r'$\phi=0.5$')):
         labs.append(lab); vals.append(mn[key][0] * 1e6)
         if key in ('S87-98_odd', 'S87-98_even'):
             errs.append(float(np.std(nz[key][nmask]) * 1e6))

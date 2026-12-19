@@ -1,0 +1,22 @@
+{
+ "S87-98": {
+  "depth_ppm": 1039.1,
+  "white_err_ppm": 152.0,
+  "null_n": 522,
+  "null_mean_ppm": -45.1,
+  "null_std_ppm": 217.7,
+  "sigma_emp": 4.98,
+  "sigma_emp_nomeansub": 4.77,
+  "n_null_at_least_as_deep": 0
+ },
+ "S87-98 without S93": {
+  "depth_ppm": 806.0,
+  "white_err_ppm": 160.8,
+  "null_n": 522,
+  "null_mean_ppm": -45.2,
+  "null_std_ppm": 251.1,
+  "sigma_emp": 3.39,
+  "sigma_emp_nomeansub": 3.21,
+  "n_null_at_least_as_deep": 0
+ }
+}

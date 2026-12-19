@@ -24,7 +24,7 @@ ax.text(0.02, 0.92, '(a)', transform=ax.transAxes, fontsize=8, va='top')
 ax2 = fig.add_subplot(gs0[1]); r = df[df.sector == REP].iloc[0]; P = r.P_fit
 t, f, fm = d['t'], d['f'], d['fmask']; k = ~fm
 ph = ((t[k] - t[k].min())/P) % 1
-ax2.plot(ph, (f[k]-1)*100, ',', color='0.65', alpha=0.5, rasterized=True)
+ax2.plot(ph, (f[k]-1)*100, '.', ms=1.2, mew=0, color='0.7', rasterized=True)
 bins = np.linspace(0, 1, 51); idx = np.digitize(ph, bins) - 1
 mb = np.array([np.median(f[k][idx == i]) for i in range(50)]); eb = np.array([1.2533*np.std(f[k][idx == i])/np.sqrt((idx == i).sum()) for i in range(50)])
 ax2.errorbar(0.5*(bins[1:]+bins[:-1]), (mb-1)*100, yerr=eb*100, fmt='o', ms=2.5, color='#08519c', elinewidth=0.6, capsize=0)

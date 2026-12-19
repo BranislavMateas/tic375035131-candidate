@@ -1,17 +1,17 @@
 cff-version: 1.2.0
 type: software
-message: "Please cite this release when using the analysis code, derived data, or manuscript."
+message: "Please cite the archived release when using the analysis code, derived data, or manuscript. The code is under the MIT License, the manuscript, figures and derived tables under CC BY 4.0."
 title: "A 3.96-Day Transiting Planet Candidate Around the Apparently Young M4 Dwarf TIC 375035131"
 authors:
   - family-names: "Mateáš"
     given-names: "Branislav"
     affiliation: "Masaryk University"
     orcid: "https://orcid.org/0009-0007-4713-3811"
-version: "1.0"
-doi: "10.5281/zenodo.25176943"
-date-released: 2026-12-14
+version: "2.0"
+doi: "10.5281/zenodo.25176942"
+date-released: 2026-12-19
 repository-code: "https://github.com/BranislavMateas/tic375035131-candidate"
-url: "https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v1.0"
+url: "https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v2.0"
 license: MIT
 keywords:
   - TESS

@@ -4,6 +4,7 @@ Use --bls for the discovery FFI period, epoch and duration, or supply all
 three values explicitly. Each trial uses the same unmasked residuals.
 The random periods exclude a 2% interval around P, 0.8P, 1.25P and integer
 and half-integer multiples of 0.928 d. Ranks use the plus-one convention.
+A second set of controls keeps the period and shifts only the phase (0.12-0.88 without 0.45-0.55, as in Table 2).
 """
 import argparse
 import csv
@@ -21,10 +22,12 @@ parser.add_argument('out', type=Path)
 parser.add_argument('P', type=float, nargs='?')
 parser.add_argument('T0', type=float, nargs='?')
 parser.add_argument('T14h', type=float, nargs='?')
-parser.add_argument('method', nargs='?', choices=['pw_bw03', 'bw05'], default='pw_bw03')
+parser.add_argument('method', nargs='?', choices=['pw_bw03', 'pw_bw05', 'bw05'], default='pw_bw03')
 parser.add_argument('--bls', action='store_true')
+parser.add_argument('--drop', type=int, metavar='SECTOR', help='leave out one sector')
+parser.add_argument('--filter', choices=['pw_bw03', 'pw_bw05', 'bw05'], help='detrending to use with --bls')
 args = parser.parse_args()
-method = args.method
+method = args.filter or args.method
 P, T0, T14h = args.P, args.T0, args.T14h
 if args.bls:
     if any(v is not None for v in (P, T0, T14h)):
@@ -49,7 +52,7 @@ def prewhiten(t,r,maxit=5,thr=0.03):          # as in the search pipeline (searc
         X=np.array(X).T; c,*_=np.linalg.lstsq(X,r,rcond=None); r=r-X@c+c[0]
     return r
 T=[];F=[];W=[]
-sectors = [87, 89, 90, 93, 94, 95, 96, 97, 98]
+sectors = [s for s in (87, 89, 90, 93, 94, 95, 96, 97, 98) if s != args.drop]
 seen = set()
 for fn in sorted(args.ddir.glob('*0000000375035131*lc.fits')):
     with fits.open(fn) as h:
@@ -66,8 +69,8 @@ for fn in sorted(args.ddir.glob('*0000000375035131*lc.fits')):
         t = np.array(x['TIME'][m], float)
         f = np.array(x['PDCSAP_FLUX'][m], float)
         f /= np.median(f)
-    if method=='pw_bw03':
-        r=prewhiten(t,f-1)+1; r=flatten(t,r,method='biweight',window_length=0.3,break_tolerance=0.4)-1
+    if method.startswith('pw_'):
+        r=prewhiten(t,f-1)+1; r=flatten(t,r,method='biweight',window_length=0.3 if method=='pw_bw03' else 0.5,break_tolerance=0.4)-1
     else:
         r=flatten(t,f,method='biweight',window_length=0.5,break_tolerance=0.4)-1
     ok=np.isfinite(r); mad=1.4826*np.median(np.abs(r[ok])); ok&=np.abs(r)<5*mad
@@ -94,7 +97,10 @@ res=dict(method=method, timing='discovery_bls' if args.bls else 'supplied',
          snr_obs=float(d/e),snr_null_mean=float(nsn.mean()),snr_null_std=float(nsn.std()),n_null_snr_ge_obs=ks,p_emp_snr=(ks+1)/(N+1),
          sigma_emp_snr=float((d/e-nsn.mean())/nsn.std()),
          null_quantiles_ppm={q:float(np.quantile(nul,q)*1e6) for q in (0.5,0.9,0.99,0.999,0.9999)})
-suffix = '_bls' if args.bls else ''
+off=np.linspace(0.12,0.88,600); off=off[np.abs(off-0.5)>=0.05]; nph=np.array([depth(P,T0+o*P)[0] for o in off])
+res['phase_only']=dict(n=len(off),null_mean_ppm=float(nph.mean()*1e6),null_std_ppm=float(nph.std()*1e6),null_max_ppm=float(nph.max()*1e6),
+                       sigma_emp=float((d-nph.mean())/nph.std()),n_null_ge_obs=int((nph>=d).sum()))
+suffix = ('_bls' if args.bls else '') + (f'_without_s{args.drop}' if args.drop else '')
 with (args.out / f'oos_random_ephem_{method}{suffix}.json').open('w') as fh:
     json.dump(res, fh, indent=1)
 print(json.dumps(res, indent=1))

@@ -24,6 +24,8 @@ compile
 bibtex main | tail -3
 # The AAS style repeats the comma after titles of some @misc entries.
 sed -i 's/},, /}, /g' main.bbl
+# The style also puts a space before collaboration names.
+sed -i 's/\\bibitem\[{ {/\\bibitem[{{/' main.bbl
 compile
 compile
 compile

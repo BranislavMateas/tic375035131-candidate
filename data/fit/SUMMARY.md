@@ -2,6 +2,16 @@
 
 **Results used in the manuscript.** The collision-free v2 calibration uses 522 phase offsets. The primary two-minute depths are 1091 ± 125 ppm over all sectors and 1039 ± 218 ppm in S87–98 (standardized depths 9.3 and 5.0). The FFI depth is 1006 ± 157 ppm (6.7). See `signif_*_v2.json` and the [unmasked discovery-timing test](../oos/SUMMARY.md).
 
+**Matched masks.** The v2 controls mask up to four trial windows, more than the main measurement. [One window at a time](matched_masks.json) changes the scatter from 125 to 126 ppm over all sectors and from 218 to 233 ppm in S87–98, so the standardized depths become 9.1 and 4.6. For `bw05` they stay at 5.2 and 1.9.
+
+**Stopping rule of the pre-whitening.** It ends when the highest normalized Lomb–Scargle power of a sector is below 0.03 (`thr` in `prewhiten_model`, the same as in the search). Always removing five frequencies (`thr=0`) gives 1064 ± 75 ppm over all sectors and 964, 816, 1536 and 1126 ppm in the four seasons, instead of 1091 and 955, 1056, 1448 and 1039 ppm. The seasons still agree (χ² = 3.0 for 3 degrees of freedom with the empirical errors of Table 2).
+
+**Without Sector 93.** At the fitted FFI timing the other eight later sectors give 806 ± 161 ppm, the weighted mean of the `per_sector` depths in [the v2 file](signif_2min_pw_bw03_ffionly_v2.json). [Measured without this sector](without_s93.json), the controls scatter by 251 ppm around a mean of −45 ppm, so the score is 3.4 ([script](../../scripts/fit/without_s93.py)).
+
+**Gaussian process.** [The fitted hyperparameters](gp_params_2min_ffionly.json) of the 41 sectors are, in order, ln σ, ln P, ln Q0, ln dQ, f, ln σ2, ln ρ2 and ln jitter. The medians of Q0, dQ and f lie at the limits set in `scripts/fit/common.py` (reached in 38, 35 and 26 sectors).
+
+**Orbit and irradiation.** [The derived values](derived.json) include the semimajor axis, insolation and equilibrium temperature of Table 4 for both stellar models.
+
 **Reading the historical notes.** The tables and methods below describe the v1 grouped masks (600 offsets, 8.5 and 4.6 in the two-minute data). Their seasonal noise estimates still enter the transit fits. The v2 files supersede v1 for the detection statistics. The preliminary mask incorporated all sectors, including S87–98. The historical filenames `search` and `ffionly` refer to the two successive masks described in §3.
 
 ## Analysis notes
@@ -136,6 +146,8 @@ b = 0.63, T14 = 2.32 h, depth 1135 ppm); the two stored samples differ by 0.27 i
 | σ_emp, p | 4.6, < 1/601 | 4.3, < 1/601 |
 | zero-free-parameter prediction: Δχ² (no transit − prediction), white / β-scaled | 48.7 / 20.5 (null max 34.1 white) | 41.2 / 17.3 (null max 36.4) |
 | common time offset (A free): best Δt, 68 % range (β-scaled profile) | +18.5 min [+8.5, +29.5] | +17.5 min [+14.0, +22.0] |
+
+The paper quotes the standard deviations of this empirical null as errors, 0.83 ± 0.19 and 0.86 ± 0.21.
 
 The time offset is consistent with zero given the prediction uncertainty (18 min vs. σ_pred ≈ 25 min; 0.7σ combined
 with the measurement error), and its size matches the small difference between the fitted FFI and all-data periods.

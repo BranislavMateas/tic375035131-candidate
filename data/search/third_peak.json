@@ -1,0 +1,19 @@
+{
+ "searched_snr": 7.59,
+ "both_masks": {
+  "best_period_d": 14.7348,
+  "snr": 7.59
+ },
+ "no_mask": {
+  "best_period_d": 14.7348,
+  "snr": 7.26
+ },
+ "mask_3.96_d": {
+  "best_period_d": 14.7348,
+  "snr": 7.35
+ },
+ "mask_1.26_d": {
+  "best_period_d": 14.7348,
+  "snr": 7.47
+ }
+}

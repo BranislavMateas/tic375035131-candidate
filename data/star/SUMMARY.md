@@ -153,7 +153,7 @@ Inputs: Gaia DR3 ra, dec, pmra, pmdec (+errors), parallax (+error); **no RV**. P
 of Gagné et al. (2026, ApJS 287, 8; arXiv:2602.15695; 7,697 hypotheses incl. FIELD); the original 2018 models
 (27 groups + field) ship in `data/as_bsigma_paper/` and were run as `custom_models`.
 
-**SDSS spectrum, 13 December 2026.** [An archival SDSS-V spectrum](../external/README.md#sdss-v-spectra) gives spectral type M4.0, Hα emission of 5.6 ± 0.3 Å, no detectable lithium and weak Na I absorption. The Na I strength resembles that of candidate members of 30–60 Myr groups. It favours low gravity but leaves multiplicity open. For the measured luminosity [the BHAC15 tracks](14_lithium.log) keep all lithium at 15 Myr and lose 90% of it by 21.6 Myr (20.7–23.7 Myr within the luminosity error). In these models the missing line favours the 30–45 Myr solutions over the free-age value near 15 Myr. The models are not the whole story: 15 of 46 Lower Centaurus–Crux candidates (about 15 Myr) of the same colour have lithium strengths at or below 0.132 Å. This is a comparison of strengths, independent of each star’s detection threshold.
+**SDSS spectrum, 13 December 2026.** [An archival SDSS-V spectrum](../external/README.md#sdss-v-spectra) gives spectral type M4.0, Hα emission of 5.6 ± 0.3 Å, no detectable lithium and weak Na I absorption. The Na I strength resembles that of candidate members of 30–60 Myr groups. It favours low gravity but leaves multiplicity open. At the measured luminosity, [our interpolation of the BHAC15 tracks](14_lithium.log) gives 99.2% of the initial lithium at 15 Myr and 90% depletion at 21.6 Myr (20.7–23.7 Myr within the luminosity error). In these models the missing line favours the 30–45 Myr solutions over the free-age value near 15 Myr. The models are not the whole story: 15 of 46 Lower Centaurus–Crux candidates (about 15 Myr) of the same colour have lithium strengths at or below 0.132 Å. This is a comparison of strengths, independent of each star’s detection threshold.
 
 ### 4.1 Target, no RV
 | Model set | P(field) | Hypotheses > 0.1 % (P; optimal RV ± σ km/s) | Best |
@@ -287,7 +287,7 @@ SIMBAD (UCAC4 138-008296; otype Er*) lists 6 papers; I checked each catalogue ro
 |---|---|
 | Kounkel & Covey 2019, AJ 158, 122 | member of **Theia 113** (183 stars; group mean log age 7.63 ≈ 43 Myr) |
 | Günther et al. 2020, AJ 159, 60 | flare star, S2: 10 flares, max amplitude 0.17, P_rot 0.9288 d (TIC Teff 3226 K) |
-| Kaltenegger et al. 2021, AJ 161, 233 | in the revised TESS Habitable Zone Catalog (not inspected in detail; VizieR query returned a VOTable error) |
+| Kaltenegger et al. 2021, AJ 161, 233 | The [revised TESS Habitable Zone Catalog](https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/AJ/161/233/table3&TIC=375035131) lists TIC 375035131 and Gaia 5477414712199334016 in Table 3. |
 | Lee et al. 2022, MNRAS 511, 6179 | Table B1 "new highly likely members of NYMGs identified without Gaia EDR3 RV": **Carina**, ΣP_kin = 99.903 %, P_kin = 91.767 % (BAMG code), Youth(CMD) = 0.966, Youth(NUV) = 1.0 (GALEX NUV = 21.36 AB) |
 | Ramsay, Hakala & Doyle 2024, A&A 689, A288 | Table 2 ("29 low mass stars which show a significant variability in their rotational amplitude"): `375035131 & 99.647221 & -62.560617 & 14.77 & 13.85 & 10.0 & 2.90 & 0.928 & 1.09 & 5.56 & 370 & 3.5` = TIC, RA, Dec, G, i, M_G, BP−RP, median P (d), RUWE, V−Ks, τ_c (d), predicted cycle length 3.5 yr (Irving et al. 2023 relation). The paper notes these 29 stars lie on the red/luminous side of the lower MS ("may imply the stars are younger ... or they are members of binaries"). Verified in arXiv:2407.07607 source. |
 | Luhman 2024, AJ 168, 159 | Table 3 adopted member of **Car-Ext** (Carina-Extended; closest fringe = Carina; densest part = Platais 8 / "a Car"); no spectral type, no Li, no RV listed; no IR excess; eRASS1 X-ray counterpart. Li-depletion age Car-Ext/Columba/χ¹ For = 33.7 (+2.0/−1.9) Myr (EAGLES). |
@@ -338,8 +338,8 @@ of 0.02 % with the current models (Gagné et al. 2026; best hypothesis the Plata
 but 43 % with the original models (Gagné et al. 2018; Carina 57 %); among 2,000 random Gaia DR3 stars at the same
 distance within 25° of the target, 0.45 % and 4.6 %, respectively, reach field probabilities as low as these. We
 therefore regard membership in the Carina/Car-Ext complex as probable but unconfirmed pending precise multi-epoch radial velocities. In the SPOC 2-min light curves the median P_rot is 0.9281 d across 41 sectors
-(2018–2026), with an amplitude that varies between 0.4 and 1.5 % (half peak-to-peak), as also noted by Ramsay et al.
-(2024), and ~0.17 flares per day with peak amplitude ≳ 2.5 %. Rapid rotation and flaring are consistent with youth
+(2018–2026), with an amplitude that varies between 0.4 and 1.5 % (half peak-to-peak) and ~0.17 flares per day with peak amplitude ≳ 2.5 %.
+Ramsay et al. (2024) also found that the amplitude varies. Rapid rotation and flaring are consistent with youth
 (Newton et al. 2016, 2017) but are not precise age indicators for a mid-M dwarf.
 
 ## 8. Figures
@@ -385,4 +385,3 @@ scipy, pandas, matplotlib.
 - The Gaia passband version of the BHAC15 `GAIA` isochrone file is undocumented; magnetic (Feiden 2016) models not run.
 - Velocities from Gaia DR4 and SDSS agree but have errors near 4 km/s. The SDSS spectrum gives type M4.0 and a lithium limit of 0.4 Å. Higher resolution would tighten both.
 - Flare energies not computed; flare detection threshold is conservative.
-- Kaltenegger et al. 2021 catalogue row not inspected (VizieR returned an error for that query).

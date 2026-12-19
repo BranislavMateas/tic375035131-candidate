@@ -21,7 +21,12 @@ Query [ESA TAP](https://gea.esac.esa.int/tap-server/tap/sync) with the following
 SELECT * FROM gaiadr4.gaia_source WHERE source_id = 5477414712199334016
 ```
 
-Repeat for `all_source_rvs`, `all_source_flags`, `vari_classifier_result`, `vari_rotation_modulation`, `gaia_exoplanet_candidates` and `vari_planetary_transit`. The latter two returned headers only. Propagating the [DR3 position](../pix/gaia_dr3_180as.csv) with its proper motion to J2017.5 gives a 0.19 mas separation from the DR4 position. DR4 RUWE is 1.004. The SOLARLIKE label is a variability class. The classifier marks this source as used in training and there are zero valid rotation segments. We infer no new rotation period or age from this label.
+Repeat for `all_source_rvs`, `all_source_flags`, `vari_classifier_result`, `vari_rotation_modulation`, `gaia_exoplanet_candidates` and `vari_planetary_transit`. The latter two returned headers only. Propagating the [DR3 position](../pix/gaia_dr3_180as.csv) with its proper motion to J2017.5 gives a 0.19 mas separation from the DR4 position. DR4 RUWE is 1.004. The SOLARLIKE label is a variability class. The classifier marks this source as used in training and there are zero valid rotation segments. We infer no new rotation period or age from this label. [The same flags for the three main neighbours](neighbour_flags.csv), queried on 19 December 2026, are all `NON_VARIABLE`:
+
+```sql
+SELECT source_id, phot_variable_flag, phot_variable_best_class FROM gaiadr4.all_source_flags
+WHERE source_id IN (5477414712199334016, 5477414677839595776, 5477414673543374976, 5477414677839595136) ORDER BY source_id
+```
 
 The [DR4 RVS table](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_all--source_catalogues/ssec_dm_all_source_rvs.html) contains a valid single-star combined RV of 20.788 ± 4.236 km/s from 31 RVS visits. The two tables report the same measurement. The outlier score is 0.45, a classifier output with no assumed probability calibration. There is no systemic RV solution. None of the 31 measured [individual velocities](dr4_epochs_375035131.csv) passes the single-visit validity flag. The 13 entries outside the outlier mask reproduce the catalogue scatter of 99 km/s. We do not infer orbital variability or a companion mass from them. [Comparison stars](dr4_rv_scatter.csv) with similar properties show that such scatter is common: 369 of 3,946 (9%) have a robust scatter of at least 99.2 km/s. The query below returned all stars that meet its conditions on 13 December 2026, including the target.
 
@@ -31,7 +36,27 @@ WHERE grvs_mag BETWEEN 12.75 AND 13.05 AND rv_template_teff = 3700 AND rv_templa
   AND rv_nb_transits BETWEEN 24 AND 40 AND radial_velocity_single IS NOT NULL
 ```
 
-Differences relative to the two astrometry-only BANYAN predictions divide the absolute residual by the quadrature sum of the quoted errors. This comparison assumes independent errors and ignores non-Gaussian outliers. The main BANYAN probabilities use no velocity. The next section gives the values with it. The source has an epoch photometry flag, but ESA DataLink returned a database error and the AIP mirror was under maintenance during the checks. No Gaia epoch photometry entered the transit analysis.
+Differences relative to the two astrometry-only BANYAN predictions divide the absolute residual by the quadrature sum of the quoted errors. This comparison assumes independent errors and ignores non-Gaussian outliers. The main BANYAN probabilities use no velocity. The [velocity section](#velocity) gives the values with it. The [epoch photometry](#gaia-epoch-photometry) was retrieved later, on 17 December.
+
+## Gaia epoch photometry
+
+[The table](dr4_epoch_photometry.csv) holds the DR4 epoch photometry of TIC 375035131, its three named neighbours and the faint TIC 737169485 (26″). It comes from the public [ESA bulk files](https://cdn.gea.esac.esa.int/Gaia/gdr4/Photometry/EpochPhotometry/data/region=9200/sector_001/), retrieved on 17 December 2026. ESA DataLink returned the same values for the target. [The aperture shares](aperture_shares.csv) give the fraction of the aperture flux that the PRF scene model assigns to each star, with CROWDSAP and FLFRCSAP from the SPOC headers. Run the test offline:
+
+```bash
+python scripts/external/gaia_neighbours.py > local/gaia.json
+cmp local/gaia.json data/external/gaia_neighbours.json
+python scripts/external/test_gaia_neighbours.py -v
+```
+
+Two epochs fall inside predicted transits (cycles −528 and −441, 25.6 and 19.8 minutes after mid-transit). [The results](gaia_neighbours.json) list the fade each neighbour would need, the measured change and the disagreement in σ. TESS measures the mean deficit in a 1.82-hour box over all transits. A V-shaped eclipse, or one in only one parity, must therefore be deeper to leave the same dip, and the script scales it accordingly.
+
+| Neighbour | Fade needed, PRF model / lower limit | Measured | Scatter | Flat, every event | Other shapes and parities | Flat, half as deep in G | Lower limit, flat |
+|---|---|---|---|---:|---:|---:|---:|
+| TIC 375035134 | 2.4% / 0.94% | −0.47%, +0.73% | 1.22% | 2.8σ | 2.9–3.3σ | 1.5σ | 1.2σ |
+| TIC 375035130 | 8.7% / 3.7% | −0.96%, −1.05% | 0.92% | 6.5σ | 6.6–7.6σ | 4.1σ | 3.4σ |
+| TIC 375035137 | 0.51% / 0.03% | −0.00%, −0.05% | 0.07% | 6.2σ | 6.4–7.4σ | 3.9σ | none |
+
+The scatter is the standard deviation of the epochs more than 2 hours from a predicted transit. The σ values assume that it is Gaussian and include the 11% error of the TESS depth. For TIC 375035134 a few outliers dominate the standard deviation, and a robust scatter (0.69%) gives 4.5σ instead of 2.8σ. With about 60 control epochs (46 separate visits), an empirical tail probability cannot fall below about 0.02. A blind version of this test used the lowest required depth of any sector and empirical tails. It found the same flux changes and called the result a partial test. The 2017 epoch of TIC 375035137 has an unusual processing flag (8756). The 2016 epoch alone gives 5.4σ. If both mid-transits come 1σ (8–9 minutes) early, the V-shaped eclipse gives 6.2, 5.9 and 2.6σ for TIC 375035130, 375035137 and 375035134. For TIC 375035130 the lower-limit fade gives 1.2σ if eclipses are half as deep in G. The 2016 epochs of the target show a flare (+38% in G, +138% in BP).
 
 ## Independent photometry
 
@@ -74,7 +99,7 @@ With nominal durations of 2.32 h and 1.49 h, the two dips could overlap on Janua
 
 ## SDSS-V spectra
 
-[SDSS Data Release 20](https://www.sdss.org/dr20/) contains one BOSS spectrum of TIC 375035131, taken on 10 March 2024 at Las Campanas because the star is an eROSITA source. [The catalogue values](sdss_dr20.json) come from SkyServer, queried on 13 December 2026. The SDSS template fit gives spectral type M4.0. The file [`spec-110344-60379-63050395939713401.fits`](https://data.sdss.org/sas/dr20/spectro/boss/redux/v6_2_1/spectra/daily/full/110XXX/110344/60379/) matches the SHA-1 digest published by SDSS. [The extracted range](sdss_375035131.csv) covers 6450–8300 Å at rest in vacuum, next to the median spectra of field stars and Lower Centaurus–Crux candidates of the same colour. The `error` column gives the marginal standard deviation at fixed normalization. For an interpolation fraction a, it is the quadrature sum of (1 − a) times the left pixel error and a times the right pixel error. Flux and error have the same gaps. Adjacent resampled points share pixels and can have correlated errors.
+[SDSS Data Release 20](https://www.sdss.org/dr20/) contains one BOSS spectrum of TIC 375035131, taken on 10 March 2024 at Las Campanas because the star is an eROSITA source. [The catalogue values](sdss_dr20.json) come from SkyServer, queried on 13 December 2026. The SDSS M-dwarf classifier (`m_dwarf_type_boss_star`) gives spectral type M4.0, and the BOSS Net pipeline gives Teff = 3254 ± 34 K and log g = 4.77 ± 0.07. The file `spec-110344-60379-63050395939713401.fits` in [this directory](https://data.sdss.org/sas/dr20/spectro/boss/redux/v6_2_1/spectra/daily/full/110XXX/110344/60379/) matches the SHA-1 digest published by SDSS. [The extracted range](sdss_375035131.csv) covers 6450–8300 Å at rest in vacuum, next to the median spectra of field stars and Lower Centaurus–Crux candidates of the same colour. The `error` column gives the marginal standard deviation at fixed normalization. For an interpolation fraction a, it is the quadrature sum of (1 − a) times the left pixel error and a times the right pixel error. Flux and error have the same gaps. Adjacent resampled points share pixels and can have correlated errors.
 
 ### Line strengths
 
@@ -185,5 +210,21 @@ The Moon is below the horizon throughout three runs. January 21 instead offers l
 The [MAST index](https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html) contained the same 134 statistics filenames as the discovery analysis. The target's 25 period and epoch pairs were extracted from the original merged two-minute table. The script checks P, kP, P/k (k from 2 through 5), 3P/2 and 2P/3 to within 1%. It finds no matches for the 3.962-day period or for the 1.261-day period. Entries from overlapping sector runs can repeat the same signal.
 
 [Catalogue counts and response hashes](catalog_counts.json) record the live [TOI](https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv) and [CTOI](https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv) downloads and the [NASA Exoplanet Archive TAP](https://exoplanetarchive.ipac.caltech.edu/TAP/sync) CSV result for `SELECT pl_name,tic_id FROM ps WHERE tic_id='TIC 375035131'`. Compare the ExoFOP TIC ID column exactly. These catalogues change with time. The absence of a match does not establish discovery priority.
+
+**Literature search, 18 December 2026.** We searched arXiv, OpenAlex and Zenodo for `375035131`, `UCAC4 138-008296` and `5477414712199334016`. The only results were version 1.0 of this work and one study of the star’s activity ([Ramsay et al. 2024](https://arxiv.org/abs/2407.07607)). The AAVSO variable star index lists nothing within 0.02° of the star, and the current ExoFOP TOI and CTOI tables do not contain it. Its ExoFOP target page, viewed the same day, lists no candidate and no uploaded file. The same arXiv, OpenAlex and planet-table queries do find TOI-700, and so does the Zenodo query (repeated on 19 December). A SIMBAD query failed and is not counted.
+
+**Search by position, 18 December 2026.** The CDS services (SIMBAD and VizieR in Strasbourg) were offline, so we used the official VizieR mirror at CfA. Each source counts only if a known object was found the same way.
+
+| Source | Result for the star | Control |
+|---|---|---|
+| VSX (VizieR copy of 18 October 2026), 300″ | Nothing within 278″. The only entry is an RR Lyrae star 4.6′ away | AB Dor found |
+| All VizieR catalogues, 10″ | 92 tables. Rotation (0.928–0.930 d), flares and catalogues of SPOC threshold-crossing events ([Osborn et al. 2020](https://doi.org/10.1051/0004-6361/201935345), [Valizadegan et al. 2025](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/AJ/170/287)), none of them near 3.962 d or 1.261 d or their simple multiples | TOI-700 found with its planets |
+| All VizieR catalogues, 100″ | No eclipsing-binary, transit or planet-candidate table lists any source | The eclipsing binary TIC 167570131, 44′ away, found |
+| Gaia DR4 transit, exoplanet, eclipsing-binary and orbit tables, 100″ | Nothing | The nearest entry of each table found |
+| ExoFOP TOI and CTOI tables, 10′ | Nothing | TOI-700 and the nearest CTOI found |
+
+SIMBAD, its mirrors, the VSX website and the NASA Exoplanet Archive gave no usable answer by position and are not counted. TIC 375035137 and TIC 375035134 are a catalogued wide pair at about 730 pc and unrelated to the star.
+
+**Repeated on 19 December 2026.** The ExoFOP TOI and CTOI lists (8,183 and 5,139 rows), its target page, the NASA planetary systems table and VSX (100″, VizieR mirror) again list no candidate or variable for the star. arXiv, OpenAlex and Zenodo, searched this time also for `J063835.34-623337.8` (WISEA) and `J06383532-6233382` (2MASS), return only the two works above. NED lists the star as WISEA J063835.34-623337.8 and reports no transit. Each of these services found its control object (TOI-700, AB Dor, M87 or the nearest CTOI). SIMBAD was still offline at CDS, but its CfA mirror answered later that day (control AB Dor). Within 100″ it lists only the star, as the eruptive variable UCAC4 138-008296, and the star UCAC4 138-008291.
 
 Original survey data and the LOPS2 maps retain the source archives' terms and attribution requirements.

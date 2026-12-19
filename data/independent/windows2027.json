@@ -1,0 +1,67 @@
+{
+ "2027-01-13": {
+  "independent_minus_table4_min_q16_50_84": [
+   -22.4,
+   -8.5,
+   1.2
+  ],
+  "table4_own_min_q16_50_84": [
+   -6.6,
+   -0.1,
+   7.2
+  ],
+  "table4_sd_min": 7.7
+ },
+ "2027-01-21": {
+  "independent_minus_table4_min_q16_50_84": [
+   -22.5,
+   -8.5,
+   1.2
+  ],
+  "table4_own_min_q16_50_84": [
+   -6.6,
+   -0.1,
+   7.2
+  ],
+  "table4_sd_min": 7.7
+ },
+ "2027-03-06": {
+  "independent_minus_table4_min_q16_50_84": [
+   -23.1,
+   -8.8,
+   1.2
+  ],
+  "table4_own_min_q16_50_84": [
+   -6.7,
+   -0.1,
+   7.3
+  ],
+  "table4_sd_min": 7.8
+ },
+ "2027-03-10": {
+  "independent_minus_table4_min_q16_50_84": [
+   -23.1,
+   -8.8,
+   1.2
+  ],
+  "table4_own_min_q16_50_84": [
+   -6.7,
+   -0.1,
+   7.3
+  ],
+  "table4_sd_min": 7.9
+ },
+ "2027-12-29": {
+  "independent_minus_table4_min_q16_50_84": [
+   -27.1,
+   -10.4,
+   0.8
+  ],
+  "table4_own_min_q16_50_84": [
+   -7.5,
+   -0.1,
+   8.3
+  ],
+  "table4_sd_min": 8.9
+ }
+}

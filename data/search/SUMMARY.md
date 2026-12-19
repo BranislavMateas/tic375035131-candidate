@@ -26,6 +26,8 @@ These notes record the discovery analysis on 10 December 2026 with NumPy 1.26, w
    unmasked detrending) does not reproduce exactly; now 625 ± 69 ppm (unmasked) / 701 ± 78 ppm (transit-masked),
    QUALITY == 0, symmetric 5-MAD clip. Errors are the std of the empirical null.
 
+**Control for TIC 375035131 (18 December 2026).** [This script](../../scripts/search/control.py) repeats the first search pass on the detrended light curve of this star. [Result](control.json): the observed data give the 3.9621-d peak (SDE 11.83, SNR 9.09). Turned upside down, the strongest peak is at 28.3 d (SDE 9.48, SNR 9.99) and no period meets both survey cuts (SDE ≥ 10 and SNR ≥ 9). In 500 versions without the 3.96-d events, with the flux of every sector rolled by a random number of samples, no period meets both cuts either. Their strongest peaks have a median SDE of 7.3 (maximum 9.97) and a median SNR of 7.0 (maximum 8.41). Zero of 500 limits the chance for this star and this kind of scrambling to 0.6% (95%). The roll breaks coherence between sectors, so it also removes coherent false signals of the star or the instrument. It gives no false-alarm rate for the survey.
+
 ## 1. Search method
 
 The [search code](../../scripts/search/search.py) and [vetting scripts](../../scripts/search/) implement the following steps.
@@ -265,7 +267,7 @@ The [updated source tests](../secondary/README.md) update this initial assessmen
 
 ## 5. Figures
 
-- `paper/figures/weak_candidates_fold.pdf` (PNG copy `out/search/weak/weak_candidates_fold.png`) — *Phase-folded
+- [weak_candidates_fold.pdf](weak/weak_candidates_fold.pdf) (PNG copy `out/search/weak/weak_candidates_fold.png`) — *Phase-folded
   light curves of the two lower-confidence signals. Top: TIC 199547573 in TESS-SPOC FFI (search data), SPOC 2-min and
   QLP; bottom: TIC 382098683 in TESS-SPOC FFI (search data), QLP S1–69 and QLP S87–98 (data never used in the search).
   Points: 20-min bins (transit-masked biweight detrending); error bars include the empirical red-noise factor;

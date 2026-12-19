@@ -14,13 +14,14 @@ Ephemeris used throughout (unless stated): P = 3.962060 d, T0 = 2291.52385 BTJD,
 | TIC 375035130 (19.5″) as source | predicted (+5.8, −3.8) mas; χ² = 165.4/82 (p = 1.4e−7, 5.3σ); Δχ² = +88.5 |
 | TIC 375035137 (45.5″) as source | predicted (+4.2, +3.6) mas; χ² = 179.9/82 (p = 2.7e−9, 5.9σ); Δχ² = +103.0 |
 | All other Gaia DR3 sources < 90″ (22) | Δχ² ≥ 84 (absolute ≥ 5.0σ); 20 of 22 also cannot produce the depth even if 100 % eclipsed |
-| Sensitivity to profile, depth and model uncertainty | Minimum Δχ² of 44.8 across eight initial tests, 28.5 and 27.6 in two combined tests |
+| Sensitivity to profile, depth and model uncertainty | Minimum Δχ² of 44.8 across eight initial tests (the nominal model and seven variants), 28.5 and 27.6 in two combined tests |
 | Source location from centroids (free point source) | best (+1.0″, 0.0″); 99.73 % region within 6.3″ of the target |
-| Stacked FFI difference image (32 sectors, S1–S69) | peak SNR 7.4 at (+2″, −2″) (4″ bins); SNR-weighted centroid (+3.4 ± 2.1″, +0.3 ± 1.8″) |
-| Joint PRF fit of per-sector difference images | source at (+0.75 ± 1.68″, +0.75 ± 1.70″), 1.1″ from target; Δχ²(target) = 0.43 |
-| Difference-image exclusion of neighbours (2 dof) | 375035134: Δχ² = 59.5 (7.4σ); 375035130: 63.1 (7.6σ); 375035137: 85.3 (9.0σ) |
+| Stacked FFI difference image (32 sectors, S1–S69) | peak SNR 7.3 at (+2″, −2″) (4″ bins); SNR-weighted centroid (+3.3 ± 2.1″, +0.2 ± 1.8″) |
+| Joint PRF fit of per-sector difference images | source at (+0.75 ± 1.69″, +0.50 ± 1.70″), 0.9″ from target; Δχ²(target) = 0.33 |
+| Difference-image exclusion of neighbours (2 dof) | 375035134: Δχ² = 59.5 (7.4σ); 375035130: 63.0 (7.6σ); 375035137: 85.2 (9.0σ) |
 | TRICERATOPS FPP / NFPP (white errors, 10 seeds, N = 10⁶) | FPP = 0.25 ± 0.03, NFPP = 0.22 ± 0.02; **setup-dependent**: 0.08–0.27 / 0.07–0.24 over all 16 runs |
-| TRICERATOPS FPP conditional on excluding all nearby-star scenarios | 0.036 ± 0.010 (adopted); 0.019–0.052 over all runs; dominated by STP (planet around an unresolved bound companion) |
+| TRICERATOPS FPP / NFPP (red-noise-scaled errors, primary light curve, 5 seeds; Table 5 of the paper) | FPP = 0.48 ± 0.01, NFPP = 0.45 ± 0.01, conditional FPP = 0.044 ± 0.005 |
+| TRICERATOPS FPP (white-error runs) conditional on excluding all nearby-star scenarios | 0.036 ± 0.010 (adopted); 0.019–0.052 over all runs; dominated by STP (planet around an unresolved bound companion) |
 
 **Correction of an earlier claim.** The earlier CTOI note stated that the 18″ neighbour would produce a ~16 mas shift
 excluded at 20σ and the 45″ neighbour 48σ. That used Δc = −depth × (true neighbour offset), which is wrong for SPOC's very
@@ -86,6 +87,8 @@ two fully specified hypotheses; the absolute p-value is the conservative stand-a
 - Gaussian PSF (pixel-integrated) σ = 0.6 / 0.7 / 0.8 px: 107 / 94 / 226; 73 / 66 / 189; 47 / 45 / 152.
 - The two fainter feasible stars, TIC 737169488 (38″) and TIC 375035144 (62″), give 179 / 143 for the baseline and minima of 93.7 / 87.0 across the eight initial tests.
 - The broad Gaussian (σ = 0.8 px) fits the out-of-transit centroids less well than the PRF (0.069 versus 0.036 px rms). Combining this Gaussian with 75% depth gives Δχ² = 33.0 / 28.5 / 98.0. Adding the 0.07 px uncertainty gives 32.0 / 27.6 / 94.9. TIC 375035130 has the smallest absolute rejection in both tests (2.10σ and 1.89σ, compared with at least 3.02σ across the first eight). The target fits better in every test.
+
+**One eclipse depth per source** (`constant_depth.py`, [result](constant_depth.json)). The test above gives every source the same PDCSAP depth in all sectors. A constant eclipse on a neighbour would change that depth with the neighbour's share of the aperture flux. With one eclipse depth per star, fitted to the 41 sector depths, χ² rises to 180.4, 183.0 and 212.0 for TIC 375035134, 375035130 and 375035137 (6.0, 6.1 and 7.4σ if the fitted depth is taken as exact). The depth error is common to all sectors. Including it, with the depth errors scaled by 1.86, leaves 3.4, 2.9 and 3.6σ, and 3.2, 2.7 and 3.3σ for the common PDCSAP depth. A joint fit of shifts and depths, with the depth errors scaled by 1.86, favours the target by Δχ² = 50.8, 39.5 and 53.6. The sector depths alone do not separate the sources (scaled χ² 36–40).
 
 **Source location** (`centroid_locmap.py`): a point source at arbitrary sky offset (no brightness constraint), same data:
 χ²_min = 76.4 at (+1.0″, 0.0″); Δχ² at the target = 0.50; 68.3 / 95.4 / 99.73 % regions lie within **3.5″ / 5.0″ / 6.3″** of
@@ -208,7 +211,7 @@ setups).
 - MC scatter at N = 10⁶ is large (see table) because the marginal likelihoods are dominated by few high-likelihood draws;
   quote ranges, not single values. FPP < 0.015 / NFPP < 10⁻³ ("validated") is not reached in any run.
 
-The white-error NFPP of 0.218 exceeds the [Giacalone et al.](https://arxiv.org/pdf/2002.00691#page=18) threshold of 0.1 for a likely nearby false positive. The young-star sensitivity runs in the paper give lower NFPPs of 0.073 and 0.061, still above the validation threshold of 0.001. No model includes a joint localization likelihood.
+The white-error NFPP of 0.218 exceeds the [Giacalone et al.](https://arxiv.org/pdf/2002.00691#page=20) threshold of 0.1 for a likely nearby false positive. The young-star sensitivity runs in the paper give lower NFPPs of 0.073 and 0.061, still above the validation threshold of 0.001. No model includes a joint localization likelihood.
 
 Giacalone et al. (Section 4.1) also find the FPP alone unreliable for signals with SNR below 15. They define the SNR as the observed depth over the combined differential photometric precision (CDPP), times the square root of the number of transits. The [2-hour CDPP values](cdpp.csv) in the headers of the 41 SPOC light curves have a transit-weighted rms of 1,995 ppm. The box depth of 1,091 ppm over 225 transits then gives SNR 8.2, close to the depth over the empirical scatter (8.7). The default `estimate_cdpp` method of lightkurve 2.4.2 (68 cadences, last column) uses a 101-cadence filter. At two-minute cadence that window is 3.4 hours long and removes most of the noise on transit timescales. It returns 515 ppm for PDCSAP flux, which would give SNR 32. These are estimates with different noise conventions. Giacalone et al. use lightkurve values and the depth before the correction for crowding, so their limit of 15 does not transfer exactly to either number. The count of 225 uses the timing of Table 4. The FFI timing of Table 2 puts two more events inside the box (227). No cadence lacks a simple-aperture flux.
 
@@ -260,15 +263,15 @@ The [Gaia DR3 query](../../scripts/pix/gaia_query.py) returned [95 sources](gaia
 
 ## 7. References
 
-- Giacalone, S., Dressing, C. D., et al. 2021, AJ 161, 24 — TRICERATOPS.
-- Giacalone, S. & Dressing, C. D. 2020, arXiv:2002.00691 — TRICERATOPS method paper (pre-print).
+- Giacalone, S., Dressing, C. D., et al. 2021, AJ 161, 24 ([arXiv:2002.00691](https://arxiv.org/abs/2002.00691)) — TRICERATOPS.
+- Giacalone, S. & Dressing, C. D. 2020, [ascl:2002.004](https://ascl.net/2002.004) — TRICERATOPS software.
 - Parviainen, H. 2015, MNRAS 450, 3233 — PyTransit (used inside TRICERATOPS 1.1.0).
 - Stassun, K. G., et al. 2019, AJ 158, 138 — TIC v8; Gaia→TESS magnitude relation (eq. 1).
 - Gaia Collaboration, Vallenari, A., et al. 2023, A&A 674, A1 — Gaia DR3.
 - Jenkins, J. M., et al. 2016, Proc. SPIE 9913, 99133E — SPOC pipeline.
 - Caldwell, D. A., et al. 2020, RNAAS 4, 201 — TESS-SPOC FFI light curves/TPFs (HLSP).
-- Twicken, J. D., et al. 2018, PASP 130, 064502 — SPOC Data Validation (centroid & difference-image tests).
+- Twicken, J. D., et al. 2018, PASP 130, 064502 — Kepler Data Validation (centroid & difference-image tests).
 - Bryson, S. T., et al. 2013, PASP 125, 889 — centroid/difference-image source identification (Kepler).
 - Hippke, M., et al. 2019, AJ 158, 143 — wotan.
 - TESS PRF models: MAST `missions/tess/models/prf_fitsfiles` (start_s0001, start_s0004); `TESS_PRF` Python package
-  (K. J. Bell; PyPI `tess-prf` 0.1.3).
+  ([K. J. Bell & M. E. Higgins, 2022](https://ascl.net/2207.008), PyPI `tess-prf` 0.1.3).

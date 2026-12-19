@@ -1,0 +1,30 @@
+{
+ "1-13": {
+  "best_shift_min": 30.0,
+  "delta_chi2_best": 11.579932975779103,
+  "delta_chi2_on_time": 8.848348422001678,
+  "depth_on_time_ppm": 870.8339990938979,
+  "depth_err_ppm": 292.75496459198314
+ },
+ "27-39": {
+  "best_shift_min": 0.0,
+  "delta_chi2_best": 15.499810244616649,
+  "delta_chi2_on_time": 15.499810244616649,
+  "depth_on_time_ppm": 1226.0986715550898,
+  "depth_err_ppm": 311.43128032525976
+ },
+ "62-69": {
+  "best_shift_min": 0.0,
+  "delta_chi2_best": 10.198746512969706,
+  "delta_chi2_on_time": 10.198746512969706,
+  "depth_on_time_ppm": 1227.523561240456,
+  "depth_err_ppm": 384.3761548527036
+ },
+ "87-98": {
+  "best_shift_min": 0.0,
+  "delta_chi2_best": 15.804926292099962,
+  "delta_chi2_on_time": 15.804926292099962,
+  "depth_on_time_ppm": 1281.4975182794835,
+  "depth_err_ppm": 322.34544085345505
+ }
+}
