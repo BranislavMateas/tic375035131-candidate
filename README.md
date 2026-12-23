@@ -3,8 +3,9 @@
 **Branislav Mateáš · Masaryk University**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25176942.svg)](https://doi.org/10.5281/zenodo.25176942)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.36910-b31b1b.svg)](https://arxiv.org/abs/2612.36910)
 
-[Read the paper](paper/main.pdf) · [Release v2.0](https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v2.0) · [Zenodo archive, all versions](https://doi.org/10.5281/zenodo.25176942) · [Reproduce the checks](#reproducing-the-timing-checks) · [Observing windows](data/external/README.md#proposed-observing-runs) · [Cite this release](CITATION.cff)
+[Read the paper](paper/main.pdf) · [arXiv:2612.36910](https://arxiv.org/abs/2612.36910) · [Release v2.0](https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v2.0) · [Zenodo archive, all versions](https://doi.org/10.5281/zenodo.25176942) · [Reproduce the checks](#reproducing-the-timing-checks) · [Observing windows](data/external/README.md#proposed-observing-runs) · [Cite this release](CITATION.cff)
 
 A search of 1,673 small stars in TESS full-frame images found a dip of about 0.1% every 3.962 days near TIC 375035131, a rapidly rotating M4 dwarf. **The signal remains a planet candidate.** An unresolved eclipsing binary with a 7.924-day period could produce similar dips. The host looks young, but its exact age, group membership and multiplicity remain uncertain.
 

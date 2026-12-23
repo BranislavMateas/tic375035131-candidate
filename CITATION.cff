@@ -9,6 +9,10 @@ authors:
     orcid: "https://orcid.org/0009-0007-4713-3811"
 version: "2.0"
 doi: "10.5281/zenodo.25176942"
+identifiers:
+  - type: other
+    value: "arXiv:2612.36910"
+    description: "Paper on arXiv"
 date-released: 2026-12-19
 repository-code: "https://github.com/BranislavMateas/tic375035131-candidate"
 url: "https://github.com/BranislavMateas/tic375035131-candidate/releases/tag/v2.0"
